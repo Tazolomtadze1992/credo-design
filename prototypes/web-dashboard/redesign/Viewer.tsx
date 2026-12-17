@@ -12,7 +12,7 @@ import './viewer.css';
 
 /** What every design shares. Off the panel for now: the page keeps these starting values, and the theme and the hidden balances are set on the page. */
 const shared = {
-  theme: { type: 'select', options: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }], default: 'light' },
+  theme: { type: 'select', options: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }], default: 'dark' },
   greys: { type: 'select', options: [{ value: 'neutral', label: 'Neutral' }, { value: 'tinted', label: 'Blue-tinted' }], default: 'neutral' },
   customer: { type: 'select', options: [{ value: 'many', label: 'Many products' }, { value: 'fuller', label: 'One of each' }, { value: 'current', label: 'Today’s 8,46 ₾' }], default: 'many' },
   hideBalances: false as boolean,
@@ -30,7 +30,8 @@ const shared = {
   colour: { _collapsed: true, accent: '#fc6250', link: '#1e6e91' },
 } satisfies DialConfig;
 
-const THEME = 'desk-theme';
+/* A new name since dark is the start: a theme saved under the old one would hide it. */
+const THEME = 'desk-theme-picked';
 
 const panelOf = (variant: Variant) => `dashboard-${variant.id}`;
 
@@ -71,7 +72,7 @@ export function Viewer({ variant }: { variant: Variant }) {
     localStorage.setItem(THEME, next);
   };
   // The theme picked on the page is still there after a reload.
-  useEffect(() => { if (localStorage.getItem(THEME) === 'dark') setLook(now => ({ ...now, theme: 'dark' })); }, []);
+  useEffect(() => { if (localStorage.getItem(THEME) === 'light') setLook(now => ({ ...now, theme: 'light' })); }, []);
   // The whole page turns at once: without this every part fades at its own speed.
   const page = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
