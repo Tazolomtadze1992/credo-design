@@ -6,8 +6,7 @@ export const metadata: Metadata = { title: 'Dashboard redesign' };
 const full = '/prototypes/web-dashboard/redesign/full/';
 
 const tries = [
-  'DialKit on the right tunes it: theme, greys, text size, density, corners, colours, and the parts of the page.',
-  '“Customer” switches between a fuller account and today’s 8,46 ₾. The design should hold for both.',
+  'The sun at the bottom of the sidebar turns it light.',
   'Shift + F shows every distance on the page, in pixels. Press it again to hide them.',
   'Drag across the balance line to measure any stretch of it.',
 ];

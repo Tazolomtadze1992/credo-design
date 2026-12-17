@@ -33,6 +33,9 @@ const shared = {
 /* A new name since dark is the start: a theme saved under the old one would hide it. */
 const THEME = 'desk-theme-picked';
 
+/** DialKit is for working on Desk: it shows on this computer, not on the published site. The starting values hold in both. */
+const TUNING = process.env.NODE_ENV === 'development';
+
 const panelOf = (variant: Variant) => `dashboard-${variant.id}`;
 
 /** The panel: only the dials Desk shows. The others keep their starting values. A stable id keeps the moved ones. */
@@ -61,7 +64,8 @@ function defaults(config: DialConfig): Record<string, unknown> {
 export function Viewer({ variant }: { variant: Variant }) {
   /** DialKit open: it gets its own strip on the right, so it never covers the page. DialKit is asked, so the strip can't stay when the panel is closed. */
   const id = panelOf(variant);
-  const panel = useSyncExternalStore(useCallback(listen => DialStore.subscribe(id, listen), [id]), () => DialStore.getPanelOpen(id) ?? true, () => true);
+  const open = useSyncExternalStore(useCallback(listen => DialStore.subscribe(id, listen), [id]), () => DialStore.getPanelOpen(id) ?? true, () => true);
+  const panel = TUNING && open;
   const spacing = useSpacing();
   const [dials, setDials] = useState<unknown>(() => defaults(variant.dials));
   const [look, setLook] = useState(() => defaults(shared) as ResolvedValues<typeof shared>);
@@ -103,7 +107,7 @@ export function Viewer({ variant }: { variant: Variant }) {
       </div>
       {spacing ? <Spacing theme={theme} /> : null}
       <VariantDials variant={variant} onChange={setDials} />
-      <DialRoot position="top-right" theme="light" productionEnabled />
+      {TUNING ? <DialRoot position="top-right" theme="light" /> : null}
     </div>
   );
 }

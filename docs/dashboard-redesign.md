@@ -130,6 +130,7 @@ Also taken out by the user: the "ჩემი ფული" label under the char
 - The Cool points row keeps its logo "for now".
 - 17 Dec 2026: the start date and amount under the chart ("17 სექ · 9 188,59 ₾") are deleted. The user asked twice what it meant. The dashed
   line stays without a label; the green change under the total says the same.
+- 17 Dec 2026: DialKit is not on the published site ("no dialkit should be visible"), only while developing (`TUNING` in `Viewer.tsx`). The page takes the full width there.
 - 17 Dec 2026: Desk opens in dark ("should be darkmode default"). A theme picked with the switch still wins after a reload.
 - 17 Dec 2026: "give theme switcher please", marked above settings in the sidebar. A moon in light, a sun in dark. It drives the same
   setting as DialKit's Theme and is remembered after a reload. The whole page turns at once; only the icon moves.
