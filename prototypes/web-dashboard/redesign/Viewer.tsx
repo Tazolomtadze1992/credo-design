@@ -87,7 +87,7 @@ export function Viewer({ variant }: { variant: Variant }) {
   const style = {
     '--rd-scale': look.textScale, '--rd-density': look.density, '--rd-radius': `${look.radius}px`, '--rd-accent': look.colour.accent,
     '--rd-cta': look.mainButton === 'gradient' ? 'var(--gradient-1)' : look.colour.accent,
-    ...(look.theme === 'light' ? { '--rd-blue': look.colour.link, '--rd-blue-tint': `color-mix(in srgb, ${look.colour.link} 8%, transparent)` } : null),
+    ...(look.theme === 'light' ? { '--rd-blue': look.colour.link } : null),
     '--rd-size-figure': `${total.size}px`, '--rd-weight-figure': total.weight, '--rd-line-figure': total.lineHeight, '--rd-track-figure': `${total.spacing}em`,
     '--rd-size-title': `${titles.size}px`, '--rd-weight-title': titles.weight,
     '--rd-size-body': `${body.size}px`, '--rd-weight-body': body.weight, '--rd-size-small': `${small.size}px`, '--rd-weight-small': small.weight,

@@ -1,33 +1,18 @@
 import { useRef, useState } from 'react';
 import type { Customer } from '../../data';
-import { hiddenMoney, money } from '../../format';
+import { hiddenMoney } from '../../format';
 import { MoveMoney, type MoveStart } from '../../parts/MoveMoney';
 import { Pop } from '../../parts/Pop';
 import { useDismiss } from '../../parts/useDismiss';
 import { Line } from '../../ui';
 
-/** Cool points are the customer's, like a status, so they sit beside the name. What they are worth is in the card. */
-function Points({ points, hidden }: { points: number; hidden: boolean }) {
-  const [open, setOpen] = useState(false);
-  const pill = useRef<HTMLButtonElement>(null);
-  useDismiss(pill, open, () => setOpen(false));
-  const coin = (size: number) => <img src="/prototypes/dashboard/loyalty-logo.svg" alt="" width={size} height={size} />;
-  return (
-    <div className="desk-points">
-      <button ref={pill} type="button" className="rd-pill" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {coin(22)}<span className="desk-sr">Cool-ები</span>
-        {hidden ? <span aria-label="დამალულია">{hiddenMoney}</span> : String(points).replace(/\B(?=(\d{3})+$)/g, ' ')}
-      </button>
-      <Pop open={open}>
-        <button type="button">
-          {coin(40)}
-          <span><b>Cool-ები</b><small>{hidden ? hiddenMoney : money(points / 100)}</small></span>
-          <Line name="right" size={16} />
-        </button>
-      </Pop>
-    </div>
-  );
-}
+/** Cool points: the coin and how many. It is the way to their page, so nothing opens under it. */
+const Points = ({ points, hidden }: { points: number; hidden: boolean }) => (
+  <button type="button" className="rd-pill desk-points" title="Cool-ები">
+    <img src="/prototypes/dashboard/loyalty-logo.svg" alt="" width={22} height={22} /><span className="desk-sr">Cool-ები</span>
+    {hidden ? <span aria-label="დამალულია">{hiddenMoney}</span> : String(points).replace(/\B(?=(\d{3})+$)/g, ' ')}
+  </button>
+);
 
 /** Who is signed in, and the one button that moves money: people, bills and top-ups are all in its card. */
 export function Top({ customer, hidden, start, me }: { customer: Customer; hidden: boolean; start: MoveStart; /** The customer's photo and name here, not at the bottom of the rail. */ me: boolean }) {

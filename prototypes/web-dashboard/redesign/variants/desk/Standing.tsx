@@ -36,7 +36,7 @@ export function Standing({ customer, hidden, onHide, height, dots, shape, dim, o
   const points = useMemo(() => totalLine(customer), [customer]);
   const offered = ranges.filter(range => range.days <= historyDays(points));
   const [range, setRange] = useState<RangeKey>('quarter');
-  const days = (offered.find(entry => entry.key === range) ?? offered.at(-1)!).days;
+  const days = (offered.find(entry => entry.key === range) ?? offered[0]).days;
   const view = useMemo(() => chartView(points, days, shape), [points, days, shape]);
   const { stops } = view;
   const last = stops.length - 1;
@@ -177,7 +177,7 @@ export function Standing({ customer, hidden, onHide, height, dots, shape, dim, o
   const figure = `${parts.sign || (span && amount > 0 ? '+' : '')}${parts.whole}`;
   const said = hidden ? 'დამალულია' : `${figure},${parts.fraction} ${parts.currency}`;
 
-  const now = offered.find(entry => entry.days === days) ?? offered.at(-1)!;
+  const now = offered.find(entry => entry.days === days) ?? offered[0];
 
   return (
     <section className="desk-standing" aria-label="ჩემი ფული" data-state={span ? 'span' : cursor !== null ? 'day' : 'rest'} data-trend={trend}>
@@ -217,7 +217,7 @@ export function Standing({ customer, hidden, onHide, height, dots, shape, dim, o
       >
         <div className="desk-draw">
           <i ref={opening} className="desk-opening" style={{ top: percent(stops[0].y) }} />
-          <i ref={under} className="desk-dots" style={{ clipPath: view.under, opacity: cursor === null ? dots : dots * dim }} />
+          <i ref={under} className="desk-dots" style={{ clipPath: view.under, opacity: `calc(var(--desk-dots) * ${cursor === null ? dots : dots * dim})` }} />
           <svg className="desk-line desk-line--far" viewBox="0 0 1000 1000" preserveAspectRatio="none" style={{ opacity: cursor === null ? 1 : dim }}><path ref={far} d={view.path} /></svg>
           <div ref={litLine} className="desk-lit">
             <svg className="desk-line" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path ref={lit} d={view.path} /></svg>

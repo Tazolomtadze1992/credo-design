@@ -78,6 +78,10 @@
 @media (max-height: 720px) { .desk:has(.desk-rail-me) .desk-bills { display: none; } }
 
 /* ── Page ─────────────────────────────────────────────────────────────── */
+/* The chart stands out from the page as much in both themes. On light grey that takes the darker green of the amount over it,
+   and more of it in the dots: at one strength they stood out half as much there as on black. */
+.desk-standing { --desk-dots: 1.375; }
+.rd[data-theme='dark'] .desk-standing { --desk-dots: 1; }
 .desk-standing[data-trend='up'] { --desk-trend: var(--rd-up); --desk-trend-ink: var(--rd-in); }
 .desk[data-falling='red'] .desk-standing[data-trend='down'] { --desk-trend: var(--rd-down); --desk-trend-ink: var(--rd-down); }
 .rd[data-theme='dark'] .desk { --rd-glass: rgb(255 255 255 / calc(0.1 * var(--desk-glass))); --rd-shadow: var(--rd-rim), 0 10px 22px -4px rgb(0 0 0 / calc(0.4 * var(--desk-shadow))); --rd-shadow-pill: var(--rd-rim), 0 8px 18px -2px rgb(0 0 0 / calc(0.4 * var(--desk-shadow))); }
@@ -101,22 +105,18 @@
 .desk-person img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 .desk-who { display: flex; align-items: center; gap: 8px; }
 /* Cool points: lower than the button that moves money, so it doesn't read as one. */
-.desk-points { position: relative; }
-.desk-points > .rd-pill { position: relative; height: 36px; padding: 0 14px 0 8px; }
-.desk-points > .rd-pill::after { content: ''; position: absolute; inset: -4px; }
-.desk-points > .rd-pop { right: auto; left: 0; width: max-content; min-width: 224px; padding: 8px; --from: 20%; }
-.desk-points .rd-pop > button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 16px; transition: background-color 150ms; }
-.desk-points .rd-pop > button > svg { margin-left: auto; color: var(--rd-ink-3); }
-.desk-points .rd-pop > button > span, .desk-alone > span { display: block; line-height: var(--rd-line-row); }
-:is(.desk-points .rd-pop, .desk-alone) b { display: block; font-weight: var(--rd-weight-body); }
-:is(.desk-points .rd-pop, .desk-alone) small { display: block; color: var(--rd-ink-2); font-size: var(--rd-text-small); }
+.desk-top .desk-points { position: relative; height: 36px; padding: 0 14px 0 8px; }
+.desk-points::after { content: ''; position: absolute; inset: -4px; }
+.desk-alone > span { display: block; line-height: var(--rd-line-row); }
+.desk-alone b { display: block; font-weight: var(--rd-weight-body); }
+.desk-alone small { display: block; color: var(--rd-ink-2); font-size: var(--rd-text-small); }
 .desk-actions { position: relative; }
 /* Transfer Padding. The card under it uses the same number (--in in move-money.css), so the two arrows stay on one line. */
 .desk-actions > .rd-pill { padding: 0 calc(var(--desk-transfer-sides) + 1px) 0 var(--desk-transfer-sides); }
 /* With the photo in the sidebar the two pills face each other, so they are one size (Pill Height). The place to press stays at least 44px. */
 .desk:has(.desk-rail-me) .desk-top .rd-pill { position: relative; height: var(--desk-pill); }
 .desk:has(.desk-rail-me) .desk-top .rd-pill::after { content: ''; position: absolute; inset: min(0px, (var(--desk-pill) - 44px) / 2); }
-.desk:has(.desk-rail-me) .desk-points > .rd-pill { padding: 0 calc(var(--desk-pill) * 0.4) 0 calc((var(--desk-pill) - 22px) / 2); }
+.desk:has(.desk-rail-me) .desk-top .desk-points { padding: 0 calc(var(--desk-pill) * 0.4) 0 calc((var(--desk-pill) - 22px) / 2); }
 .desk-actions > .rd-pop { width: calc(var(--desk-transfer) * var(--rd-scale)); }
 
 /* ── The figure ───────────────────────────────────────────────────────── */
@@ -145,7 +145,7 @@
 .desk-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--desk-trend); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; transition: opacity 200ms; }
 .desk-line path { vector-effect: non-scaling-stroke; }
 /* Where the stretch of time opened: the level today is read against. */
-.desk-opening { position: absolute; inset-inline: 0; height: 1px; background: repeating-linear-gradient(to right, rgb(var(--rd-shade) / 0.18) 0 4px, transparent 4px 8px); }
+.desk-opening { position: absolute; inset-inline: 0; height: 1px; background: repeating-linear-gradient(to right, rgb(var(--rd-shade) / 0.3) 0 4px, transparent 4px 8px); }
 .rd[data-theme='dark'] .desk-opening { background: repeating-linear-gradient(to right, #ffffff3d 0 4px, transparent 4px 8px); }
 /* A fine screen of dots under the line, gone before it reaches the axis. */
 .desk-dots { position: absolute; inset: 0; background: radial-gradient(circle, var(--desk-trend) 0.55px, transparent 0.9px) 0 0 / 4px 4px; -webkit-mask-image: linear-gradient(#000 20%, #0000); mask-image: linear-gradient(#000 20%, #0000); transition: opacity 200ms; }
@@ -173,11 +173,17 @@
 .desk-ticks li[data-end] { translate: -100% 0; }
 
 /* ── Accounts ─────────────────────────────────────────────────────────── */
-/* Two by two until four fit in a row. The width is asked in em, so bigger text gets its room too. */
+/* Two by two until all fit in a row. The width is asked in em, so bigger text gets its room too. */
 .desk-products { container: desk-products / inline-size; display: grid; margin-top: var(--desk-near); font-size: var(--rd-text-body); }
 .desk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--desk-near); }
 .desk-tiles > li { position: relative; display: flex; min-width: 0; }
+/* Three leave no hole: the last one takes the whole second row. */
+.desk-tiles > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @container desk-products (min-width: 50em) { .desk-tiles { grid-template-columns: repeat(var(--kinds), minmax(0, 1fr)); } }
+@container desk-products (min-width: 37em) {
+  .desk-tiles:not(:has(> li:nth-child(4))) { grid-template-columns: repeat(var(--kinds), minmax(0, 1fr)); }
+  .desk-tiles > li:last-child:nth-child(odd) { grid-column: auto; }
+}
 .desk-tile { display: flex; flex-direction: column; width: 100%; min-width: 0; padding: var(--desk-pad); }
 .desk-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin-bottom: auto; padding-bottom: 16px; line-height: var(--rd-line-row); white-space: nowrap; }
 .desk-tile-top b { font-weight: var(--rd-weight-body); }
@@ -194,6 +200,10 @@
 .desk-each b { font-weight: inherit; }
 .desk-each li > button > span > svg[width='14'] { display: inline-block !important; margin-left: 5px; vertical-align: -2px; }
 .desk-tiles > li:nth-child(even) > .desk-each { right: 0; left: auto; --from: 75%; }
+@container desk-products (min-width: 37em) {
+  .desk-tiles:not(:has(> li:nth-child(4))) > li:nth-child(2) > .desk-each { right: auto; left: 0; --from: 25%; }
+  .desk-tiles:not(:has(> li:nth-child(4))) > li:nth-child(3) > .desk-each { right: 0; left: auto; --from: 75%; }
+}
 @container desk-products (min-width: 50em) {
   .desk-tiles > li:nth-child(2) > .desk-each { right: auto; left: 0; --from: 25%; }
   .desk-tiles > li:nth-child(n + 3) > .desk-each { right: 0; left: auto; --from: 75%; }
@@ -216,11 +226,12 @@
 .desk-art img { width: 100%; height: 100%; object-fit: cover; }
 .desk-art img + img { position: absolute; right: 5px; bottom: 5px; width: 17px; height: auto; }
 .desk-go { margin-left: auto; color: var(--rd-ink-3); }
+.desk-corner { color: var(--rd-ink-2); }
+/* The chart's green: it stands out from the card as much as the blue of the loan's ring beside it. */
 .desk-corner[data-kind='savings'] { color: var(--rd-up); }
-.desk-corner[data-kind='deposit'] { color: var(--rd-blue); }
 .desk-ring { flex: none; fill: none; stroke-width: 2.5; rotate: -90deg; }
-.desk-ring circle { stroke: var(--rd-pick); }
-.desk-ring circle + circle { stroke: var(--rd-accent); }
+.desk-ring circle { stroke: color-mix(in srgb, var(--rd-ink) 16%, transparent); }
+.desk-ring circle + circle { stroke: var(--rd-paid); stroke-linecap: round; }
 
 /* ── Rates ─────────────────────────────────────────────────────────────── */
 .desk-box { min-width: 0; padding: var(--desk-pad) var(--desk-pad) calc(var(--desk-pad) - 8px); }
@@ -233,7 +244,7 @@
 /* Both columns end on one line: the rows share the height that is left. */
 .desk-activity { display: flex; flex-direction: column; padding: var(--desk-pad) var(--desk-pad) calc(var(--desk-pad) - 8px); }
 .desk-names { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; }
-.desk-names > button { position: relative; color: var(--rd-ink-3); transition: color 150ms; }
+.desk-names > button { position: relative; color: var(--rd-ink-2); transition: color 150ms; }
 .desk-names > button::after { content: ''; position: absolute; inset: -10px -7px; }
 .desk-names > button[aria-pressed='true'] { color: var(--rd-ink); }
 .desk-rows { flex: 1; display: grid; grid-template-rows: repeat(var(--rows), 1fr); margin-top: 8px; }
@@ -261,7 +272,7 @@
   .desk-bills:hover { background: var(--rd-glass-on); }
   .desk-person:hover, .desk-eye:hover { background: var(--rd-sunk); color: var(--rd-ink); }
   .desk-names > button:hover { color: var(--rd-ink); }
-  .desk-row:hover, .desk-each li > button:hover, .desk-points .rd-pop > button:hover { background: var(--rd-hover); }
+  .desk-row:hover, .desk-each li > button:hover { background: var(--rd-hover); }
   /* The lines above and below the lit row would cut across its corners. */
   li:hover > .desk-row::before, li:hover + li > .desk-row::before { opacity: 0; }
   /* Lit at once under the mouse, and the lines go with it. Both come back together, softly. */

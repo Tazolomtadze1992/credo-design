@@ -49,7 +49,7 @@
 /* Which account it leaves from, and what it has. When that isn't enough, the same line says so. */
 .rd-move-from { margin: 4px calc(var(--in) - 8px) 24px; color: var(--rd-ink-2); font-size: var(--rd-text-small); font-weight: var(--rd-weight-small); line-height: var(--rd-line-text); text-align: center; }
 .rd-move-from > span { display: block; }
-.rd-move-pay[data-short] :is(input, .rd-move-amount > b, .rd-move-from > [data-short]) { color: var(--rd-bad); }
+.rd-move-pay[data-short] :is(input, .rd-move-amount > b, .rd-move-from > [data-short]) { color: var(--rd-down); }
 
 /* As far in as the rows' icons on the first step. */
 .rd-move-end { position: relative; margin: 0 calc(var(--in) - 8px) calc(var(--in) - 8px); }

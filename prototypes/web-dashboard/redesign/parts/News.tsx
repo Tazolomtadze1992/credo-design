@@ -155,7 +155,7 @@ export function News({ peek = 8, side = 'left', swap = { type: 'spring', visualD
   return (
     <section aria-labelledby={id} aria-roledescription="კარუსელი" onKeyDown={keys}>
       <header className="rd-head">
-        <h2 id={id} className="rd-title">სიახლეები</h2>
+        <h2 id={id} className="rd-title">შეთავაზებები</h2>
         <span className="nw-arrows">
           <button type="button" className="nw-arrow" aria-label="წინა" aria-disabled={order[0] === 0} onClick={press(-1)}><Line name="back" size={20} /></button>
           <button type="button" className="nw-arrow" aria-label="შემდეგი" onClick={press(1)}><Line name="forward" size={20} /></button>

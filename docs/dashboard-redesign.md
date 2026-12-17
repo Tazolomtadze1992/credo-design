@@ -30,7 +30,12 @@ Sources: his posts as studied in `~/Desktop/Claude/TcostaxBanking` and `~/Deskto
 [Wealthsimple: one year post-acquisition](https://performance.dev/wealthsimple-year-one).
 
 - One number straight on the page, then the evidence under it.
-- Grey first. Logos and photos are the only strong colours; green means money in.
+- Grey first. Logos and photos are the only strong colours; green means money in or a rise, red a fall or a problem, coral the button that sends, blue the focus ring.
+- 17 Dec 2026: five colour changes after a review with the two colour skills ("Make all five"). The tab that isn't picked has the grey of the periods (3.28 to 5.45 in light);
+  dark's second grey is `#b4b4b4` (APCA 51 to 60 on cards); the piggy, the % and the loan's ring lost their green and coral, which meant other things there
+  (the paid part of the ring is Credo's blue with round ends since, by the user: `#1e6e91`, and `#469bc3` of the same ramp in dark;
+  the piggy is green again, "this icon can be green": the chart's `--rd-up`, as strong on the card as the ring's blue); the green of amounts in light is
+  `#257a3d` (4.46 to 4.77 on the page) and the chart's line follows it; one red, and the unused tints are gone. White on the coral button is 3.00, below 4.5: left as it is, a question for Credo.
 - Dense, aligned rows with tabular numbers.
 - A raw line with every data point.
 - A move-money card: two main actions, the rest as rows.
@@ -82,6 +87,9 @@ Measured from the picture, and kept in `base.css`:
 Proposed, how Credo's page sits on it:
 
 - Top bar: the customer on the left; mobile, utilities and transfer on the right. All three open one floating card, already filled in.
+- 17 Dec 2026: the chart is stronger in light ("Use stronger colors"), where it "gets a bit lost". Measured as the distance from the page in OKLCH
+  lightness: the line takes the green of the amount (`--rd-in`, 0.34 to 0.43; dark is 0.54), the dots 40% to 55% (0.14 to 0.24, as in dark), the dashed line 18% to 30% (0.13 to 0.23).
+  Dark is unchanged. The red line was strong enough already (0.45).
 - The total, its change and the chart lie on the page itself. The fill is fine dots; the dashed line is where the period opened.
 - Accounts, Cool points, saved payments and rates are glass containers. News is a deck of cards, see below.
 - Operations and what is coming share one panel with two tabs. The pill in the side menu counts what is coming and opens that tab.
@@ -110,6 +118,7 @@ something similar? also simplify this arrows, just icons like tcosta please". So
   **Decided 17 Dec 2026: this throw stays**, also where it passes over the chart. Two replacements were tried to keep it off the chart and both
   turned down: a short fade ("got broke to fuck") and a card sliding in from the right ("wtf is this. we had good animation for this please
   bring that back how it was"). Don't change it without the user.
+- 17 Dec 2026: its title is შეთავაზებები, offers ("this should be offers"), the word the sidebar has for that page. Today's page, copied 1:1, still says სიახლეები.
 - It is in `parts/News.tsx` and `news.css`. DialKit has the strip's height, the side it leaves by and the spring.
 
 Also taken out by the user: the "ჩემი ფული" label under the chart.
@@ -148,6 +157,13 @@ Also taken out by the user: the "ჩემი ფული" label under the char
   their sides. Now 8 inside a part, 12 from a title to what it names and between tiles, 16 inside every card, 40 between sections in both columns
   (it was 30 and 18). Every row is 56 high, rates and operations. The line under the chart has 16 above and below. The 56 under the top bar and the 64 between the columns are as before.
   `--desk-section`, `--desk-near` and `--desk-pad` in `desk.css`; DialKit has Between Sections (it took the place of Above Accounts) and Card Padding.
+- 17 Dec 2026: "can we show 3 instead of 4 here?", and which was left open ("whatever u think is more needed"). Savings and deposits share one container, დანაზოგი, so nothing is
+  hidden: what I can spend, what I have put away, what I owe. Its list has each one with its digits or yearly rate. The last money added to savings shows only with four.
+  DialKit, Accounts, has both ("give in dialkit option to show 3 and 4"); three is the starting one, joining them is proposed.
+- 17 Dec 2026: the + beside the accounts is gone, and ყველა (all) is at the end of that title ("should we have add or show all?"). It was tried on ოპერაციები too and taken back: "that
+  arrows button was good keep that", "i have plans for that". Leave that button alone until the user says what it is for.
+  Today's page has ყველა there and no add. A new product starts from პროდუქტები in the sidebar. Its look is picked by the user from six ("Make it like C"):
+  the main text colour with the news titles' small right arrow (`.rd-all`), and on hover the arrow slides 2px, as on the news card. A grey box on hover was turned down: "not loving how hover breaks alignemnt". Not picked: grey text, a grey button, a glass pill, coral.
 - The sample customer "Many products" is the one DialKit starts with. Not used: a carousel, more rows of containers.
 - 17 Dec 2026: type on Desk, decided ("Make all five"). Four sizes: 36 the total, 16 titles and amounts on containers, 14 rows and buttons, 13 small
   text (was 12). Three weights: 600 for the total, titles and amounts on containers, 500 for everything at 14: names, amounts in rows,
@@ -160,6 +176,7 @@ Also taken out by the user: the "ჩემი ფული" label under the char
 - 17 Dec 2026: "give me also control in dialkit for this space", from the top bar to the total and the news: Desk, Layout, Under Top Bar. Decided: 56 ("under top 56 please"), was 28.
 - 17 Dec 2026: "Build both". Cool points are a pill beside the name (coin and count; the card under it has the name, what they are worth and
   the way in), no longer a row under the accounts. One button moves money, გადარიცხვა: top-ups and bills are in its card, one click further.
+  The card under Cool is gone since: "cool points on click shows this. please no". The pill is the way to the points' page, and what they are worth belongs there. Don't hang a card from it again.
   The operations list is one row shorter. Opening, closing and focus of every floating card is in `parts/useDismiss.ts`.
 - 17 Dec 2026: the Credo logo is off the transfer button: "this button with credo logo is weird. we never do that in real credo". It was coral with
   capitals for a moment ("Use coral"), then turned down: "too harsh bring back how it was". It is glass again, with the word only: the arrow
@@ -183,14 +200,15 @@ Also taken out by the user: the "ჩემი ფული" label under the char
 - 17 Dec 2026: "dialkits now mess. please remove everything for now". The panel has one dial, Transfer Width. The others are still in the code
   with their starting values: `shared` in `Viewer.tsx` and `dials` in `variants/desk/index.tsx`. A design lists the ones it shows in `show`.
   The theme is set in the sidebar, the hidden balances with the eye. The notes above that name a dial mean one that is off the panel now.
+- 17 Dec 2026: the periods go from the longest: 3 თვე, თვე, კვირა ("3 tve first -> tve -> kvira"). The page still opens with 3 თვე.
 - 17 Dec 2026: the picked period is a pill, like the top buttons ("can we also give this pill look?").
   The expand button beside ოპერაციები and the sidebar's highlight stay squarish: "Leave them". Don't propose rounding them again.
 - 17 Dec 2026: that pill is the same glass as the transfer button, not flat grey ("can we give active also glassy look").
   The line above the pills has the same colour as the lines between rows, `--rd-line` ("Make it the same"): every divider on Desk is 1px in that one colour.
   It is 32px high ("make period 32"); Period Height in DialKit changes it.
 - 17 Dec 2026: Profile in DialKit has a second version the user asked to see: the customer's photo at the bottom of the sidebar, with the name in its tooltip,
-  and Cool-ები alone at the left of the top bar. There both top pills are 40px ("Make both 40", and "Keep 40" after seeing 36; Pill Height in DialKit); with the photo in the top bar they stay 36 and 44. The top bar is still the starting one; not decided. If the sidebar wins, the short-window rules
-  under `.desk:has(.desk-rail-me)` replace the ones above them.
+  and Cool-ები alone at the left of the top bar. There both top pills are 40px ("Make both 40", and "Keep 40" after seeing 36; Pill Height in DialKit); with the photo in the top bar they stay 36 and 44. The sidebar is the
+  default, decided the same day ("make sidebar.bottom default"); the top bar version stays in DialKit.
 - 17 Dec 2026: the week and the month are drawn like the three months ("this chart looks amazing [...] other 2 tho looks trash"). They were stairs:
   every row a right angle. Now a day's rows are joined, nights are level and a big change leans a little (`series.ts`). The end of each day is exact.
   The made-up last week got 19 more rows that add up to zero (`lately` in `data.ts`), so figures and the line before 11 Dec stayed the same.

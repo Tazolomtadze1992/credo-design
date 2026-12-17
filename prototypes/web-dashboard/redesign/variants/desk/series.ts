@@ -12,10 +12,11 @@ export type Point = { t: number; value: number };
 export type Stop = { date: string; value: number; x: number; y: number };
 export type LineShape = 'raw' | 'steps' | 'daily';
 
+/** The longest first: it is the one the page opens with. */
 export const ranges = [
-  { key: 'week', label: 'კვირა', days: 7 },
-  { key: 'month', label: 'თვე', days: 30 },
   { key: 'quarter', label: '3 თვე', days: 91 },
+  { key: 'month', label: 'თვე', days: 30 },
+  { key: 'week', label: 'კვირა', days: 7 },
 ] as const;
 export type RangeKey = (typeof ranges)[number]['key'];
 

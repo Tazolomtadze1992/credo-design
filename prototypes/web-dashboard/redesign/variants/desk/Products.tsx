@@ -8,6 +8,10 @@ import { Line, Money } from '../../ui';
 const names: Record<AccountKind, string> = { card: 'ბარათი', savings: 'დანაზოგი', deposit: 'ანაბარი', loan: 'სესხი' };
 const several: Record<AccountKind, string> = { card: 'ბარათები', savings: 'დანაზოგები', deposit: 'ანაბრები', loan: 'სესხები' };
 
+/** What shares a container. Three: what I can spend, what I have put away, what I owe. Four: each kind alone. */
+export type Containers = 3 | 4;
+const groupings: Record<Containers, AccountKind[][]> = { 3: [['card'], ['savings', 'deposit'], ['loan']], 4: [['card'], ['savings'], ['deposit'], ['loan']] };
+
 /** What each product adds under its amount: the thing a customer would ask about it. */
 function Detail({ account, customer, hidden }: { account: Account; customer: Customer; hidden: boolean }) {
   if (account.kind === 'card') {
@@ -29,6 +33,8 @@ function CardPicture({ account: { face = 'dark' } }: { account: Account }) {
   return <span className="desk-card" data-face={face} aria-hidden="true">{faces[face] ? <img src={faces[face]} alt="" /> : null}<img src="/prototypes/card-mastercard-mark.svg" alt="" /></span>;
 }
 
+const CAP = 2.5 / (2 * Math.PI * 7.5); // how much of the ring its two round ends add: one line's width
+
 /** The corner says which product it is. The loan's ring is how much of it is paid. */
 function Corner({ account, hidden }: { account: Account; hidden: boolean }) {
   if (account.kind === 'card') return <CardPicture account={account} />;
@@ -37,7 +43,9 @@ function Corner({ account, hidden }: { account: Account; hidden: boolean }) {
   const paid = account.borrowed ? 1 - account.balances[0].amount / account.borrowed : 0;
   return (
     <svg className="desk-ring" width={20} height={20} viewBox="0 0 20 20" role="img" aria-label={hidden || !account.borrowed ? 'დაფარული ნაწილი' : `დაფარულია ${money(account.borrowed - account.balances[0].amount)}, ${money(account.borrowed)}-დან`}>
-      <circle cx={10} cy={10} r={7.5} /><circle cx={10} cy={10} r={7.5} pathLength={1} strokeDasharray={`${paid} 1`} />
+      <circle cx={10} cy={10} r={7.5} />
+      {/* The round ends are part of what is paid, so the ring never says more than it is. */}
+      {paid > 0 ? <circle cx={10} cy={10} r={7.5} pathLength={1} strokeDasharray={`${Math.max(0.001, paid - CAP)} 2`} strokeDashoffset={-CAP / 2} /> : null}
     </svg>
   );
 }
@@ -91,6 +99,7 @@ function Several({ accounts, customer, hidden, open, onOpen }: { accounts: Accou
   const id = useId();
   const tile = useRef<HTMLButtonElement>(null);
   const { kind } = accounts[0];
+  const title = accounts.every(account => account.kind === kind) ? several[kind] : names.savings;
   const [picked, setPicked] = useState(accounts[0].id);
   const shown = kind === 'card' ? accounts.find(account => account.id === picked) ?? accounts[0] : null;
   const [main = { currency: 'GEL' as const, amount: 0 }, ...others] = together(accounts);
@@ -113,7 +122,7 @@ function Several({ accounts, customer, hidden, open, onOpen }: { accounts: Accou
   return (
     <>
       <button ref={tile} type="button" className="rd-glass rd-glass--on desk-tile" aria-expanded={open} aria-controls={open ? id : undefined} title={shown ? `${shown.name} •• ${shown.tail}` : undefined} onClick={press}>
-        <span className="desk-tile-top"><span><b>{several[kind]}</b> <small>{accounts.length}</small><Line name="down" size={14} /></span><Corner account={whole} hidden={hidden} /></span>
+        <span className="desk-tile-top"><span><b>{title}</b> <small>{accounts.length}</small><Line name="down" size={14} /></span><Corner account={whole} hidden={hidden} /></span>
         {shown ? (
           <span className="desk-tile-shown">
             <span className="desk-sr">{shown.name}, {shown.tail}</span>
@@ -132,9 +141,9 @@ function Several({ accounts, customer, hidden, open, onOpen }: { accounts: Accou
           {accounts.map(account => (
             <li key={account.id}>
               <button type="button" title={account.name} aria-pressed={shown ? account === shown : undefined} onClick={shown ? () => { setPicked(account.id); onOpen(false); tile.current?.focus(); } : undefined}>
-                {/* Every deposit has the same sign, and it is on the tile already. */}
-                {kind === 'deposit' ? null : <span className="desk-each-mark"><Corner account={account} hidden={hidden} /></span>}
-                <span>{short(account)}<small>{kind === 'card' ? account.tail : account.rate ? percent(account.rate) : null}</small>{account === shown ? <Line name="check" size={14} /> : null}</span>
+                {/* Only where the picture tells them apart: which card, how much of the loan is paid. */}
+                {kind === 'savings' || kind === 'deposit' ? null : <span className="desk-each-mark"><Corner account={account} hidden={hidden} /></span>}
+                <span>{short(account)}<small>{kind === 'loan' ? null : account.rate ? percent(account.rate) : account.tail}</small>{account === shown ? <Line name="check" size={14} /> : null}</span>
                 <b><Money amount={account.balances[0].amount} currency={account.balances[0].currency} hidden={hidden} /></b>
               </button>
             </li>
@@ -145,16 +154,16 @@ function Several({ accounts, customer, hidden, open, onOpen }: { accounts: Accou
   );
 }
 
-/** One glass container for each kind of product, never more than four. */
-export function Products({ customer, hidden }: { customer: Customer; hidden: boolean }) {
+/** One glass container for each group of products. */
+export function Products({ customer, hidden, containers }: { customer: Customer; hidden: boolean; containers: Containers }) {
   const { accounts } = customer;
   const [open, setOpen] = useState<AccountKind | null>(null);
-  const kinds = (Object.keys(names) as AccountKind[]).map(kind => accounts.filter(account => account.kind === kind)).filter(group => group.length);
+  const kinds = groupings[containers].map(kinds => accounts.filter(account => kinds.includes(account.kind))).filter(group => group.length);
   return (
     <section aria-labelledby="desk-accounts">
       <header className="rd-head">
         <h2 id="desk-accounts" className="rd-title">ანგარიშები და ბარათები</h2>
-        <button type="button" className="rd-round" aria-label="ახალი პროდუქტი" title="ახალი პროდუქტი"><Line name="plus" size={16} /></button>
+        <button type="button" className="rd-all" aria-label="ყველა ანგარიში და ბარათი">ყველა<Line name="right" size={16} /></button>
       </header>
       <div className="desk-products">
         {accounts.length === 1 ? <Alone account={accounts[0]} /> : <ul className="desk-tiles" style={{ '--kinds': kinds.length } as CSSProperties}>

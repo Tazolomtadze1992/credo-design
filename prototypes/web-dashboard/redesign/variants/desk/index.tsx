@@ -7,7 +7,7 @@ import { defineVariant, type VariantProps } from '../../types';
 import { News as NewsDeck, Rates as RatesTable } from '../../parts';
 import type { MoveStart } from '../../parts/MoveMoney';
 import { Activity, type ActivityTab } from './Activity';
-import { Products as Accounts } from './Products';
+import { Products as Accounts, type Containers } from './Products';
 import { Rail as SideRail } from './Rail';
 import { Standing as Chart, type Focus } from './Standing';
 import { Top as TopBar } from './Top';
@@ -15,7 +15,8 @@ import type { LineShape } from './series';
 import './desk.css';
 
 const dials = {
-  profile: { type: 'select', options: [{ value: 'top', label: 'Top bar' }, { value: 'rail', label: 'Sidebar, bottom' }], default: 'top' },
+  accounts: { type: 'select', options: [{ value: '3', label: '3, savings together' }, { value: '4', label: '4, each kind' }], default: '3' },
+  profile: { type: 'select', options: [{ value: 'top', label: 'Top bar' }, { value: 'rail', label: 'Sidebar, bottom' }], default: 'rail' },
   pillHeight: [40, 32, 48, 1],
   logoSize: [28, 16, 40, 1],
   periodHeight: [32, 28, 48, 1],
@@ -68,7 +69,7 @@ function Page({ customer, hidden, onHide, theme, onTheme, dials: dial }: Variant
             dim={dial.chart.dimOutside}
             onFocus={setFocus}
           />
-          <Products key={`products-${customer.total}`} customer={customer} hidden={hidden} />
+          <Products key={`products-${customer.total}`} customer={customer} hidden={hidden} containers={Number(dial.accounts) as Containers} />
           <section className="rd-glass desk-box" aria-label="ვალუტის კურსები"><Rates /></section>
         </main>
         <aside className="desk-side">
@@ -80,4 +81,4 @@ function Page({ customer, hidden, onHide, theme, onTheme, dials: dial }: Variant
   );
 }
 
-export const desk = defineVariant({ id: 'desk', name: 'Desk', idea: 'Where I stand', dials, show: ['profile', 'pillHeight', 'logoSize', 'periodHeight', 'betweenSections', 'cardPadding', 'transferPadding', 'transferWidth'], Page });
+export const desk = defineVariant({ id: 'desk', name: 'Desk', idea: 'Where I stand', dials, show: ['accounts', 'profile', 'pillHeight', 'logoSize', 'periodHeight', 'betweenSections', 'cardPadding', 'transferPadding', 'transferWidth'], Page });

@@ -52,7 +52,6 @@
   --rd-shadow: var(--rd-rim), 0 1px 2px rgb(var(--rd-shade) / 0.025), 0 10px 22px -4px rgb(var(--rd-shade) / 0.05);
   --rd-shadow-pill: var(--rd-rim), 0 1px 2px rgb(var(--rd-shade) / 0.03), 0 8px 18px -2px rgb(var(--rd-shade) / 0.075);
   --rd-shadow-raised: 0 1px 2px rgb(var(--rd-shade) / 0.06), 0 4px 12px -2px rgb(var(--rd-shade) / 0.09);
-  --rd-shadow-sunk: none;
   --rd-shadow-cta: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 1px 2px rgb(var(--rd-shade) / 0.16), 0 4px 8px -4px rgb(var(--rd-shade) / 0.24);
   --rd-shadow-float: var(--rd-rim), 0 2px 6px rgb(var(--rd-shade) / 0.04), 0 24px 56px -12px rgb(var(--rd-shade) / 0.2);
 
@@ -61,18 +60,17 @@
   --rd-ink-2: #666666;
   --rd-ink-3: #8a8a8a;
 
-  /* Meaning. Coral: the button that sends money. Blue: focus. Green: money in, a rise. Red: a fall, or a problem. */
+  /* Meaning. Coral: the button that sends money. Blue: focus. Green: money in, a rise. Red: a fall, or a problem.
+     What a product is, is said in ink, but for the piggy: its green is the user's. */
   --rd-accent: #fc6250;
   --rd-on-accent: #ffffff;
   /* The main button's fill. The app's own is a coral to rose gradient; a dial switches back to it. */
   --rd-cta: var(--rd-accent);
   --rd-blue: #1e6e91;
-  --rd-blue-tint: #1e6e9114;
-  --rd-in: #2a7f3e;
-  --rd-up: #3f9b58; /* the line itself: brighter than text may be */
+  --rd-paid: #1e6e91; /* how much of a loan is paid: Credo's blue, and the lighter one of the same ramp in dark */
+  --rd-in: #257a3d;
+  --rd-up: var(--rd-in); /* the chart's line. In dark it is a little deeper than the text */
   --rd-down: #b8291f;
-  --rd-in-tint: #2f7d3b14;
-  --rd-bad: #c9372c;
 
   --rd-ease: cubic-bezier(0.2, 0, 0, 1);
   /* Whatever enters, leaves or answers a press. The same as OUT in parts/motion.ts. */
@@ -109,21 +107,19 @@
   --rd-shadow-raised: inset 0 1px 0 #ffffff1a, 0 1px 2px #00000066;
   --rd-shadow-float: var(--rd-rim), 0 24px 56px -12px #000000cc;
   --rd-ink: #f4f4f4;
-  --rd-ink-2: #a3a3a3;
+  --rd-ink-2: #b4b4b4;
   --rd-ink-3: #7d7d7d;
   --rd-blue: #7fb9d3;
-  --rd-blue-tint: #7fb9d326;
+  --rd-paid: #469bc3;
   --rd-in: #6fc787;
-  --rd-in-tint: #7fc98a1f;
   --rd-up: #58b872;
   --rd-down: #ff8278;
-  --rd-bad: #ff8278;
   color-scheme: dark;
 }
 
 /* The first greys, with a little of Credo's navy in them. Neutral is the user's choice (17 Dec 2026); this stays as a dial, at their request. */
 .rd[data-greys='tinted'] { --rd-shade: 12 44 58; --rd-page: #eff2f3; --rd-ink: #111c23; --rd-ink-2: #5b6870; --rd-ink-3: #7c8991; }
-.rd[data-greys='tinted'][data-theme='dark'] { --rd-shade: 0 0 0; --rd-page: #0b0e10; --rd-float: #1a2024f5; --rd-raised: #2d353a; --rd-ink: #f0f3f4; --rd-ink-2: #a1abb1; --rd-ink-3: #7d888f; }
+.rd[data-greys='tinted'][data-theme='dark'] { --rd-shade: 0 0 0; --rd-page: #0b0e10; --rd-float: #1a2024f5; --rd-raised: #2d353a; --rd-ink: #f0f3f4; --rd-ink-2: #b1bac0; --rd-ink-3: #7d888f; }
 
 /* Glass: a container on the page. --on: it can be pressed, so it answers the pointer. */
 .rd-glass { border-radius: var(--rd-radius); background: var(--rd-glass); box-shadow: var(--rd-shadow); }

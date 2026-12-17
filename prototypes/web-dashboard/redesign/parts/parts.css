@@ -16,12 +16,15 @@
 .rd-pill[aria-expanded='true'] > svg:last-child { rotate: 180deg; }
 .rd-pill:active { scale: 0.97; transition-duration: 180ms, 120ms; }
 
-.rd-round, .rd-square { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--rd-pick); transition: background-color 150ms, opacity 150ms; }
-.rd-square { border-radius: 9px; background: var(--rd-sunk); }
-.rd-bare { background: none; }
-.rd-round:disabled { opacity: 0.35; cursor: default; }
 /* Drawn at 32, pressed at 44. */
-.rd-round::after, .rd-square::after { content: ''; position: absolute; inset: -6px; }
+.rd-square { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--rd-sunk); transition: background-color 150ms; }
+.rd-square::after { content: ''; position: absolute; inset: -6px; }
+
+/* The way to a section's whole page: the word and the arrow the news titles have. On hover the arrow slides as it does there: a grey box
+   behind it stuck out past the column. The arrow's tip ends on the column's edge. 32 high, pressed at 44. */
+.rd-all { position: relative; display: flex; align-items: center; gap: 2px; flex: none; height: 32px; margin-right: -4px; color: var(--rd-ink); font-weight: var(--rd-weight-body); white-space: nowrap; }
+.rd-all svg { transition: translate 200ms var(--rd-ease); }
+.rd-all::after { content: ''; position: absolute; inset: -6px -4px -6px -12px; }
 
 /* Choices in a line. The picked one lies on the same glass as a pill button, and the glass slides. */
 .rd-tabs { position: relative; display: inline-flex; isolation: isolate; gap: 2px; }
@@ -51,11 +54,13 @@
 
 @media (hover: hover) {
   .rd-pill:hover { background: var(--rd-glass-on); }
-  .rd-round:not(:disabled):hover, .rd-square:hover { background: rgb(var(--rd-shade) / 0.12); }
-  .rd[data-theme='dark'] :is(.rd-round:not(:disabled):hover, .rd-square:hover) { background: #ffffff2e; }
+  .rd-all:hover svg { translate: 2px 0; }
+  .rd-square:hover { background: rgb(var(--rd-shade) / 0.12); }
+  .rd[data-theme='dark'] .rd-square:hover { background: #ffffff2e; }
   .rd-tabs > button:hover { color: var(--rd-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rd-tabs[data-ready] > i, .rd-pill > svg:last-child { transition: none; }
   .rd-pill:active { scale: 1; }
+  .rd-all:hover svg { translate: none; }
 }
