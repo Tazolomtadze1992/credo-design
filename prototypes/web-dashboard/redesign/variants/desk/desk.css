@@ -247,7 +247,8 @@
 .desk-names > button { position: relative; color: var(--rd-ink-2); transition: color 150ms; }
 .desk-names > button::after { content: ''; position: absolute; inset: -10px -7px; }
 .desk-names > button[aria-pressed='true'] { color: var(--rd-ink); }
-.desk-rows { flex: 1; display: grid; grid-template-rows: repeat(var(--rows), 1fr); margin-top: 8px; }
+/* More room over the first row than between two rows, so the header stands apart from the list: 36 to the first logo, 24 from logo to logo. */
+.desk-rows { flex: 1; display: grid; grid-template-rows: repeat(var(--rows), 1fr); margin-top: 24px; }
 .desk-rows > li + li .desk-row::before { content: ''; position: absolute; inset: 0 8px auto; height: 1px; background: var(--rd-line); }
 /* The longer list keeps the place for both, so nothing else on the page moves. What is coming may be one payment or ten: its panel ends with the last. */
 .desk-place { display: grid; min-width: 0; }
