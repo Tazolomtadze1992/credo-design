@@ -1,0 +1,165 @@
+/* What the redesigns share: quiet ink, quiet surfaces, one type scale, and a shield against the site's own styles.
+   DialKit changes the --rd-* values; a variant reads them and adds its own classes with its own prefix. */
+
+.rd {
+  /* Set by the viewer. --rd-h is the visible height: use it for sticky, full-height columns. */
+  --rd-h: 900px;
+
+  /* Type: four sizes, each with one weight. DialKit's Type section sets --rd-size-*, --rd-weight-*, --rd-line-* and --rd-track-figure;
+     styles read --rd-text-* for a size, so the one dial for bigger text still moves them all. Figure: the total. */
+  --rd-scale: 1;
+  --rd-size-figure: 36px;
+  --rd-size-title: 16px;
+  --rd-size-body: 14px;
+  --rd-size-small: 13px;
+  --rd-text-figure: calc(var(--rd-size-figure) * var(--rd-scale));
+  --rd-text-title: calc(var(--rd-size-title) * var(--rd-scale));
+  --rd-text-body: calc(var(--rd-size-body) * var(--rd-scale));
+  --rd-text-small: calc(var(--rd-size-small) * var(--rd-scale));
+  --rd-weight-figure: 600;
+  --rd-weight-title: 600;
+
+  --rd-weight-body: 500;
+  --rd-weight-small: 400;
+  --rd-line-figure: 1.25;
+  --rd-line-row: 1.4;
+  --rd-line-text: 1.5;
+  --rd-track-figure: -0.025em;
+
+  /* Space inside rows and between sections moves with one dial. */
+  --rd-density: 1;
+  --rd-row: calc(48px * var(--rd-density));
+  --rd-gap: calc(24px * var(--rd-density));
+
+  --rd-radius: 16px;
+  --rd-radius-small: calc(var(--rd-radius) * 0.5);
+
+  /* The material, measured on the screen the user chose as the foundation (Wealthsimple's web app, 17 Dec 2026):
+     a #f2f2f2 page, and glass on it: white at half strength (#f8f8f8), a lighter rim, one soft shadow straight down. No grey outline anywhere.
+     Pointed at, glass turns white. What is picked is a flat darker square, not a raised thumb. */
+  --rd-shade: 0 0 0;
+  --rd-page: #f2f2f2;
+  --rd-glass: #ffffff80;
+  --rd-glass-on: #ffffff;
+  --rd-rim: inset 0 0 0 1px #ffffff8c, inset 0 1px 0 #ffffffb3;
+  --rd-float: #fafafaf5; /* glass that lies over the page: with a blur behind it */
+  --rd-raised: #ffffff;
+  --rd-pick: rgb(var(--rd-shade) / 0.075);
+  --rd-sunk: rgb(var(--rd-shade) / 0.055);
+  --rd-hover: rgb(var(--rd-shade) / 0.035);
+  --rd-press: rgb(var(--rd-shade) / 0.08);
+  --rd-line: rgb(var(--rd-shade) / 0.06);
+  --rd-shadow: var(--rd-rim), 0 1px 2px rgb(var(--rd-shade) / 0.025), 0 10px 22px -4px rgb(var(--rd-shade) / 0.05);
+  --rd-shadow-pill: var(--rd-rim), 0 1px 2px rgb(var(--rd-shade) / 0.03), 0 8px 18px -2px rgb(var(--rd-shade) / 0.075);
+  --rd-shadow-raised: 0 1px 2px rgb(var(--rd-shade) / 0.06), 0 4px 12px -2px rgb(var(--rd-shade) / 0.09);
+  --rd-shadow-sunk: none;
+  --rd-shadow-cta: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 1px 2px rgb(var(--rd-shade) / 0.16), 0 4px 8px -4px rgb(var(--rd-shade) / 0.24);
+  --rd-shadow-float: var(--rd-rim), 0 2px 6px rgb(var(--rd-shade) / 0.04), 0 24px 56px -12px rgb(var(--rd-shade) / 0.2);
+
+  /* Ink. Small text uses --rd-ink-2 at the lightest; --rd-ink-3 is for chart axes and idle icons. */
+  --rd-ink: #111111;
+  --rd-ink-2: #666666;
+  --rd-ink-3: #8a8a8a;
+
+  /* Meaning. Coral: the button that sends money. Blue: focus. Green: money in, a rise. Red: a fall, or a problem. */
+  --rd-accent: #fc6250;
+  --rd-on-accent: #ffffff;
+  /* The main button's fill. The app's own is a coral to rose gradient; a dial switches back to it. */
+  --rd-cta: var(--rd-accent);
+  --rd-blue: #1e6e91;
+  --rd-blue-tint: #1e6e9114;
+  --rd-in: #2a7f3e;
+  --rd-up: #3f9b58; /* the line itself: brighter than text may be */
+  --rd-down: #b8291f;
+  --rd-in-tint: #2f7d3b14;
+  --rd-bad: #c9372c;
+
+  --rd-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Whatever enters, leaves or answers a press. The same as OUT in parts/motion.ts. */
+  --rd-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* A damped spring with 1% overshoot, from the T. Costa studies. Runs about 540ms. */
+  --rd-spring: linear(0, 0.025, 0.075, 0.143, 0.221, 0.304, 0.387, 0.468, 0.544, 0.615, 0.679, 0.736, 0.786, 0.829, 0.867, 0.898, 0.924, 0.945, 0.963, 0.976, 0.987, 0.996, 1.002, 1.006, 1.009, 1.01, 1.011, 1.012, 1.011, 1.011, 1.01, 1.009, 1.008, 1.007, 1.006, 1.005, 1.005, 1.004, 1.003, 1.003, 1);
+
+  position: relative;
+  min-height: var(--rd-h);
+  background: var(--rd-page);
+  color: var(--rd-ink);
+  font: var(--rd-weight-small) var(--rd-text-body) / var(--rd-line-text) var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  color-scheme: light;
+  container: rd / inline-size;
+}
+
+.rd[data-theme='dark'] {
+  --rd-shade: 0 0 0;
+  --rd-page: #0e0e0e;
+  --rd-glass: #ffffff0d;
+  --rd-glass-on: #ffffff17;
+  --rd-rim: inset 0 0 0 1px #ffffff0a, inset 0 1px 0 #ffffff12;
+  --rd-float: #1f1f1ff5;
+  --rd-raised: #333333;
+  --rd-pick: #ffffff1f;
+  --rd-sunk: #ffffff12;
+  --rd-hover: #ffffff0d;
+  --rd-press: #ffffff1a;
+  --rd-line: #ffffff12;
+  --rd-shadow: var(--rd-rim), 0 10px 22px -4px #00000066;
+  --rd-shadow-pill: var(--rd-rim), 0 8px 18px -2px #00000066;
+  --rd-shadow-raised: inset 0 1px 0 #ffffff1a, 0 1px 2px #00000066;
+  --rd-shadow-float: var(--rd-rim), 0 24px 56px -12px #000000cc;
+  --rd-ink: #f4f4f4;
+  --rd-ink-2: #a3a3a3;
+  --rd-ink-3: #7d7d7d;
+  --rd-blue: #7fb9d3;
+  --rd-blue-tint: #7fb9d326;
+  --rd-in: #6fc787;
+  --rd-in-tint: #7fc98a1f;
+  --rd-up: #58b872;
+  --rd-down: #ff8278;
+  --rd-bad: #ff8278;
+  color-scheme: dark;
+}
+
+/* The first greys, with a little of Credo's navy in them. Neutral is the user's choice (17 Dec 2026); this stays as a dial, at their request. */
+.rd[data-greys='tinted'] { --rd-shade: 12 44 58; --rd-page: #eff2f3; --rd-ink: #111c23; --rd-ink-2: #5b6870; --rd-ink-3: #7c8991; }
+.rd[data-greys='tinted'][data-theme='dark'] { --rd-shade: 0 0 0; --rd-page: #0b0e10; --rd-float: #1a2024f5; --rd-raised: #2d353a; --rd-ink: #f0f3f4; --rd-ink-2: #a1abb1; --rd-ink-3: #7d888f; }
+
+/* Glass: a container on the page. --on: it can be pressed, so it answers the pointer. */
+.rd-glass { border-radius: var(--rd-radius); background: var(--rd-glass); box-shadow: var(--rd-shadow); }
+.rd-glass--on { transition: background-color 180ms, scale 250ms var(--rd-ease); }
+.rd-glass--on:active { scale: 0.985; transition-duration: 180ms, 120ms; }
+@media (hover: hover) { .rd-glass--on:hover { background: var(--rd-glass-on); } }
+@media (prefers-reduced-motion: reduce) { .rd-glass--on:active { scale: 1; } }
+
+/* app/docs.css styles bare tags for the documentation. Undo it here, with no weight of our own. */
+:where(.rd) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure, table, thead, tbody, tr, th, td) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-align: inherit; text-transform: none; }
+:where(.rd) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, dt) { display: block; max-width: none; }
+:where(.rd) :is(ul, ol) { list-style: none; }
+:where(.rd) table { border-collapse: collapse; width: 100%; }
+:where(.rd) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+:where(.rd) input { font: inherit; color: inherit; }
+:where(.rd) img { display: block; }
+.rd :focus-visible { outline: 2px solid var(--rd-blue); outline-offset: 2px; }
+
+/* The one filled button: lit from above, pressed into the card. The app's gradient is a dial. */
+.rd .mc-btn.mc-btn--primary:not(:disabled) { background: var(--rd-cta); color: var(--rd-on-accent); font-size: var(--rd-text-body); font-weight: var(--rd-weight-body); line-height: var(--rd-line-row); box-shadow: var(--rd-shadow-cta); transition: scale 250ms var(--rd-ease), box-shadow 250ms var(--rd-ease), background-color 150ms; }
+.rd .mc-btn.mc-btn--primary:not(:disabled):active { scale: 0.975; box-shadow: inset 0 1px 3px #00000024, inset 0 0 0 1px #0000000f; transition-duration: 120ms; }
+@media (hover: hover) { .rd .mc-btn.mc-btn--primary:not(:disabled):hover:not(:active) { background: linear-gradient(#ffffff17, #ffffff17), var(--rd-cta); } }
+@media (prefers-reduced-motion: reduce) { .rd .mc-btn.mc-btn--primary:not(:disabled):active { scale: 1; } }
+
+/* A logo or a photo at the start of a row (ui.tsx, Art). The ring keeps a white logo from dissolving into the card. */
+.rd-art { position: relative; display: block; flex: none; border-radius: 50%; }
+.rd-art[data-kind] { overflow: hidden; background: #ffffff; }
+.rd-art[data-kind='person'] { background: var(--rd-sunk); }
+.rd-art[data-kind]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--rd-shade) / 0.05); }
+.rd[data-theme='dark'] .rd-art[data-kind]::after { box-shadow: inset 0 0 0 1px #ffffff1f; }
+.rd-art img { width: 100%; height: 100%; object-fit: cover; }
+.rd-art img[src*='nikora'], .rd-art img[src*='telasi'] { padding: 17%; object-fit: contain; }
+/* Some files are drawn on a disc a little smaller than the file. The circle takes the disc's colour, so every logo in a column is the same shape. */
+.rd-art:has(img[src*='spotify']), .rd-art:has(img[src*='netflix']) { background: #000000; }
+.rd-art:has(img[src*='mcdonalds']) { background: #d52b1e; }
+.rd-art:has(img[src*='xiaomi']) { background: #ff6900; }
+.rd-art .rd-art-mark { position: absolute; inset: 0; margin: auto; width: 60%; height: auto; }
+/* The moment the theme turns: everything changes together, only the sun and moon move. */
+.rd[data-turning] *:not(.desk-theme *), .rd[data-turning] *:not(.desk-theme *)::before, .rd[data-turning] *:not(.desk-theme *)::after { transition: none !important; }

@@ -1,0 +1,288 @@
+{
+  "Button": {
+    "slug": "buttons",
+    "title": "Buttons",
+    "asks": [
+      "Hit region at least 44×44 pt. The small 40px button needs an invisible 44pt tap area.",
+      "One or two prominent (gradient) buttons per view; the rest secondary or text.",
+      "Use style, not size, to mark the preferred option in a pair.",
+      "Start labels with a verb: “გადარიცხვა”, not “კარგი”.",
+      "Never give the primary style to a destructive action; use destructive and pair it with Cancel.",
+      "When an action takes time, show a spinner inside the button and change the label (“იგზავნება…”)."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "Small size is 40px tall, with a 44pt tap area."
+      },
+      {
+        "verdict": "warn",
+        "text": "White label on the gradient’s orange end is about 3:1. Fine for the 16px bold label, never for regular text."
+      },
+      {
+        "verdict": "pass",
+        "text": "Busy shows a spinner inside the button and keeps its width."
+      }
+    ]
+  },
+  "IconButton": {
+    "slug": "buttons",
+    "title": "Buttons",
+    "asks": [
+      "Hit region at least 44×44 pt even when the icon is 24px.",
+      "Use familiar icons for familiar actions, and give every icon-only button an accessibility label."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "40px variant has a 44pt tap area."
+      }
+    ]
+  },
+  "Chip": {
+    "slug": "toggles",
+    "title": "Toggles",
+    "asks": [
+      "A chip that stays selected is a toggle-like button: make the selected state obvious by fill or a checkmark, not by colour alone."
+    ],
+    "checks": []
+  },
+  "Switch": {
+    "slug": "toggles",
+    "title": "Toggles",
+    "asks": [
+      "On iOS, use a switch only inside a list row; the row text explains what it controls.",
+      "Outside a list, use a button that toggles instead.",
+      "The on and off states must differ by more than colour."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "44×24, with a 44pt tap area."
+      }
+    ]
+  },
+  "Checkbox": {
+    "slug": "toggles",
+    "title": "Toggles",
+    "asks": [
+      "Use checkboxes for multiple independent choices; show a mixed state when a parent controls children."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "The box is 20px. The box and its label take taps up to 44pt."
+      }
+    ]
+  },
+  "Radio": {
+    "slug": "toggles",
+    "title": "Toggles",
+    "asks": [
+      "Radios are for one choice among two to five options. More than about five: use a dropdown.",
+      "For a single on/off choice prefer a checkbox or switch."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "The dot is 20px. The dot and its label take taps up to 44pt."
+      }
+    ]
+  },
+  "SelectCard": {
+    "slug": "toggles",
+    "title": "Toggles",
+    "asks": [
+      "One choice among a few clearly labelled options; the whole card is the tap target."
+    ],
+    "checks": []
+  },
+  "SegmentedControl": {
+    "slug": "segmented-controls",
+    "title": "Segmented controls",
+    "asks": [
+      "Switch between closely related views, not between app sections (that is the tab bar).",
+      "No more than about five segments on iPhone, equal widths.",
+      "Noun labels; text or icons, not both.",
+      "Never mix actions with selection in one control."
+    ],
+    "checks": []
+  },
+  "TabBar": {
+    "slug": "tab-bars",
+    "title": "Tab bars",
+    "asks": [
+      "For navigation between top-level sections only, never for actions.",
+      "Keep it visible on every top-level screen; only a modal may cover it.",
+      "Never hide or disable a tab; explain an empty section instead.",
+      "Single-word labels; badges only for critical news."
+    ],
+    "checks": [
+      {
+        "verdict": "fail",
+        "text": "Labels are 10px, below the 11pt minimum. Move to 11px."
+      }
+    ]
+  },
+  "PageHeader": {
+    "slug": "toolbars",
+    "title": "Toolbars",
+    "asks": [
+      "Show where people are (title) and how to go back.",
+      "Keep bar actions few and related to the current view."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "Back and the 40px actions have 44pt tap areas."
+      }
+    ]
+  },
+  "TextField": {
+    "slug": "text-fields",
+    "title": "Text fields",
+    "asks": [
+      "Keep a visible label; a placeholder alone disappears while typing.",
+      "Show the right keyboard: numeric for amounts and codes, email for e-mail.",
+      "Secure fields for passwords; offer a clear (×) button at the trailing end.",
+      "Validate when people leave the field (e-mail) or before they leave (new password), and put the message right under the field."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "Floating label keeps the field’s purpose visible."
+      }
+    ]
+  },
+  "AmountInput": {
+    "slug": "text-fields",
+    "title": "Text fields",
+    "asks": [
+      "Use a number formatter: numeric keyboard, ₾ and decimals follow the person’s locale.",
+      "Never assume the display format; Georgian uses a comma decimal in some contexts."
+    ],
+    "checks": []
+  },
+  "CodeInput": {
+    "slug": "text-fields",
+    "title": "Text fields",
+    "asks": [
+      "Mark the field as a one-time code so iOS can offer the code from Messages.",
+      "Numeric keyboard; move focus automatically between cells."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "64×64 cells are well above 44pt."
+      }
+    ]
+  },
+  "SearchField": {
+    "slug": "search-fields",
+    "title": "Search fields",
+    "asks": [
+      "Placeholder says what can be searched; show a clear button while typing.",
+      "Show results as people type when it is fast enough."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "48px tall."
+      }
+    ]
+  },
+  "Message": {
+    "slug": "feedback",
+    "title": "Feedback",
+    "asks": [
+      "Put status next to the thing it describes rather than in a dialog.",
+      "Match the interruption to the importance: a banner for status, an alert dialog only for critical, actionable news.",
+      "Avoid timers that dismiss before people can read; let them close it.",
+      "Pair colour with an icon, as the banner does.",
+      "Brief, precise feedback; do not block the next action."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "Each tone has its own icon, so colour is not the only signal."
+      }
+    ]
+  },
+  "ResultMark": {
+    "slug": "feedback",
+    "title": "Feedback",
+    "asks": [
+      "Confirm significant actions like a completed transfer; people otherwise only need to hear about failures.",
+      "On failure, say what happened and what to do next."
+    ],
+    "checks": []
+  },
+  "Badge": {
+    "slug": "feedback",
+    "title": "Feedback",
+    "asks": [
+      "Badges flag status; reserve red count badges for critical items.",
+      "Status must read without colour: keep the text label or icon."
+    ],
+    "checks": []
+  },
+  "ProgressBar": {
+    "slug": "progress-indicators",
+    "title": "Progress indicators",
+    "asks": [
+      "Use a determinate bar when progress is known; keep it moving."
+    ],
+    "checks": []
+  },
+  "EmptyState": {
+    "slug": "writing",
+    "title": "Writing",
+    "asks": [
+      "Say why it is empty and give the next step with a button."
+    ],
+    "checks": []
+  },
+  "ListRow": {
+    "slug": "lists-and-tables",
+    "title": "Lists and tables",
+    "asks": [
+      "Keep row text short; use a chevron only when the row opens another view.",
+      "Give feedback on tap: highlight a navigating row, show a checkmark for a choice."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "A row is at least 44px high, even with a title only."
+      }
+    ]
+  },
+  "TransactionRow": {
+    "slug": "lists-and-tables",
+    "title": "Lists and tables",
+    "asks": [
+      "Amounts must read without colour: keep the + or − sign, not green alone."
+    ],
+    "checks": [
+      {
+        "verdict": "pass",
+        "text": "Income is green, has a “+” and is said in words."
+      }
+    ]
+  },
+  "Accordion": {
+    "slug": "disclosure-controls",
+    "title": "Disclosure controls",
+    "asks": [
+      "Use progressive disclosure for secondary detail; the chevron shows the state."
+    ],
+    "checks": []
+  },
+  "Divider": {
+    "slug": "layout",
+    "title": "Layout",
+    "asks": [
+      "Group with space first; use a separator only when space is not enough."
+    ],
+    "checks": []
+  }
+}

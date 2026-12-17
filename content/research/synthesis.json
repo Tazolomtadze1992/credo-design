@@ -1,0 +1,300 @@
+{
+  "updated": "2026-11-27",
+  "intro": "What Brad Frost, Apple, Vercel, Linear, Airbnb, Spotify, Stripe, the mature public design systems and the most trusted money apps teach about design systems, and what each lesson means for Credo.",
+  "themes": [
+    {
+      "id": "checkable-rules",
+      "title": "Write rules a machine can check",
+      "human": "The best systems write each rule as one short line with a strength and an example, then let a test or a linter enforce it.",
+      "agent": "Vercel states every interface rule as a one-line MUST, SHOULD or NEVER with numbers inline, one rule per file with impact tags and a wrong and right example, compiled into an always-loaded AGENTS.md. Its evals found the always-loaded index beat an on-demand skill. Atlassian turns guidelines into 83 lint rules whose messages say what to use instead, and Polaris ships a linter on old code by marking existing violations so only new ones fail. Primer tells agents to flag any token they cannot find. For Credo, which already has decided and proposed tags and guard tests for colour, spacing and corners, the missing pieces are a strength on each rule, a wrong and right example on the important ones, guard messages that name the fix and the rule, and a review command that reports file and line against decided rules only.",
+      "findings": [
+        "vercel/rule-files-impact-examples",
+        "vercel/must-should-never-lines",
+        "vercel/agents-md-passive-context",
+        "mature-systems/atlassian-eslint",
+        "mature-systems/lint-messages-point-to-rule",
+        "mature-systems/primer-hallucination-guard",
+        "vercel/terse-review-output"
+      ]
+    },
+    {
+      "id": "system-is-a-product",
+      "title": "A system is a product with a lifecycle",
+      "human": "Parts are born, trusted, replaced and retired on purpose, with written criteria, a reason and a pointer to what replaced them.",
+      "agent": "Brad Frost's core argument is that a design system is a product with an owner, a roadmap and a backlog, not a project that ends at launch, and that it changes in three ways: modify, add, remove (pointing to the replacement). The mature systems make this concrete. Polaris moves components through alpha, beta, stable, legacy and deprecated, each with an entry checklist; Primer keeps three public statuses and a table of which change is breaking; Atlassian warns with an intent-to-deprecate phase; Polaris React was archived, not deleted. Decisions are kept as dated records with context, consequences and rejected alternatives, and superseded ones link forward. Credo already never deletes a rule and marks replacedBy, which is the same instinct; it lacks a status on components and the why and rejected fields on rules.",
+      "findings": [
+        "atomic-design/product-not-project",
+        "atomic-design/modify-add-remove",
+        "mature-systems/polaris-lifecycle-stages",
+        "mature-systems/polaris-legacy-deprecated",
+        "mature-systems/primer-adr-template",
+        "mature-systems/polaris-react-archived"
+      ]
+    },
+    {
+      "id": "tokens-by-job",
+      "title": "Name tokens by job, in tiers",
+      "human": "A raw value, the job it does, the part that uses it. Pick a token by meaning, never because the colour looks right.",
+      "agent": "Every mature source separates a primitive tier (raw values) from a semantic tier (roles) and, sometimes, a component tier. Primer calls them base, functional and component; Material calls them reference, system and component; Atlassian's names read foundation, property, modifier (color.icon.success). Geist gives each of its ten colour steps a job: backgrounds, borders, strong fills, text. Apple's colour system is roles too: four label levels and grouped backgrounds. Linear goes further and generates all neutrals from three inputs (base, accent, contrast) in a perceptual space. Credo's ramps-to-roles setup in OKLCH already matches the first two tiers; open questions are a third Increase Contrast value per role and whether neutral roles could be generated rather than hand-set.",
+      "findings": [
+        "mature-systems/primer-token-tiers",
+        "mature-systems/atlassian-token-naming",
+        "vercel/color-steps-have-jobs",
+        "apple-hig/semantic-roles-ios",
+        "linear/colour-three-inputs",
+        "atomic-design/tokens-are-subatomic"
+      ]
+    },
+    {
+      "id": "easier-than-rebuilding",
+      "title": "Keep parts easier to use than to rebuild",
+      "human": "A component that takes a prop for every request bloats until teams fork it. A strong base with few, named variants lasts.",
+      "agent": "Airbnb's button grew from 1 KB to 33 KB with more than thirty props until teams forked it; the fix was a base component that owns behaviour, structure and accessibility, with variants that change looks only within what the base exposes, and named variants that feed tests and previews. Spotify's Encore became a family of systems on one shared foundation, and its teams customise for experiments but move to configuration once a pattern repeats, promoting an override to the default when it becomes more common. Polaris reads many props as a sign that a component should split. Linear stopped restyling components from outside after it caused regressions. For Credo: changes go through component props or decided variants, never a screen's CSS reaching into a shared part.",
+      "findings": [
+        "big-product-teams/airbnb-button-prop-bloat",
+        "big-product-teams/airbnb-base-variant",
+        "big-product-teams/airbnb-named-variants",
+        "big-product-teams/spotify-family-of-systems",
+        "big-product-teams/spotify-config-vs-custom",
+        "mature-systems/polaris-many-props",
+        "linear/system-no-styling-at-distance"
+      ]
+    },
+    {
+      "id": "real-content",
+      "title": "Test with real content and real settings",
+      "human": "Grey boxes lie. Long names, big text sizes, empty lists and dark mode show what a part really does; fix it in the part.",
+      "agent": "Brad Frost's pages stage exists to fill templates with real content and its variations, and when something breaks, the fix belongs in the shared part, not the page. Apple expects text to grow to at least 200 percent (Body runs from 14 to 53 points) and layouts to stack and grow at large sizes. Linear tried new chrome on every main view, theme and environment before building it. Airbnb found about 30 percent of its app users had changed their text size, and that design files skip the hard cases (no items, ten items, long text, errors, line limits), so engineers guessed. Nielsen Norman Group found that people already need larger, darker text in their forties and that older users blame themselves for errors. For Credo, whose customers are 40+, this argues for stress variants on component pages (long Georgian names, empty, error, large text) and a text-size switch in the lab.",
+      "findings": [
+        "atomic-design/pages-test-with-real-content",
+        "atomic-design/content-shapes-parts",
+        "apple-hig/text-enlarge-200",
+        "apple-hig/layout-for-large-text",
+        "linear/process-stress-tests",
+        "fintech/nng-type-from-forty",
+        "vercel/design-every-state",
+        "big-product-teams/airbnb-dynamic-type",
+        "big-product-teams/airbnb-lona-missing-states"
+      ]
+    },
+    {
+      "id": "calm-by-subtraction",
+      "title": "Calm comes from subtraction",
+      "human": "Let the chrome recede, draw fewer lines, and if the interface needs explaining, change the interface.",
+      "agent": "Linear made a dense product calmer by quieting navigation, using fewer, softer separators so grouping comes from layout, and cutting coloured icon backgrounds, while keeping density. Apple frames simplicity as less friction rather than less content: every screen should answer what to look at and what is tappable. GOV.UK's content rule is to start with less copy and fix the interface instead of explaining it. Vercel lists the generated-design reflexes to refuse (glows, gradients, metadata pills, nested cards). Credo's minimal-copy, no-glow and blue-means-tappable rules already point this way.",
+      "findings": [
+        "linear/calm-recede-navigation",
+        "linear/calm-structure-felt",
+        "linear/calm-fewer-smaller-icons",
+        "apple-hig/simplicity-is-not-minimalism",
+        "fintech/govuk-aim-to-be-boring",
+        "vercel/reject-generated-reflexes"
+      ]
+    },
+    {
+      "id": "motion-by-frequency",
+      "title": "Motion is earned by rarity",
+      "human": "The more often something happens, the less it should move. Keep motion for rare, meaningful moments, and make it gentle under Reduce Motion.",
+      "agent": "Vercel's guidelines say motion on frequent, low-novelty actions starts to feel slow; Apple says motion must earn its place, should match the gesture that caused it, and that nobody should wait for an animation. Under Reduce Motion Apple tightens springs, swaps slides for fades and avoids blur and depth. Credo already studies interruptible springs and turns movement into opacity under reduced motion; the addition is frequency as an explicit review question (keypad and tab switches get the least motion) and dropping blur in the icon swap under Reduce Motion.",
+      "findings": [
+        "vercel/animate-rarely-used-things",
+        "apple-hig/motion-with-purpose",
+        "apple-hig/motion-follows-gesture",
+        "apple-hig/reduce-motion-recipe",
+        "vercel/spatial-origin"
+      ]
+    },
+    {
+      "id": "money-trust",
+      "title": "Show every number, then say what happened",
+      "human": "Before the tap: the fee, the rate, what arrives and when. After it: a reference, what happens next, a way to keep a record.",
+      "agent": "Wise shows the fee as its own line, names the rate, and states what the recipient gets and when before anyone commits; it also lets people type the amount that should arrive. GOV.UK's review page says nothing has been sent yet, and its done page gives a reference number, what happens next and a way to keep a record. Apple Pay names the payee exactly as the statement will. Vercel's rule: optimistic updates are fine, except where false success hurts, such as payments. Credo's Primary Button sending-then-success state is on the right side of that line; what is missing is the arrival time and payee name on reviews, and a receipt after money moves.",
+      "findings": [
+        "fintech/wise-full-calculation-upfront",
+        "fintech/wise-fee-separate-from-rate",
+        "fintech/govuk-check-answers",
+        "fintech/govuk-confirmation-record",
+        "fintech/apple-pay-name-the-payee",
+        "vercel/optimistic-not-for-money"
+      ]
+    },
+    {
+      "id": "plain-kind-words",
+      "title": "Plain words, no jokes where money moves",
+      "human": "Errors say what happened and how to fix it, next to the problem. Buttons say what they do. Wit stays in marketing.",
+      "agent": "GOV.UK errors name the field and the fix and never say invalid, please, sorry or oops; Apple's errors sit next to the problem and never blame; Polaris errors state the effect, the fix and one action. Monzo turns wit to zero in the app, notifications and errors, and apologises once, only when the bank is at fault. Primer and Vercel ask feedback to repeat the button's verb. Credo has minimal-copy and label rules; it has no written error or apology rules yet.",
+      "findings": [
+        "fintech/govuk-error-wording",
+        "apple-hig/error-messages",
+        "mature-systems/polaris-error-anatomy",
+        "fintech/monzo-tone-dial",
+        "fintech/monzo-apologise-once",
+        "mature-systems/feedback-echoes-action",
+        "vercel/specific-verb-noun-labels"
+      ]
+    },
+    {
+      "id": "accessibility-while-designing",
+      "title": "Accessibility is designed in, not checked after",
+      "human": "44-point targets, 4.5:1 text, every system setting respected, and the checklist used while designing, not at the end.",
+      "agent": "Apple's numbers are the baseline: 44 by 44 point targets, 4.5:1 for text up to 17 points, text that grows to 200 percent, and every custom colour with light, dark and increased-contrast values. Liquid Glass frosts under Reduce Transparency and gains borders under Increase Contrast. Stripe tuned its palette so any two steps five apart pass for small text, which makes contrast a rule of the ramp rather than a check per pair. Primer gives designers an eight-part checklist with annotations for headings and focus order during design; Carbon publishes what was actually tested per component. Credo has contrast rules and Reduce Transparency on the tray; the gaps are Increase Contrast values, a large-text state per component and a tested-or-not record.",
+      "findings": [
+        "apple-hig/hit-targets-44",
+        "apple-hig/contrast-minimums",
+        "apple-hig/three-colour-variants",
+        "apple-hig/glass-accessibility-settings",
+        "mature-systems/primer-designer-checklist",
+        "mature-systems/carbon-a11y-status",
+        "big-product-teams/stripe-level-distance-rule"
+      ]
+    },
+    {
+      "id": "sources-disagree",
+      "title": "Where the sources disagree: disabled buttons",
+      "human": "Apple enables Next only when the form is complete; GOV.UK and Vercel keep the button live and explain what is missing.",
+      "agent": "This is the clearest disagreement in the library, and it touches a decided Credo rule (Consent List keeps its action disabled until every box is ticked). Apple's entering-data guidance enables Next only when required fields are complete. GOV.UK says to avoid disabled buttons because they have poor contrast and leave people unsure what is wrong, and Vercel's guidelines keep submit enabled until the request starts so people can press it and see what is missing. With customers over 40, who blame themselves for errors, the question is worth a test rather than a change: build both, try them with real people, and let the user decide.",
+      "findings": [
+        "apple-hig/entering-data",
+        "fintech/govuk-disabled-buttons",
+        "vercel/dont-pre-disable-submit",
+        "fintech/nng-older-blame-themselves"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Give every component a status and a successor",
+      "why": "Polaris, Primer and Atlassian let parts be new, trusted or retired on purpose; Credo already never deletes, but components have no status.",
+      "change": "Add a status (Proposed, Ready, Legacy, Retired) and a 'use instead' link to each Component index entry and guide page, with short entry criteria for Ready. A test requires both.",
+      "touches": "AGENTS.md component index, content/component-list.js, component guides, tests",
+      "effort": "small",
+      "findings": [
+        "mature-systems/polaris-lifecycle-stages",
+        "mature-systems/primer-three-statuses",
+        "mature-systems/polaris-legacy-deprecated",
+        "atomic-design/product-not-project"
+      ]
+    },
+    {
+      "title": "One template for every component guide",
+      "why": "Geist, Carbon and Primer answer the same questions in the same order on every page, so people and agents know where to look.",
+      "change": "Group each guide's practices under When to use, Behavior, Content and Accessibility, then a states table and do/don't pairs in light and dark. Statuses of rules stay as they are.",
+      "touches": "app/design-system/components/guides.jsx",
+      "effort": "medium",
+      "findings": [
+        "vercel/best-practices-four-headings",
+        "mature-systems/carbon-guideline-sections",
+        "mature-systems/primer-do-dont",
+        "atomic-design/pattern-library-checklist"
+      ]
+    },
+    {
+      "title": "A text-size switch and stress states",
+      "why": "Customers are 40+; Apple expects 200 percent text, about 30 percent of Airbnb users change it, and Brad Frost, Linear and Stripe test parts with real content and every state.",
+      "change": "Add a lab switch for Large, xxxLarge and AX3 text, scaling Credo's type tokens. Give List Row, Receipt Rows and Product Card guides Long text, Empty, Error and Large text states, decided in Stripe's order: loading, error, empty, content.",
+      "touches": "lab toolbar, content/typography.js, component guides",
+      "effort": "medium",
+      "findings": [
+        "apple-hig/text-enlarge-200",
+        "apple-hig/layout-for-large-text",
+        "atomic-design/variants-by-data-override",
+        "fintech/nng-type-from-forty",
+        "linear/process-stress-tests",
+        "big-product-teams/airbnb-dynamic-type",
+        "big-product-teams/stripe-empty-error-order",
+        "big-product-teams/airbnb-lona-missing-states"
+      ]
+    },
+    {
+      "title": "Show the whole cost on every review",
+      "why": "Wise, GOV.UK and Apple Pay build trust by showing every number and the payee before the tap.",
+      "change": "Review Summary gains Fee, Rate (for currency), 'They get', 'Arrives' and the payee named as the statement will show it, starting with China transfer.",
+      "touches": "components/ReviewSummary.jsx, China transfer",
+      "effort": "small",
+      "findings": [
+        "fintech/wise-full-calculation-upfront",
+        "fintech/wise-fee-separate-from-rate",
+        "fintech/apple-pay-name-the-payee",
+        "fintech/govuk-check-answers"
+      ]
+    },
+    {
+      "title": "A receipt after money moves",
+      "why": "GOV.UK's done page gives a reference, next steps and a record; Credo's success ends when the tray closes.",
+      "change": "Keep the Primary Button's success, then show a receipt: amount, payee, reference, arrival, Share receipt. Proposed beside the decided 'main button owns success' rule, not replacing it.",
+      "touches": "Tray flows pattern, Primary Button, China transfer",
+      "effort": "medium",
+      "findings": [
+        "fintech/govuk-confirmation-record",
+        "fintech/wise-transfer-tracking",
+        "apple-hig/feedback-matches-weight"
+      ]
+    },
+    {
+      "title": "Write the error and apology rules down",
+      "why": "Every source agrees on error wording, and Credo has no written error rules yet.",
+      "change": "Add to Text and copy: errors sit at the problem and say what happened and the fix; no please, sorry, invalid or oops; feedback repeats the button's verb; one 'We're sorry' only for Credo's own failures.",
+      "touches": "content/patterns.js (Text and copy)",
+      "effort": "small",
+      "findings": [
+        "fintech/govuk-error-wording",
+        "apple-hig/error-messages",
+        "mature-systems/polaris-error-anatomy",
+        "fintech/monzo-apologise-once",
+        "mature-systems/feedback-echoes-action"
+      ]
+    },
+    {
+      "title": "Finish the one-time code",
+      "why": "GOV.UK and Vercel spell out what codes need; Code Input has only the happy path.",
+      "change": "Add to Code Input: SMS autofill and paste, a wrong-code state, an expired state, 'Didn't get a code? Send again' with a short wait, and a lockout message. Each as a guide example.",
+      "touches": "components/CodeInput.jsx and its guide",
+      "effort": "small",
+      "findings": [
+        "fintech/govuk-security-code",
+        "vercel/one-time-codes-and-autofill",
+        "fintech/forgiving-input"
+      ]
+    },
+    {
+      "title": "Rules with strength, examples and a review command",
+      "why": "Vercel and Atlassian make rules checkable; to an agent, a decided preference and a hard rule look the same today.",
+      "change": "Add optional strength (must, should, never) and a wrong and right example to decided rules, starting with the gutter, tray frame and blue means tappable. Guard tests print the fix and the rule. A review command prints path:line findings.",
+      "touches": "content/patterns.js, guides.jsx, tests/*-guard, a review skill",
+      "effort": "medium",
+      "findings": [
+        "vercel/must-should-never-lines",
+        "vercel/rule-files-impact-examples",
+        "vercel/terse-review-output",
+        "mature-systems/lint-messages-point-to-rule",
+        "mature-systems/atlassian-eslint"
+      ]
+    },
+    {
+      "title": "Increase Contrast and Reduce Transparency",
+      "why": "Apple asks for a third colour value and changed glass under these settings; Linear's glass already follows them.",
+      "change": "Add an Increase Contrast value to each colour role, and solid rims and denser fills for the tab bar and glass bars under these settings, viewable from a lab switch.",
+      "touches": "content/colors.js, GlassCapsule, glass.css",
+      "effort": "medium",
+      "findings": [
+        "apple-hig/three-colour-variants",
+        "apple-hig/glass-accessibility-settings",
+        "linear/glass-increase-contrast",
+        "apple-hig/contrast-minimums"
+      ]
+    },
+    {
+      "title": "Test live buttons against disabled ones",
+      "why": "Sources disagree, and the decided Consent List rule sits on one side. With 40+ users, a test settles it better than an opinion.",
+      "change": "Build a variant of Consent List and Amount Display where the button stays live and, on tap, points to what is missing. Compare both with real people before touching the decided rule.",
+      "touches": "Consent List, Amount Display, a switcher variant",
+      "effort": "small",
+      "findings": [
+        "fintech/govuk-disabled-buttons",
+        "vercel/dont-pre-disable-submit",
+        "apple-hig/entering-data",
+        "fintech/nng-older-blame-themselves"
+      ]
+    }
+  ]
+}

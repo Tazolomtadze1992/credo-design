@@ -1,0 +1,107 @@
+/* Only for the web dashboard prototypes, which have a dark theme of their own. Credo's system has none (17 Dec 2026):
+   these are the dark values that came with the copied site. Loaded in app/layout.tsx, right after the tokens. */
+:where(.wd, .rd)[data-theme='dark'] {
+  /* Primary: brand orange */
+  --primary-50: #260f0c;
+  --primary-100: #3f1914;
+  --primary-200: #58221c;
+  --primary-300: #712c24;
+  --primary-400: #a44034;
+  --primary-600: #fc7262;
+  --primary-700: #fd8173;
+  --primary-800: #fda196;
+  --primary-900: #fec0b9;
+
+  /* Secondary: brand blue */
+  --secondary-50: #06161d;
+  --secondary-100: #09212c;
+  --secondary-200: #0c2c3a;
+  --secondary-300: #0f3749;
+  --secondary-400: #154d66;
+  --secondary-600: #357d9c;
+  --secondary-700: #4b8ba7;
+  --secondary-800: #78a8bd;
+  --secondary-900: #a5c5d3;
+
+  /* Surfaces and tints */
+  --bg-main: #030b0e;
+  --bg-additional: #051115;
+
+  /* Gray (flips in dark) */
+  --gray-00: #000000;
+  --gray-100: #333333;
+  --gray-200: #4d4d4d;
+  --gray-300: #666666;
+  --gray-400: #808080;
+  --gray-500: #999999;
+  --gray-600: #b3b3b3;
+  --gray-700: #cccccc;
+  --gray-800: #e6e6e6;
+  --gray-900: #ffffffe0;
+
+  /* Alpha: overlays (flip in dark) */
+  --alpha-50: #ffffff0a;
+  --alpha-100: #ffffff14;
+  --alpha-200: #ffffff29;
+  --alpha-300: #ffffff4d;
+  --alpha-400: #ffffff66;
+  --alpha-500: #ffffff80;
+  --alpha-600: #ffffff99;
+  --alpha-700: #ffffffb2;
+  --alpha-800: #ffffffcc;
+  --alpha-900: #ffffffe5;
+
+  /* White and black (flip with the theme) */
+  --white-a0: #00000000;
+  --white-a4: #0000000a;
+  --white-a8: #00000014;
+  --white-a64: #000000a3;
+  --white-a96: #000000f5;
+  --black-a4: #ffffff0a;
+  --black-a8: #ffffff14;
+  --black-a64: #ffffffa3;
+
+  /* Positive: success */
+  --positive-50: #131e12;
+  --positive-100: #20331f;
+  --positive-200: #2d472b;
+  --positive-300: #3a5b37;
+  --positive-400: #538450;
+  --positive-600: #8dd088;
+  --positive-700: #99d595;
+  --positive-800: #b3e0b0;
+  --positive-900: #cceaca;
+
+  /* Informative: info */
+  --informative-50: #071a22;
+  --informative-100: #0d2b3a;
+  --informative-200: #123d51;
+  --informative-300: #174e68;
+  --informative-400: #207095;
+  --informative-600: #47b5e8;
+  --informative-700: #5bbdeb;
+  --informative-800: #84cef0;
+  --informative-900: #addef5;
+
+  /* Notice: warnings */
+  --notice-50: #261c00;
+  --notice-100: #402e00;
+  --notice-200: #594100;
+  --notice-300: #735300;
+  --notice-400: #a67800;
+  --notice-600: #ffc01a;
+  --notice-700: #ffc733;
+  --notice-800: #ffd566;
+  --notice-900: #ffe399;
+
+  /* Negative: errors */
+  --negative-50: #260a09;
+  --negative-100: #40110e;
+  --negative-200: #591814;
+  --negative-300: #731f1a;
+  --negative-400: #a62d25;
+  --negative-600: #ff584d;
+  --negative-700: #ff6a61;
+  --negative-800: #ff8f88;
+  --negative-900: #ffb5b0;
+}

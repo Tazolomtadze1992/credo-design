@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="canada" clip-path="url(#clip0_0_297)">
+<path id="Vector" d="M20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40Z" fill="#F0F0F0"/>
+<g id="Group">
+<path id="Vector_2" d="M40 20C40 12.0708 35.3855 5.21953 28.6956 1.98453V38.0154C35.3855 34.7805 40 27.9292 40 20V20Z" fill="#D80027"/>
+<path id="Vector_3" d="M0 20C0 27.9292 4.61445 34.7805 11.3044 38.0155V1.98453C4.61445 5.21953 0 12.0708 0 20Z" fill="#D80027"/>
+<path id="Vector_4" d="M23.4783 22.6087L26.9565 20.8695L25.2174 20V18.2609L21.7391 20L23.4783 16.5217H21.7391L20 13.913L18.2609 16.5217H16.5217L18.2609 20L14.7826 18.2609V20L13.0435 20.8695L16.5217 22.6087L15.6522 24.3478H19.1305V26.9565H20.8695V24.3478H24.3478L23.4783 22.6087Z" fill="#D80027"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_297">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

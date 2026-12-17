@@ -1,0 +1,7 @@
+/* Round the design. It is a tool, so it keeps one plain light look whatever the design does. */
+.vw { min-height: 100vh; background: #e6e6e6; }
+/* DialKit's strip. On a narrow window the panel lies over the page instead; it can be dragged or closed. */
+@media (min-width: 1400px) { .vw.has-panel { padding-right: 304px; } }
+
+/* DialKit comes in the system font and Geist Mono; here it speaks Inter like the page. */
+body [class*='dialkit-'] { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }

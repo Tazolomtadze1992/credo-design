@@ -1,0 +1,1012 @@
+{
+  "slug": "mature-systems",
+  "title": "Polaris, Primer, Atlassian and Carbon",
+  "by": "Shopify, GitHub, Atlassian and IBM (plus Google Material 3 and the W3C Design Tokens Community Group for tokens)",
+  "url": "https://primer.style/",
+  "kind": "design system",
+  "summary": "Four of the most mature public design systems, read for how they are run rather than how they look: how a component page is laid out, how a component earns a status, how tokens are named, how rules and decisions are written down, how old things are retired without deleting them, and how code and AI agents are kept on the rules. Every practice here was built for a big team, but most of it shrinks to a one-person lab.",
+  "lens": "A mature system is mostly written rules plus machines that check them: statuses with entry criteria, tokens named by meaning, decisions with a reason and a successor, and lint that points back to the rule.",
+  "topics": [
+    {
+      "id": "component-pages",
+      "title": "How a component page is built"
+    },
+    {
+      "id": "lifecycle",
+      "title": "Statuses, deprecation and versioning"
+    },
+    {
+      "id": "tokens",
+      "title": "Token naming and tiers"
+    },
+    {
+      "id": "content",
+      "title": "Content and voice"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility checklists"
+    },
+    {
+      "id": "governance",
+      "title": "Decisions and contribution"
+    },
+    {
+      "id": "enforcement",
+      "title": "Enforcement in code"
+    },
+    {
+      "id": "agents",
+      "title": "Docs for AI agents"
+    }
+  ],
+  "findings": [
+    {
+      "id": "primer-page-tabs",
+      "topic": "component-pages",
+      "title": "Three tabs: overview, guidelines, accessibility",
+      "human": "Primer: every component page has the same three tabs: Overview (code and API), Guidelines (when, do/don't, anatomy), Accessibility.",
+      "agent": "Fact (Primer contributor docs). A component page opens with the name and a one-line description that says what it is, not how to use it. Then three tabs in a fixed order. Overview (required): links to each implementation (React, Rails, Figma), examples of common uses and of each option (style, size, layout variants), the API reference, and links to related patterns and components. Guidelines (recommended): when to use and when not to, Do/Don't examples, common pitfalls, an anatomy diagram with text, content and copy guidance, layout and responsive notes, real-life applications, and behaviour (is it clickable, how does state change it). Accessibility: component-specific notes on keyboard, touch targets and assistive technology, grouped under Presentation, Adaptability, Interaction and Assistive technology, plus a list of known unresolved issues. Check: every guide has the same headings in the same order, so readers and agents know where to look.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo guides in guides.jsx hold practices and examples only. Anatomy, states, content and an accessibility section (VoiceOver, Dynamic Type, reduced motion) are missing as fixed headings."
+      },
+      "visual": "A component page skeleton with three tabs and the section list under each.",
+      "sources": [
+        "https://primer.style/contribute/documentation"
+      ]
+    },
+    {
+      "id": "primer-minimum-docs",
+      "topic": "component-pages",
+      "title": "A minimum page when time is short",
+      "human": "Primer: when time is short, a page needs only a description, where it lives, one image, usage guidance and a visual example.",
+      "agent": "Fact (Primer contributor docs). Primer defines minimum-viable documentation so that a page can ship before it is complete: a brief description, a link to the available implementations, an image if one applies, usage guidance, and visual examples (an image or GIF). Related components and accessibility cross-links are added when they are cheap. Interpretation: a declared minimum stops half-written pages from blocking a component, and makes it obvious which pages are still at the minimum. Apply it by keeping a short list of required fields per guide and letting a test fail when one is missing, while the richer sections stay optional.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo has no declared minimum per component guide. A test in tests/ could require description, use line, one example and status for every live component in the index."
+      },
+      "sources": [
+        "https://primer.style/contribute/documentation"
+      ]
+    },
+    {
+      "id": "primer-do-dont",
+      "topic": "component-pages",
+      "title": "Do and don't examples have rules",
+      "human": "Primer: do/don't pairs are static images of real screens and copy, in light and dark; never show how to build the don't.",
+      "agent": "Fact (Primer contributor docs). Each example is labelled Do: or Don't:. Examples are static images, not live code, and the page never shows consumers how to build the Don't version. Images come from the real product, cropped to the part that matters, with meaningful copy ('New issue', not 'Button'). Each image has a light frame and a dark frame, rendered by one component that takes a light source, a dark source, required alt text and an optional caption. Carbon writes the same idea as captions that begin with 'Do' or 'Do not' under each image. Check: every do/don't has both themes, real copy, alt text, and a caption that states the rule, not just the picture.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo already shows live phone examples in guides. Rule-backed do/don't pairs, rendered in Light and Dark with Credo copy, would make rules in patterns.js visible at a glance."
+      },
+      "visual": "Two phone crops side by side, green Do caption and red Don't caption, each with a light/dark toggle.",
+      "sources": [
+        "https://primer.style/contribute/documentation",
+        "https://carbondesignsystem.com/components/button/usage/"
+      ]
+    },
+    {
+      "id": "primer-docs-style",
+      "topic": "component-pages",
+      "title": "Docs follow their own writing rules",
+      "human": "Primer: documentation avoids 'easy', 'simply', 'just', positional words like 'below', and passes a publishing checklist with a second proofreader.",
+      "agent": "Fact (Primer contributor docs). Writing rules for documentation: affirmative sentences, no double negatives; imperative mood for instructions; no 'easy', 'simply', 'quick' or 'just'; no idioms, sarcasm or irony; address the reader as 'you'; contractions and US spelling; sentence case for titles; no positional language such as 'the list below' (layouts change and screen readers do not see 'below'); link to the source instead of repeating another guide; production-quality code examples. Publishing checklist: spellcheck text and the UI text inside images, a proofread by someone else, test every link, remove private information, confirm every image has alt text. Apply: run the same rules over guide text that already run over UI copy.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's sentence-case test covers titles. Banning 'below/above' and 'just/simply' in guide text, and requiring alt text on example images, would be cheap additions to the same test."
+      },
+      "sources": [
+        "https://primer.style/contribute/documentation"
+      ]
+    },
+    {
+      "id": "carbon-guideline-sections",
+      "topic": "component-pages",
+      "title": "Carbon orders usage by question",
+      "human": "Carbon: a usage page runs demo, when to use, variants, anatomy and sizes, content, behaviours and states, then related and references.",
+      "agent": "Fact (Carbon Button page). Tabs: Guidelines, Specifications, Code, Accessibility. The Guidelines tab runs in this order: live demo; Overview (when to use, when not to use, a table of variants); Formatting (anatomy, sizes, emphasis, alignment, groups and allowed combinations); Content (main elements such as the label, alignment, right-to-left, overflow); Universal behaviours (focus, states, mouse and keyboard interactions, loading); one section per variant (primary, secondary, tertiary, ghost, danger); Modifiers (icon and icon-only); Related; References; Feedback. Interpretation: the order follows the questions a designer asks in sequence: should I use it, which one, how is it built, what does it say, how does it behave. Apply the same order to every guide so a reader can skip straight to the part they need.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo guides are flat practice lists. Grouping Primary Button, Tray and List Row practices under these headings would make gaps obvious (for example no 'when not to use' for Option Card)."
+      },
+      "sources": [
+        "https://carbondesignsystem.com/components/button/usage/"
+      ]
+    },
+    {
+      "id": "one-primary-button",
+      "topic": "component-pages",
+      "title": "One primary action per screen",
+      "human": "Carbon and Polaris: one primary button per screen or section; red only for actions that are hard or impossible to undo.",
+      "agent": "Fact. Carbon: each page should have only one primary button; temporary flows such as a side panel may carry their own. Labels follow verb + noun except for common actions (Done, Close, Cancel, Add, Delete). Long labels wrap to a second line and are never truncated. A secondary button only appears next to a primary and holds the negative action of the pair (Cancel, Back). Polaris: start labels with a strong verb, sentence case, no articles and no punctuation; no more than one primary button per section or screen; reserve the critical (red) style for actions that are difficult or impossible to undo; too many calls to action confuse. Check: count primaries per screen and per tray step; scan labels for articles, trailing punctuation and truncation.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: Credo already has one Primary Button per screen or tray step and 'never two stacked' secondaries. Adding 'wrap, never truncate' fits 40+ readers with large text."
+      },
+      "sources": [
+        "https://carbondesignsystem.com/components/button/usage/",
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+      ]
+    },
+    {
+      "id": "polaris-page-order",
+      "topic": "component-pages",
+      "title": "Polaris page: examples first, accessibility last",
+      "human": "Polaris: lede, examples, props, best practices, content guidelines, related components, accessibility; metadata lists keywords and every example with a description.",
+      "agent": "Fact (Polaris source for the Button page). Frontmatter holds a title, a short description, a category, a link to the web component, a keywords list (CTA, primary, destructive, disabled) and an examples list where each example has a file, a title and a one-line description. The body runs: title, lede, examples, props, best practices (including 'buttons versus links'), content guidelines, related components, then accessibility with subsections for navigation, labelling, external links, keyboard support and custom key events. Interpretation: keywords and described examples make pages searchable for people and for tools; the separate content guidelines section keeps copy rules next to the component that shows the copy.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's component index lines read like Polaris ledes. Keywords and a content-guidelines heading per guide (for example Primary Button labels) are missing."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+      ]
+    },
+    {
+      "id": "polaris-lifecycle-stages",
+      "topic": "lifecycle",
+      "title": "Five statuses, each with entry criteria",
+      "human": "Polaris: alpha, beta, stable, legacy, deprecated; a component moves only when it meets a written checklist for the next stage.",
+      "agent": "Fact (Polaris component lifecycle). Alpha: exploratory, breaking changes expected, may be removed without warning. To enter: a clear reason it belongs in the system, tokens only with no hard-coded values, responsive across breakpoints, meets known accessibility needs (contrast, states, touch target), draft docs with props and examples, Storybook examples, 100% test coverage. Beta: the problem is understood and the team is confident; requires several uses in production, all accessibility requirements, usage docs for common cases, review by designers and developers in production, Figma components published. Breaking changes still possible in minors. Stable: API fixed until the next major, usability feedback gathered on UX and DX, docs for props, variants, accessibility and usage, migration docs. Apply: show the status on every component page and keep the criteria list next to it.",
+      "key": true,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo marks rules decided/proposed but not components. Only 'Retired' exists (Account Field). A status per component in the index (Proposed, Ready, Legacy, Retired) with criteria would tell agents what is safe to reuse."
+      },
+      "visual": "A five-step track, alpha to deprecated, with the checklist for each step underneath.",
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/getting-started/components-lifecycle.mdx"
+      ]
+    },
+    {
+      "id": "polaris-legacy-deprecated",
+      "topic": "lifecycle",
+      "title": "Legacy comes before deprecated",
+      "human": "Polaris: legacy means still fine but being replaced; deprecated means avoid; both need a named alternative and a month's warning.",
+      "agent": "Fact (Polaris component lifecycle). Legacy: stable, supported through at least one past major, but a replacement is planned; using it is not discouraged. Requirements: documentation names the alternative components, the deprecation date is announced at least one month after the release that marks it, and manual plus automated migration paths have been available for at least a month. Deprecated: will be removed, avoid it. Requirements: documentation names the alternatives, the component emits a deprecation warning when used, the removal date is announced at least one month ahead, and migration paths have existed for at least a month. Interpretation: the two steps separate 'we have a better way' from 'stop now', which avoids panic rewrites. Apply: a retired item keeps its page with the replacement linked, and is never silently removed.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's 'Retired: Account Field (its page and files stay)' already deprecates without deleting. Adding a named replacement and a Legacy step for things like TabGlyph would complete it."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/getting-started/components-lifecycle.mdx"
+      ]
+    },
+    {
+      "id": "primer-three-statuses",
+      "topic": "lifecycle",
+      "title": "Primer keeps three public statuses",
+      "human": "Primer: Experimental, Ready, Deprecated; Ready promises a migration path and a major version for any breaking change.",
+      "agent": "Fact (Primer component status guide). Experimental: a proof of concept or work in progress; may be used early, depending on maturity, after filing an issue to discuss it. Ready: no longer experimental, use is strongly encouraged, long-term support expected; a breaking change means a major version bump of the package and Primer supplies a migration path. Deprecated: will be removed, avoid it; documentation explains the deprecation and the alternatives, and consumers see a warning when they use it. The page gives no timeline for removal. Interpretation: three statuses are enough when the promise attached to each is explicit. A small system can start here and add Legacy later.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: three statuses fit a one-person lab better than five. Proposed, Ready and Retired map onto Credo's existing decided/proposed language with little change."
+      },
+      "sources": [
+        "https://primer.style/guides/component-lifecycle",
+        "https://primer.style/product/getting-started/component-status"
+      ]
+    },
+    {
+      "id": "carbon-pdlc",
+      "topic": "lifecycle",
+      "title": "Carbon: draft, preview candidate, preview, stable",
+      "human": "Carbon: draft and preview candidate live outside the library; preview is usable in production; stable is the definition of done.",
+      "agent": "Fact (Carbon product development lifecycle and component checklist). Discovery: Draft (partly complete, ready to validate) and Preview candidate (has measurable results, stakeholders and business value). These live in Carbon Labs, not the stable library, and some never advance. Entry requires showing the component helps many teams and fills a real gap without duplicating an existing asset. Only the Carbon team moves an asset into delivery. Delivery: Preview, usable in production but not stable; milestones include a quarterly roadmap slot, a Figma source of truth with specs and first usage docs, and 5 to 8 early-adopter teams. Breaking changes during preview go behind a feature flag. Launch and scale: Stable, when code, kit, docs and design requirements are complete and peer reviewed; usage is then tracked through Figma's API and telemetry.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's case studies and prototype variants act like Carbon Labs. The missing step is an explicit promotion into components/ with a checklist, rather than a study component quietly becoming shared."
+      },
+      "sources": [
+        "https://carbondesignsystem.com/contributing/product-development-lifecycle/",
+        "https://carbondesignsystem.com/contributing/component-checklist"
+      ]
+    },
+    {
+      "id": "carbon-feature-flags",
+      "topic": "lifecycle",
+      "title": "New behaviour ships behind an off flag",
+      "human": "Carbon: changed components ship behind flags that are off by default, then become the default at the next major version.",
+      "agent": "Fact (Carbon feature flags page). Flags keep existing behaviour unchanged by default, for backward compatibility. Teams are encouraged to opt in now; current components are not deprecated. At the next major release (v12) the flagged behaviour becomes the default. In Figma the flag is a boolean component property labelled 'v12 feature flag'; in code, flagged variants have their own Storybook entries. Some flags change code only (Modal, Notification, Tree view); others also change design, documented on that component's Guidelines tab (Structured list, Tile, Toggle). Interpretation: this lets a system compare old and new side by side on real screens before switching everyone.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: Credo's on-page variant switchers (Current/Flat/Glass, review variants) already play this role. Naming them as flags with a default and a switch date would make the end state explicit."
+      },
+      "sources": [
+        "https://carbondesignsystem.com/components/overview/feature-flags/"
+      ]
+    },
+    {
+      "id": "atlassian-release-phases",
+      "topic": "lifecycle",
+      "title": "Atlassian adds an intent-to-deprecate warning",
+      "human": "Atlassian: early access, beta, general availability; then 'intent to deprecate' (caution) before 'deprecated'; GA never disappears without an announced period.",
+      "agent": "Fact (Atlassian release phases). Early access: experimental, breaking changes possible in minor releases while at 0.x, only for a pilot group, no support otherwise. Beta: ready and supported, 1.0 and up, breaking changes only in major releases and rarely, still growing from feedback. General availability: fully stable. Deprecation has two phases. Intent to deprecate, labelled Caution: under consideration for removal, may have unresolved issues; if you are not using it yet, use the recommended alternative. Deprecated: no longer supported and removed after the deprecation period, with a replacement and migration path communicated. Rule: no generally available feature is removed without a clearly announced deprecation period. The page gives no length for that period.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: an 'intent to deprecate' tag suits Credo's habit of trying replacements first. Example: mark an older tray spacing rule Caution while the new frame is reviewed, before replacedBy."
+      },
+      "sources": [
+        "https://atlassian.design/release-phases"
+      ]
+    },
+    {
+      "id": "polaris-react-archived",
+      "topic": "lifecycle",
+      "title": "Polaris React was archived, not deleted",
+      "human": "Polaris: when web components replaced Polaris React, the old repo and docs were archived, kept readable, and pointed to the successor.",
+      "agent": "Fact (Polaris repository README). The Polaris React library is deprecated; the repository is archived and unmaintained, takes no contributions or feature requests, and will not be updated, but stays available for historical reference. It points to Polaris Web Components (released 1 October 2025) for new work, to an archived copy of the old docs, and to the current docs on shopify.dev. The old polaris.shopify.com pages now redirect. Observation from this research: the archived documentation source is still readable on GitHub, which is how this report could quote it. Interpretation: deprecating a whole system follows the same rule as a component: freeze, label, point to the successor, keep the record.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: Credo keeps the earlier standalone HTML as a historical reference and archives Home looks in docs/case-study. Same practice; make sure each archive names its successor."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "polaris-web-components",
+      "topic": "lifecycle",
+      "title": "Why Polaris moved to web components",
+      "human": "Polaris (2025): web components made it smaller and faster, framework-free, loaded from a CDN so apps inherit updates automatically.",
+      "agent": "Fact (Shopify changelog posts, May and October 2025). Reasons given: the new Polaris is significantly smaller and faster; dropping React's runtime from UI extensions shrinks bundles; web components work with any framework or none and read like HTML tags; Admin, Checkout, Customer Account and App Bridge share one set of components, props and APIs; App Home loads components from Shopify's CDN, so apps automatically pick up the latest design system; one library replaces two. Timeline: release candidate under API version 2025-10RC (May 2025), stable and default on 1 October 2025 (API 2025-10). The Shopify.dev MCP server ships Polaris patterns for AI tools. Interpretation: the move trades local control for one evergreen source of truth; community threads (not read in full) report missing features, so it had a cost.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "My judgment: Credo is one Next.js lab, so the framework question does not arise. The transferable idea is one shared source that every prototype imports, never copies."
+      },
+      "sources": [
+        "https://shopify.dev/changelog/blog/polaris-unified-and-for-the-web",
+        "https://shopify.dev/changelog/blog/polaris-goes-stable-the-future-of-shopify-app-development-is-here"
+      ]
+    },
+    {
+      "id": "primer-semver-table",
+      "topic": "lifecycle",
+      "title": "A table says which change breaks",
+      "human": "Primer: a table maps each kind of change to patch, minor or major; deprecating is minor, removing is major.",
+      "agent": "Fact (Primer React versioning doc and contributing guide). Primer follows semantic versioning and lists change types: adding a component, deprecating a component, adding a prop, broadening a prop type, deprecating a prop are minor; removing a component or prop, narrowing a prop type, renaming or removing a stable data attribute are major; changing which CSS custom property a component reads, or adding or removing a landmark role, is potentially major. Every pull request that should trigger a release carries a changeset (one per feature), written with a prompt that asks for the bump type; a bot reminds authors. Minor and patch releases go out weekly; breaking changes are bundled into a major twice a year. Apply: a small 'what counts as breaking' table removes debate from each change.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo has no versions, but its Decision log could tag each change as 'adds', 'changes a decided rule' or 'retires', the lab's version of minor and major."
+      },
+      "sources": [
+        "https://github.com/primer/react/blob/main/contributor-docs/versioning.md",
+        "https://github.com/primer/react/blob/main/contributor-docs/CONTRIBUTING.md"
+      ]
+    },
+    {
+      "id": "primer-token-tiers",
+      "topic": "tokens",
+      "title": "Base, functional, component token tiers",
+      "human": "Primer: base tokens hold raw values, functional tokens name global roles, component tokens are only for that component's own CSS.",
+      "agent": "Fact (Primer token names). Three tiers. Base: one raw value each (base-size-4, base-color-green-5, base-fontWeight-semibold). Functional: global UI roles (bgColor-inset, borderColor-default, boxShadow-inset-thick). Component or pattern: decisions for one component, used only in that component's CSS (button-primary-bgColor-hover, control-danger-borderColor-rest). Name parts in order: optional prefix (brand), namespace (base), pattern (control, button), variant (one only), property (required, usually the CSS property: bgColor, borderWidth), scale (state, density, size). Variants: default, muted, emphasis. Scales: xsmall to xxlarge; density condensed, normal, spacious; thickness thin, thick, thicker. camelCase inside a part; '-' between parts in CSS and '.' in JavaScript. Check: no screen CSS reads a base token directly.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo has OKLCH ramps (base) mapped to --credo-color-* roles (functional). Component tokens exist for trays (tray/close-inset). A test that screens never read ramp values directly would close the loop."
+      },
+      "visual": "Three stacked rows: base-color-blue-5 → bgColor-accent-emphasis → button-primary-bgColor-rest, with arrows.",
+      "sources": [
+        "https://primer.style/product/primitives/token-names"
+      ]
+    },
+    {
+      "id": "atlassian-token-naming",
+      "topic": "tokens",
+      "title": "Foundation, property, modifier",
+      "human": "Atlassian: a token name reads foundation.property.modifier, like color.icon.success; pick by meaning, never because the colour looks right.",
+      "agent": "Fact (Atlassian design tokens page and llms-tokens file). Name parts: foundation (color, elevation, space, font, radius, opacity), property (the element it applies to: background, text, icon, border, surface, shadow), and optional modifiers (role such as brand, danger, success, warning, information, discovery, neutral; emphasis subtlest, subtle, bold, boldest; state hovered, pressed; plus inverse, selected, raised, sunken, overlay). Examples: color.text (default body text, no modifier), color.background.brand.bold.hovered, elevation.surface.raised, opacity.disabled. Rules: choose by meaning, not value, because a look-alike token breaks in other themes. Themes (light, dark, high contrast, and non-colour themes such as compact density or reduced motion) swap values while names stay. Pair foreground with background: color.text.inverse on color.background.brand.bold.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's --credo-color-* roles follow the same idea. Writing Credo's name grammar down (role, emphasis, state) in the colour guide would let agents derive names instead of guessing."
+      },
+      "visual": "The name color.background.brand.bold.hovered split into labelled coloured segments.",
+      "sources": [
+        "https://atlassian.design/foundations/tokens/design-tokens",
+        "https://atlassian.design/llms-tokens.txt"
+      ]
+    },
+    {
+      "id": "polaris-semantic-structure",
+      "topic": "tokens",
+      "title": "Element, role, prominence, state",
+      "human": "Polaris: colour tokens read element then role, prominence and state; states are suffixes like -hover, -active, -selected, -disabled.",
+      "agent": "Fact (Polaris colour tokens). Semantic tokens start with the token group (color), then the element styled (bg, bg-surface, bg-fill, text, border, icon), then optional modifiers: role, prominence, state. States are added as suffixes: -hover, -active (pressed by cursor or finger), -selected, -disabled; for example the hover of color-bg-surface is color-bg-surface-hover. Focus usually reuses the hover state and adds a blue outline from border-focus. Disabled tokens remove interactivity and are allowed to fall below contrast standards on purpose. Specialty tokens start with a concept (nav) followed by the semantic structure (nav-bg-surface-selected) and must never be used outside that concept. The same tokens are Figma variables and CSS variables.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's press states live in component CSS. Naming pressed and disabled as role suffixes (accent-pressed) would stop each component inventing its own press colour."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/colors/color-tokens.mdx"
+      ]
+    },
+    {
+      "id": "polaris-color-roles",
+      "topic": "tokens",
+      "title": "Each colour role has a job",
+      "human": "Polaris: fills only for small elements, on-fill text only on its own fill, icon colour never on text, disabled never by opacity.",
+      "agent": "Fact (Polaris using colour). Roles: background (the base; backgrounds never sit on backgrounds except side by side), surface (cards, tables, modals; one surface role per component), fill (small elements such as buttons and badges, never large areas or full backgrounds), on-fill (text and icons only on their matching fill, or contrast may fail), border (tables and table-like dividers, not general separation), text (all text and icons beside text; default, secondary, tertiary for hierarchy; never style text with fill colours), link (inline text links only, not text buttons), icon (standalone icons only; an icon with a label takes the text colour). Disabled uses the disabled colours, never opacity. Palette colours outside roles are for illustration only. Superimposed roles (critical button on a card) need extra contrast checks.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: matches Credo's 'blue means tappable' and product colours. 'Icon beside a label takes the text colour' and 'no opacity for disabled' are worth checking in List Row and Primary Button."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/colors/using-color.mdx"
+      ]
+    },
+    {
+      "id": "carbon-layering",
+      "topic": "tokens",
+      "title": "Layer tokens count the depth",
+      "human": "Carbon: $background, then $layer-01, -02, -03 stacked; fields and borders take the number of the layer they sit on.",
+      "agent": "Fact (Carbon colour tokens). Core tokens are named by the UI element they colour: $background, $layer-01, $field-01, $border-subtle-01, $text-primary, $link-primary, $icon-primary, $support-error, $focus. Pattern: category, role (primary, secondary, subtle, strong, inverse), optional state (-hover, -active, -selected, -disabled) and level (-01 to -03). $layer-01 sits on $background, $layer-02 on $layer-01, $layer-03 on $layer-02; $field-02 sits on $layer-01; $border-subtle-01 pairs with $layer-01. Component tokens ($button-primary, $notification-background-error) may only be used inside their own component. A separate AI token set exists for custom AI components. Each token page shows values for four themes: White, Gray 10, Gray 90, Gray 100.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo dark mode copies iOS levels (bg/elevated one step above cards). Naming those steps by depth, like Carbon, would make a menu over a card over a page predictable in both themes."
+      },
+      "visual": "Nested rectangles labelled background, layer-01, layer-02, with a field on each matching its number.",
+      "sources": [
+        "https://carbondesignsystem.com/elements/color/tokens/"
+      ]
+    },
+    {
+      "id": "m3-token-tiers",
+      "topic": "tokens",
+      "title": "Material: reference, system, component",
+      "human": "Material 3: reference tokens hold values, system tokens hold roles, component tokens point at roles; restyle by changing system tokens.",
+      "agent": "Fact (Material Web theming docs; the m3.material.io token pages did not render for this research). Reference tokens (--md-ref-*) hold concrete values such as a typeface. System tokens (--md-sys-color-primary, --md-sys-typography-*) hold design decisions and roles. Component tokens (--md-filled-button-container-color, --md-filled-button-label-text-color) point to a system token or hold a value. The chain is component → system → reference. The examples set system tokens at the root for brand-wide change and component tokens on a selector for one-off change, for example an error button that maps its container to --md-sys-color-error and its label to --md-sys-color-on-error. Interpretation: the 'on-' pairing (on-error, on-primary) is Material's way of guaranteeing a readable foreground for each role.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo follows the same chain. An explicit 'on-' token for each filled role (text on accent, on product colours) would guard contrast for 40+ readers."
+      },
+      "sources": [
+        "https://unpkg.com/@material/web@1.0.1/docs/theming/README.md"
+      ]
+    },
+    {
+      "id": "dtcg-format",
+      "topic": "tokens",
+      "title": "A standard file format for tokens",
+      "human": "W3C DTCG: tokens are JSON with $value, $type, $description and $deprecated; aliases look like {color.blue}; first stable version 2025.10.",
+      "agent": "Fact (Design Tokens Format 2025.10). An object with $value is a token; without it, a group. $type is optional and inherits from the nearest group; tools must not guess a type. $description is plain text. $deprecated is true, false, or a string that explains why and may name the replacement; it works on tokens and whole groups. $extensions holds tool data under reverse-domain keys, and tools must keep data they do not understand. Aliases use curly braces ({color.blue}) and may chain; circular references are errors. Names are case-sensitive, must not start with $ and must not contain '{', '}' or '.'. Types include color, dimension (px or rem), fontFamily, fontWeight, duration (ms or s), cubicBezier, number, and composites such as border, shadow, transition and typography. Files use .tokens or .tokens.json.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo's tokens live in JS modules (colors.js, spacing.mjs, motion.mjs). Mirroring them in DTCG shape, with $description and $deprecated, would make deprecation and Figma export standard."
+      },
+      "sources": [
+        "https://www.designtokens.org/TR/2025.10/format/",
+        "https://www.designtokens.org/"
+      ]
+    },
+    {
+      "id": "primer-token-extensions",
+      "topic": "tokens",
+      "title": "Themes store only their differences",
+      "human": "Primer: high-contrast modes are override files holding only changed tokens; Figma collection, mode and scopes ride along in $extensions.",
+      "agent": "Fact (Primer Primitives README). Tokens are stored in the W3C format and built with Style Dictionary. Two main colour modes (light, dark) are full files; accessibility modes such as light high contrast are override files that list only the tokens that change, registered in a themes config. A token can derive a colour with a new alpha from another token. Figma export metadata sits in $extensions under org.primer.figma: the Figma collection, the mode, and the scopes (which property pickers show the variable). Token names may only use letters, numbers and '-', enforced by a token lint script. Interpretation: override files keep modes from drifting, because anything not overridden is inherited automatically.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's dark mode copies iOS values token by token. Storing dark as overrides of light, and a future increased-contrast mode the same way, would keep the two from drifting."
+      },
+      "sources": [
+        "https://github.com/primer/primitives/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "token-rename-tables",
+      "topic": "tokens",
+      "title": "Renamed tokens get a mapping table",
+      "human": "Polaris and Atlassian: every deprecated token lists its replacement in a table, and lint plus codemods do the swap.",
+      "agent": "Fact. Polaris v11 published a table of deprecated tokens and their replacements (for example --p-text-warning became --p-color-text-caution, --p-surface-hovered became --p-color-bg-hover), explaining the cause: before v9 tokens were hard to reference, so teams hard-coded values. The Polaris migrator CLI rewrites deprecated custom properties, with --dry and --print options to preview. Atlassian marked tokens 'deprecated' and 'deleted' before its 1.0 release, listed each replacement in the changelog, and its lint rules report deprecated tokens with the suggested replacement; deleted tokens stopped rendering. Interpretation: a rename without a machine-readable mapping is a breaking change; with one it is a five-minute codemod.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: when Credo renames a role (search moved from accent/subtle to bg/subtle), keep an old→new map in colors.js and let colour-guard fail with the replacement name."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/previous-releases/version-11-tokens.mdx",
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/tools/polaris-migrator.mdx",
+        "https://community.developer.atlassian.com/t/upcoming-changes-in-design-tokens-1-0-0-action-required-soon-edit-now-live/66243"
+      ]
+    },
+    {
+      "id": "primer-five-states",
+      "topic": "tokens",
+      "title": "Every control defines five states",
+      "human": "Primer: every interactive element defines rest, hover, focus-visible, active and disabled; never opacity for disabled.",
+      "agent": "Fact (Primer design tokens guide). Each interactive element must style rest (the base selector), hover, focus via :focus-visible (never :focus alone), active, and disabled (:disabled or aria-disabled). Disabled is styled with disabled tokens, not opacity. Colour pairing rules: an emphasis background must take the on-emphasis foreground; default background pairs with default text; muted background pairs with default text, never muted text. Contrast: 4.5:1 for normal text, 3:1 for large text and UI parts. Carbon's checklist asks for a similar state list in every design spec: hover, focus, selected, disabled, read-only, error, warning. Apply: a state table on every component guide, one row per state, filled or marked 'not applicable'.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: on iOS, hover and focus-visible are minor; Credo's states are rest, pressed, disabled, loading (sending) and success. A state table per guide (Primary Button already has them) would expose missing ones in List Row or Option Card."
+      },
+      "visual": "A row of one button in five states with the token used under each.",
+      "sources": [
+        "https://unpkg.com/@primer/primitives@11.10.0/DESIGN_TOKENS_GUIDE.md",
+        "https://carbondesignsystem.com/contributing/component-checklist"
+      ]
+    },
+    {
+      "id": "primer-motion-tokens",
+      "topic": "tokens",
+      "title": "Motion tokens with hard ceilings",
+      "human": "Primer: 100 ms for hover and focus, 200 ms for state changes, UI motion at most 300 ms, never above 500 ms.",
+      "agent": "Fact (Primer design tokens guide). Durations: micro (100 ms) for hover and focus, short (200 ms) for state changes; interface animations stay at or under medium (300 ms) and never exceed long (500 ms). Interactive state changes use the motion.transition tokens. Easing is chosen by a decision tree: entering or leaving the viewport uses enter or exit; moving or morphing on screen uses move; hover uses hover; constant motion such as a loader uses linear. Respect prefers-reduced-motion with an instant alternative. Never use motion for decoration, never loop without user control, never rely on motion alone to carry meaning. Atlassian reports grouping its motion tokens by intent (slide, fade, scale, rotate, content) so AI can read why an animation exists.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo uses springs, not fixed durations, and motion.mjs already holds tokens. Primer's easing decision tree, rewritten for Credo springs (tray, push, crossfade), would suit the motion guide. Do not copy the millisecond caps."
+      },
+      "sources": [
+        "https://unpkg.com/@primer/primitives@11.10.0/DESIGN_TOKENS_GUIDE.md",
+        "https://www.atlassian.com/blog/ai-at-work/atlassian-design-system-building-the-context-engine-for-the-ai-era"
+      ]
+    },
+    {
+      "id": "primer-content-rules",
+      "topic": "content",
+      "title": "Primer's top ten content rules",
+      "human": "Primer: 7th-grade reading level, sentence case, no end punctuation on buttons, no 'easy' or 'just', never 'click here'.",
+      "agent": "Fact (Primer content guidelines). Write at a 7th-grade reading level or below; clarity beats consistency when they conflict. Voice: clear but not cold, conversational but not jargony, helpful but not overly prescriptive; no humour in errors, loading or failures. Top rules: plain English; cut adjectives and adverbs; active voice; sentence case (lowercase when unsure); no gendered language; no slang or cultural references; never 'here' or 'click here' as link text; proofread by someone else. Mechanics: no end punctuation on headings, labels and buttons; avoid exclamation marks and semicolons; 'and' instead of '&' or '+'; no colons in form labels; no '>' for steps. Avoid 'easy', 'quick' and 'just'. Emoji: avoid; never in place of words.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: matches Credo's minimal English copy and sentence-case test. 'Clarity beats consistency' and 'no humour in errors' are worth adding to the text and copy pattern."
+      },
+      "sources": [
+        "https://primer.style/product/getting-started/foundations/content"
+      ]
+    },
+    {
+      "id": "feedback-echoes-action",
+      "topic": "content",
+      "title": "Feedback repeats the button's verb",
+      "human": "Primer: if the button says Transfer, the confirmation says transfer too; errors never apologise and say exactly what to do.",
+      "agent": "Fact (Primer content guidelines). Feedback uses the same term as the control that triggered it: a 'transfer' button leads to a message about the transfer, not a 'payment' or 'move'. Action labels start with an imperative verb ('Save preferences'); short labels may be adjective plus noun ('New issue'). Address users as 'you' and 'your' for things they own, except legal or destructive confirmations. Errors are friendly, specific and free of jargon; they do not blame, apologise or joke: 'All checks failed', not 'Sorry, all checks failed'; 'Enter a credit card number', not 'Field required'. On mobile, say 'tap', not 'click'. Interpretation: echoing the verb is how people confirm the system did what they asked, which matters most with money.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: check Credo success lines against their Primary Button labels (Send → sent, Pay → paid), and make 'errors name the fix' a decided rule in the text and copy pattern."
+      },
+      "visual": "Button 'Transfer ₾ 500' leading to 'Transferred ₾ 500' (do) versus 'Payment complete' (don't).",
+      "sources": [
+        "https://primer.style/product/getting-started/foundations/content"
+      ]
+    },
+    {
+      "id": "primer-dates",
+      "topic": "content",
+      "title": "Relative dates, precise when it matters",
+      "human": "Primer: relative dates ('20 days ago') under a month; exact date and time for sensitive things like expiry.",
+      "agent": "Fact (Primer content guidelines). Show most dates as relative ('20 days ago'); past one month, show the full date and time. Use the precise date and time for sensitive items, such as a certificate or key expiry, including weekday, day, month and year (year only if not the current one). Ranges within one year: 'Feb 17 - Feb 23, 2025'; across years, both years. When unsure, include the year. Times use lowercase am and pm. All dates render through one shared RelativeTime component. Atlassian's content file gives a similar ladder: 'Just now', '5 minutes ago', 'Yesterday', then a date stamp after 7 days, and 'noon' and 'midnight' instead of 12 pm and 12 am.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo has lib/money.mjs for amounts but no date rule. A banking app needs one: payment day, due dates and expiry exact, activity relative. One shared formatter, like money."
+      },
+      "sources": [
+        "https://primer.style/product/getting-started/foundations/content",
+        "https://atlassian.design/llms-content.txt"
+      ]
+    },
+    {
+      "id": "polaris-content-fundamentals",
+      "topic": "content",
+      "title": "Weigh every word",
+      "human": "Polaris: every word adds noise; let an icon replace a word, skip punctuation, start with a verb, aim for 7th grade.",
+      "agent": "Fact (Polaris content fundamentals). Only add content needed for clarity; let visuals and icons talk ('+' rather than '+ Add'); a component that has room for subcopy does not need subcopy. Find the shortest clear way to give only what is needed to act. Skip punctuation except for questions or text with two or more sentences. Remove repetition. Write like the user talks: plain language, contractions, jargon only if users say it, aim for a 7th-grade reading level, read it aloud. Inspire action: one thing to know or do next; start sentences with verbs; be direct ('add apps' not 'you can add apps'); show importance with size and position; break multi-part tasks into steps. Tip used by Polaris: remove words like Jenga blocks until it would fall over.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: this is Credo's 'minimal text' memory and one-decision-per-step tray rule. Caution for 40+ users: an icon replacing a word must be universally understood; keep words where in doubt."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/content/fundamentals.mdx"
+      ]
+    },
+    {
+      "id": "polaris-error-anatomy",
+      "topic": "content",
+      "title": "Errors: effect, fix, one action",
+      "human": "Polaris: an error states the effect, explains the fix, and offers one action; 'make 2 changes' beats 'there are 2 errors'.",
+      "agent": "Fact (Polaris error messages). Anatomy: optional heading stating the effect on the user; body with the effect (if no heading) and how to fix it, plus a help link; optional button that is a one-step fix or goes straight to where the fix happens. Rules: say what is wrong and what to do; be specific (exact numbers, dates, the user's own data); do not over-apologise or say 'we' unless the company caused it; avoid jargon such as 'invalid'; prevent errors with clear expectations up front; put the error next to what needs fixing. Red for critical issues that need action now, yellow for everyday warnings. Examples: 'To save this product, make 2 changes: Enter title, Add weight' over 'There are 2 errors'; 'Couldn't deposit payout. The bank account we have on file was closed. Update your details, and we'll retry automatically.' with button 'Update bank account'.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo has amount-error rules but no general error anatomy. A banking app needs one for failed transfers and codes; the payout example maps almost directly."
+      },
+      "visual": "A failed-transfer card: heading 'Couldn't send ₾ 500', body with the reason and fix, one button.",
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/content/error-messages.mdx"
+      ]
+    },
+    {
+      "id": "atlassian-tone-by-context",
+      "topic": "content",
+      "title": "Tone shifts by moment",
+      "human": "Atlassian: encouraging for new users, efficient for experts, calm in errors, brief in success; empty states say why and what next.",
+      "agent": "Fact (Atlassian content guidelines file for agents). Voice: clear, direct, concise, professional but approachable, easy to localise, no metaphors or idioms. Tone by context: new users get prescriptive, encouraging copy; power users get efficient copy and shortcuts; errors stay calm and focus on the fix without heavy apology; success celebrates briefly, then points to the next step. Empty states explain why nothing is there and offer one next action ('No projects yet. Create your first project to get started.'), never 'Nothing here'. Buttons: short verbs, no articles; an ellipsis only when the action needs more input or opens a dialog. Numbers: digits, '6 of 10' not '6/10', ranges with 'to', commas from 1,000. Never rely on colour alone to show state.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo copy rules are about length and case. Empty states (no transactions, no templates) and a 'success then next step' line need explicit rules."
+      },
+      "sources": [
+        "https://atlassian.design/llms-content.txt"
+      ]
+    },
+    {
+      "id": "primer-designer-checklist",
+      "topic": "accessibility",
+      "title": "A checklist used while designing",
+      "human": "Primer: an eight-part WCAG 2.2 checklist designers apply during design, with Figma annotations for headings, landmarks and focus order.",
+      "agent": "Fact (Primer designer checklist). Summarises WCAG 2.2 A and AA plus GitHub practice, meant for use during design, not as a final audit. Colour: no meaning by colour alone; 4.5:1 for functional text, 3:1 for functional graphics. Hierarchy: one H1, no skipped heading levels, annotated landmarks. Content: about 60 to 70 characters per line (80 max), no 'see below', 8th-grade reading level, avoid truncation. Media: alt text for functional images and unlabelled icon buttons, no important text in images, moving content can be paused. Interactivity: avoid disabled buttons, links navigate and buttons act, unique names, targets at least 24×24 CSS px. Forms: visible labels, no placeholder as label, input- and form-level errors. Layout: reflow from 50% to 400% zoom. Keyboard: everything reachable, visible focus, annotated focus order. Ships as a component in a Figma annotation kit.",
+      "key": true,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo has scattered a11y rules (44px text links, reduced motion). An iOS version of this checklist (VoiceOver order, Dynamic Type, 44pt, contrast, reduced motion) per prototype would make them routine."
+      },
+      "visual": "A phone screen with numbered focus-order badges and heading tags drawn over it.",
+      "sources": [
+        "https://primer.style/accessibility/tools-and-resources/checklists/designer-checklist/"
+      ]
+    },
+    {
+      "id": "carbon-definition-of-done",
+      "topic": "accessibility",
+      "title": "Carbon's definition of done",
+      "human": "Carbon: a component is done only when design spec, code, tests, accessibility, docs and Figma kit all pass a fixed checklist.",
+      "agent": "Fact (Carbon component checklist). Design spec: only system colour, type and spacing tokens; spacing annotated; every configuration shown; states specified (hover, focus, selected, disabled, read-only, error, warning); behaviours (overflow, reflow, expansion, scrolling); text 4.5:1 except disabled, interactive non-text 3:1; focus flow documented. Code: built to spec, tokens only, no magic numbers; every string configurable for translation; works down to about 320 px wide; a default and a playground story; typed, exported props; deprecate before removing with long periods; codemods for any migration. Tests: over 80% unit coverage; at least one visual regression test on the default story; automated accessibility checks on default and complex states; manual screen reader checks in JAWS, VoiceOver and NVDA. Docs on both Storybook and the website. Figma component matches the spec and is published.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's tests already guard tokens, spacing, corners and case. A short 'ready' checklist per component (states, Light/Dark, reduced motion, VoiceOver, guide sections) would make Component index entries trustworthy."
+      },
+      "visual": "Five columns (design, code, tests, docs, kit) of tick boxes, all needed for a Stable badge.",
+      "sources": [
+        "https://carbondesignsystem.com/contributing/component-checklist"
+      ]
+    },
+    {
+      "id": "carbon-a11y-status",
+      "topic": "accessibility",
+      "title": "Publish what was actually tested",
+      "human": "Carbon: a public table shows, per component, whether default state, advanced states, keyboard and screen reader were tested.",
+      "agent": "Fact (Carbon accessibility status page). For each component there are four test rows: default state (first render), advanced states (other states and variants), keyboard navigation (focus management and keyboard equivalents), and screen reader (manual check in JAWS, VoiceOver, NVDA). Each row has one status: Tested (automated tests pass with no violations), Partially tested (some states or manual cases missing, or tests skipped), Manually tested (a person tested, for example with a screen reader), Not available (no data, or not applicable such as keyboard on a static component), Not tested (deferred, usually for preview components). Automated checks run on every proposed change; manual screen reader passes run periodically. Interpretation: an honest 'not tested' is more useful than an implied 'accessible'.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo could add a VoiceOver and reduced-motion row to each component guide, marked Tested, Partly or Not tested, without claiming more than was checked."
+      },
+      "visual": "A grid of components by four test types, each cell a coloured status tag.",
+      "sources": [
+        "https://carbondesignsystem.com/components/overview/accessibility-status/"
+      ]
+    },
+    {
+      "id": "carbon-a11y-tab",
+      "topic": "accessibility",
+      "title": "Split what the system gives",
+      "human": "Carbon: each accessibility tab separates what the component already handles from what designers must annotate and developers must keep.",
+      "agent": "Fact (Carbon Button accessibility tab). Sections: What Carbon provides (built-in keyboard operation: Tab to reach, Space or Enter to activate; behaviour of icon-only and menu buttons), Design recommendations (what designers must annotate, for example a label for every icon-only button, exposed on hover or focus), Development considerations (for anyone changing the component or building a custom one: a link styled as a button must also respond to Space; a toggle button updates aria-pressed or changes its accessible name such as play to pause), the accessibility testing status, and feedback links. Interpretation: the split tells designers exactly which accessibility work is theirs and which is free, so nothing is assumed twice or forgotten.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: for Tray, Keypad and Code Input, a 'what the component does / what you must provide' split (focus return, labels for the X, announcements) would stop agents rewiring behaviour by hand."
+      },
+      "sources": [
+        "https://carbondesignsystem.com/components/button/accessibility/"
+      ]
+    },
+    {
+      "id": "atlassian-a11y-numbers",
+      "topic": "accessibility",
+      "title": "Body text at least 16px",
+      "human": "Atlassian: body text 16px minimum, small text 14px sparingly, line height 1.5, focus ring 2px with 2px offset.",
+      "agent": "Fact (Atlassian accessibility file for agents). Target WCAG 2.1 AA. Contrast 4.5:1 for normal text, 3:1 for large text (18pt, or 14pt bold). Body text uses the body token at 16px minimum; the small body token (14px) is used sparingly. Line height at least 1.5. Focus example: 2px outline with 2px offset; never remove outlines without a replacement. Alt text under 125 characters; decorative images get empty alt. Test at 200% and 400% zoom, with reduced motion, high contrast and several colour-vision types. Live regions: polite for status, assertive for critical alerts, kept mounted, no repeated announcements. Avoid disabling buttons without an alternative and avoid tooltips on disabled buttons. The file gives no minimum target size, and one source inconsistency names the focus token two ways.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: suits Credo's 40+ audience and 'readable over compact' memory. Worth checking Credo captions and receipt labels against a 14px floor and a 16px body."
+      },
+      "sources": [
+        "https://atlassian.design/llms-a11y.txt"
+      ]
+    },
+    {
+      "id": "polaris-focus-rules",
+      "topic": "accessibility",
+      "title": "Move focus only when asked",
+      "human": "Polaris: move focus when the user opens something or an error blocks them; never when content updates in the background.",
+      "agent": "Fact (Polaris accessibility foundation). Do move focus when someone activates an in-page link (to that content), opens an overlay (into it), or submits a form that fails (to the error message). Do not move focus when content updates in the background or while the person works elsewhere on the page. The only unasked focus move is an interruption that blocks the current task. Overlays such as modals and popovers manage focus automatically. Non-standard interactions need clear instructions and a standard way to do the same task. Polaris targets WCAG 2.1 A and AA; components are tested with automated and manual methods, but teams must still test their full flows after integrating components.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's Menu returns focus to its button. A shared rule for Tray steps (focus to the new step title, back to the trigger on close, to the error on failure) would cover every flow."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/foundations/accessibility.mdx"
+      ]
+    },
+    {
+      "id": "primer-adr-template",
+      "topic": "governance",
+      "title": "Decisions recorded as ADRs",
+      "human": "Primer: each decision is a dated record with status, context, decision, consequences and rejected alternatives; superseded ones link onward.",
+      "agent": "Fact (Primer React ADR template and ADRs). Each record has a date and a two-line status table. Status: Proposed, Accepted, Superseded by (link), or Deprecated. Implementation: Not planned, Adoption awaiting (link), or Adopted. Then Context (drivers for the decision), Decision (what was chosen), Consequences (good and bad, trade-offs), Alternatives (options considered and why not). Records are kept even when abandoned: ADR-007 (experimental components in separate packages) is marked Approved but Abandoned with a link to why. Interpretation: separating 'decided' from 'built' shows debt honestly, and the alternatives section stops old debates from restarting. Check: every accepted record that is replaced points to its successor.",
+      "key": true,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: Credo's decided/proposed, source, replacedBy and impl tags are an ADR in miniature. Adding 'why' and 'rejected options' to big rules (tray or full screen) would complete it."
+      },
+      "visual": "One rule card showing Status: Decided, Built: yes, Why, Rejected options, Replaced by.",
+      "sources": [
+        "https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-000-template.md",
+        "https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-007-experimental-components.md"
+      ]
+    },
+    {
+      "id": "primer-deprecating-props",
+      "topic": "governance",
+      "title": "Deprecate with types, docs and lint",
+      "human": "Primer: deprecate a prop with a type notice, a docs mark and a lint warning; console warnings were rejected as noisy.",
+      "agent": "Fact (Primer ADR-019 and ADR-012). Steps to deprecate a prop: add a @deprecated TypeScript notice; mark it deprecated in the component docs; add or extend a lint rule that warns on use; measure the impact across the product; if the change is small and safe, run the rule's autofix and open pull requests for code owners; if large, add a disable comment at each existing use so it shows up on tracking scorecards; then turn the rule on so new uses are blocked. Console warnings were considered and rejected as friction that works less well than lint. Where development warnings are needed, they go through a warning() helper wrapped in a development-only block so they never reach production.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo already prefers tests over warnings. A Credo test that lists retired components and props (AccountField, TabGlyph) and fails on new imports would apply this directly."
+      },
+      "sources": [
+        "https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-019-deprecating-props.md",
+        "https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-012-development-warnings.md"
+      ]
+    },
+    {
+      "id": "primer-upstream-criteria",
+      "topic": "governance",
+      "title": "Components start in product",
+      "human": "Primer: new components begin in a product team's code and join the system only once several teams use them.",
+      "agent": "Fact (Primer adding new components). Primer is not where components start. A component begins in a feature team's app and is upstreamed once it matures. Before upstreaming it needs a name, description and at least one story; basic design quality; stories covering all options and minimum docs; passing automated accessibility checks. Upstreaming starts when Primer maintainers see repeated use by several teams, or when a team files a proposal. Maintainers (designers and engineers) decide by asking: is it used often by several teams, does it solve a design, engineering or accessibility problem well, does it cost performance, does it fit an existing family, is ongoing ownership worth it. A component cannot reuse an existing Primer name; a modified version is first proposed as a change to the original.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's study components (TransferStudy, LoyaltyStudy) are the product layer. Promote a piece into components/ only after a second flow needs it, and propose changes to an existing component before forking."
+      },
+      "sources": [
+        "https://primer.style/guides/contribute/adding-new-components"
+      ]
+    },
+    {
+      "id": "polaris-many-props",
+      "topic": "governance",
+      "title": "Many props signal a split",
+      "human": "Polaris: a component with many props is solving too many problems; split it into smaller composable parts.",
+      "agent": "Fact (Polaris contributing to components). Before adding or changing a prop, ask whether the change stays backward compatible, keeps or improves performance, keeps or improves accessibility, solves a real user pain, and reduces source complexity. Polaris learned over the years since 2017 to prefer composition over configuration: many props mean a component is too opinionated. Case: Autocomplete was hard to fix, so a team built Combobox and Listbox, rebuilt Autocomplete from them, and later improved both; every Autocomplete in the admin got better without upstream code changes. Contribution steps: proposal issue, change the props interface, update the description and default, add tests, add documentation examples, open a pull request.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: watch Tray and TrayFlow; if they grow a prop per flow, split into header, body and footer parts. The 'pass onClose always' rule is already a composition guard."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/contributing/components.mdx"
+      ]
+    },
+    {
+      "id": "carbon-contribution",
+      "topic": "governance",
+      "title": "An incubator before the library",
+      "human": "Carbon: experiments live in Carbon Labs; only the core team promotes them; every component needs usage, style, code and accessibility docs.",
+      "agent": "Fact (Carbon contributing overview and lifecycle). Contribution types: new components (start in Carbon Labs, a separate repo, Storybook and Figma space for discovery-phase work), enhancements (designers research and write a spec, developers build), design kit updates, website documentation, bugs, icons. Every component and pattern needs usage, style, code and accessibility guidance, and Markdown templates are provided. New contributors join office hours to find a first contribution. All checklist categories must be complete before a component counts as done; Labs work is explicitly not done. Only the Carbon team moves an asset from discovery into delivery. Primer and Atlassian, by contrast, currently accept contributions only from their own staff.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: Credo's studies and archive are its Labs. The missing piece is a template per guide so that every new component arrives with the same four kinds of docs."
+      },
+      "sources": [
+        "https://carbondesignsystem.com/contributing/overview/",
+        "https://primer.style/contribute"
+      ]
+    },
+    {
+      "id": "atlassian-eslint",
+      "topic": "enforcement",
+      "title": "Lint rules encode the guidelines",
+      "human": "Atlassian: 83 lint rules turn guidelines into checks, from 'use tokens' to 'icon buttons need labels' and 'no placeholders'.",
+      "agent": "Fact (Atlassian ESLint plugin README). Rules fall into groups. Deprecation: no deprecated APIs, tokens or imports, banned imports. Tokens and styling: ensure token usage instead of hard-coded values (with autofix), tokens statically analysable, typography, space, shape and motion tokens required, no unsafe style overrides, no margin, no physical properties. Accessibility: icon labels, no empty icon-button label, no placeholder (use helper text), discourage disabled and read-only inputs, labels required on button groups, drawers, popups and menus, modal title required, autocomplete on email and phone fields. Component usage: no raw HTML button, anchor, input, heading or image when a system component exists; correct field components. A recommended preset turns on the core set. Many rules offer an autofix or a suggestion. Interpretation: guidelines that can be checked become rules; the rest stay as prose.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's tests (colour-guard, spacing-guard, corner-shape, sentence-case, icon-sizes) are this idea. Next candidates: no raw <button> in prototypes, icon-only buttons need a label, no hand-wired tray X."
+      },
+      "visual": "A guideline sentence on the left, the lint rule name and its error message on the right.",
+      "sources": [
+        "https://unpkg.com/@atlaskit/eslint-plugin-design-system@16.13.6/README.md"
+      ]
+    },
+    {
+      "id": "lint-messages-point-to-rule",
+      "topic": "enforcement",
+      "title": "Lint errors say what to use",
+      "human": "Polaris: lint messages add the fix, like 'use a Polaris colour token' with a link, or 'use the Sticky component'.",
+      "agent": "Fact (Stylelint Polaris docs). Over 40 rules grouped by category (border, colour, conventions, layout, media queries, motion, shadow, space, typography, z-index); the categories double as a measure of system coverage in the codebase. Each category can append a custom message to the default error, for example a pointer to the colour token page, and a single rule can override it with a more specific message ('use the Sticky component' when position: sticky is written). Messages show in the terminal, CI and editors. Adding a rule requires docs with code that fails and code that fixes it. Interpretation: an error that names the fix teaches the system; a bare 'not allowed' only blocks.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: make every Credo guard test failure name the token or component to use and the rule in patterns.js, so an agent can fix it without searching."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/tools/stylelint-polaris.mdx"
+      ]
+    },
+    {
+      "id": "lint-adopt-on-legacy",
+      "topic": "enforcement",
+      "title": "Turn a linter on before cleanup",
+      "human": "Polaris: a codemod adds 'disable' comments to old violations so the linter can ship now and block only new ones.",
+      "agent": "Fact (Stylelint Polaris docs). Turning on the linter in an existing codebase can produce many failures. Fix as many as possible first, but do not let the rest block adoption: a migration inserts a disable comment above each existing failure, tagged as generated with 'DO NOT COPY', so the linter can be enabled immediately and only new violations fail. Primer does the same for deprecated props: disable comments at existing uses, tracked on scorecards, then the rule is enabled. Interpretation: an explicit, searchable allowlist turns a big cleanup into a visible backlog instead of a blocker.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My judgment: Credo's colour-guard already allows a raw colour only when listed with a reason. Keep that pattern for every new guard, and count the list down over time."
+      },
+      "sources": [
+        "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/tools/stylelint-polaris.mdx",
+        "https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-019-deprecating-props.md"
+      ]
+    },
+    {
+      "id": "atlassian-llms-txt",
+      "topic": "agents",
+      "title": "An index file for agents",
+      "human": "Atlassian: llms.txt points agents to small topic files (tokens, components, content, accessibility) and one full file.",
+      "agent": "Fact (Atlassian llms.txt and subset files). The index lists core packages, development tools (two lint plugins, a codemod CLI, an MCP server), design tools, and documentation. Separate files cover tokens, primitives, components, styling, accessibility and content, plus one full file. Agents should use a subset for a targeted lookup and the full file only when needed. The tokens file opens with a hard rule: only use tokens listed in this document, never invent values; prefer the semantically correct name; never hard-code colours because that breaks dark mode. Each token appears as a table row with its light value, dark value and a one-line usage. Component entries list description, keywords, category, status, examples, props, usage, content and accessibility guidelines. Observation: the files have small errors (a token used in an example is missing from the list), so generated docs still need checks.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: Credo's AGENTS.md plays the index role. Generating small per-topic files (tokens with light/dark values and use, components with status) from colors.js and guides.jsx would give agents the same lookups."
+      },
+      "visual": "A tree: llms.txt at the top, branching to tokens, components, content, a11y and full.",
+      "sources": [
+        "https://atlassian.design/llms.txt",
+        "https://atlassian.design/llms-tokens.txt",
+        "https://atlassian.design/llms-components.txt"
+      ]
+    },
+    {
+      "id": "atlassian-ai-context",
+      "topic": "agents",
+      "title": "Agent docs improved accuracy",
+      "human": "Atlassian reports 52% more accurate AI output after turning the system into structured files, skills and an MCP server.",
+      "agent": "Fact (Atlassian blog, own evaluations, no baseline or method given). Atlassian built structured content files that guide AI decisions while using fewer tokens, an MCP server, shared code-generation templates, portable skills and Markdown files, machine-readable schema converted from the docs, accessibility rules encoded in that layer, motion tokens grouped by intent, and AI-specific patterns. Reported results on design-system tasks: 52% better accuracy, 34% faster on average, 26% fewer tool calls, 16% fewer tokens. Lessons stated: making the system legible to AI forced clarity about what it actually means, which also helps people; docs should state constraints, flexibilities and intent, not only describe components; semantic structure matters more than visual description. Treat the numbers as vendor claims.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My judgment: supports Credo's habit of short 'short' lines on rules. Writing each rule's intent ('why') where agents read it matters more than more examples."
+      },
+      "sources": [
+        "https://www.atlassian.com/blog/ai-at-work/atlassian-design-system-building-the-context-engine-for-the-ai-era"
+      ]
+    },
+    {
+      "id": "primer-mcp",
+      "topic": "agents",
+      "title": "An MCP server with a lint tool",
+      "human": "Primer: its MCP server gives agents components, patterns, token search, a CSS token linter and an alt-text reviewer.",
+      "agent": "Fact (Primer MCP page). A local server (npx @primer/mcp) offers 19 tools: list components and fetch each one's API, examples, usage and accessibility guidelines; list patterns and fetch guidance; search tokens by intent or value and fetch token groups and usage guidance; lint_css to check CSS for correct token use; colour and typography guidance; list and fetch icons; init to set up a project and primer_coding_guidelines for writing code; review_alt_text to judge alt text. Carbon's MCP (public preview) offers docs search, code search, charts and Labs search across its documentation and code; Shopify's dev MCP includes Polaris patterns for tools such as Claude Code. Interpretation: the most useful agent tools are lookups plus a checker the agent can run on its own output.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: Credo agents read files directly, so an MCP is overkill. The transferable part is a one-command checker (npm test on guards) that agents run before showing work."
+      },
+      "sources": [
+        "https://primer.style/product/getting-started/foundations/mcp",
+        "https://github.com/carbon-design-system/carbon-website/blob/main/src/pages/developing/carbon-mcp/overview.mdx",
+        "https://shopify.dev/changelog/blog/polaris-goes-stable-the-future-of-shopify-app-development-is-here"
+      ]
+    },
+    {
+      "id": "primer-hallucination-guard",
+      "topic": "agents",
+      "title": "Agents must flag unknown tokens",
+      "human": "Primer: its token guide tells agents to tag any token they cannot find in the spec with a check-token comment.",
+      "agent": "Fact (Primer design token guide and spec, shipped inside the npm package). The guide states rules (never raw hex or px; pairings; motion; states) and keeps values in a separate spec file. It includes a 'hallucination guard': if a suggested token name is not in the spec, append a /* check-token */ comment so a person or tool can find it. The spec marks individual tokens with MUST, RECOMMENDED and Do NOT notes, tells agents to cross-check a semantic key before confirming a choice, and gives a naming pattern to derive missing component tokens. Deprecated tokens read 'Deprecated. Use X instead.' Interpretation: agents will invent plausible names; a searchable marker turns that silent risk into a reviewable list.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My judgment: a cheap rule for Credo's AGENTS.md: any token or component not found in the index gets a 'check-token' comment, and a test fails while one remains."
+      },
+      "sources": [
+        "https://unpkg.com/@primer/primitives@11.10.0/DESIGN_TOKENS_GUIDE.md",
+        "https://unpkg.com/@primer/primitives@11.10.0/DESIGN_TOKENS_SPEC.md"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Give every component a status",
+      "why": "Agents and the designer cannot tell which shared components are settled, still being tried, or on their way out; only Retired exists today.",
+      "change": "Add status (Proposed, Ready, Legacy, Retired) and a 'use instead' link to each entry in the Component index and guide page, with short entry criteria; a test requires both.",
+      "effort": "small",
+      "findings": [
+        "polaris-lifecycle-stages",
+        "polaris-legacy-deprecated",
+        "primer-three-statuses",
+        "atlassian-release-phases"
+      ]
+    },
+    {
+      "title": "One fixed template for component guides",
+      "why": "Guides are flat practice lists, so missing states, content rules and accessibility notes go unnoticed.",
+      "change": "In guides.jsx, group each guide under: when to use and not, anatomy, states table, content, accessibility (what it handles, what you provide, tested or not), do/don't in Light and Dark.",
+      "effort": "medium",
+      "findings": [
+        "primer-page-tabs",
+        "carbon-guideline-sections",
+        "primer-five-states",
+        "carbon-a11y-tab",
+        "carbon-a11y-status"
+      ]
+    },
+    {
+      "title": "Add why and rejected options to big rules",
+      "why": "Decided rules record who and when, but not the reasoning, so old debates come back and agents cannot judge edge cases.",
+      "change": "Allow optional 'why' and 'rejected' fields on practices in patterns.js; show them in the Decision log; require them for rules that change a flow's structure.",
+      "effort": "small",
+      "findings": [
+        "primer-adr-template",
+        "atlassian-ai-context"
+      ]
+    },
+    {
+      "title": "Guard failures name the fix",
+      "why": "A test that only says 'raw colour found' makes agents search; one that names the token and rule teaches the system.",
+      "change": "Make colour-guard, spacing-guard and new guards print the suggested token or component and the patterns.js rule; add a retired-imports guard and a check-token marker rule.",
+      "effort": "small",
+      "findings": [
+        "lint-messages-point-to-rule",
+        "primer-deprecating-props",
+        "primer-hallucination-guard",
+        "token-rename-tables"
+      ]
+    },
+    {
+      "title": "Error and date content rules for banking",
+      "why": "Credo has money formats and amount errors but no general error anatomy or date formats, both everyday in a bank.",
+      "change": "Add to the text and copy pattern: errors state effect, fix and one action, never apologise; feedback echoes the button verb; exact dates for payments and expiry, relative for activity; one shared date formatter.",
+      "effort": "medium",
+      "findings": [
+        "polaris-error-anatomy",
+        "feedback-echoes-action",
+        "primer-dates"
+      ]
+    },
+    {
+      "title": "Small agent lookup files",
+      "why": "Agents read large source files to find a token or component; small generated files with light, dark and use per token are faster and safer.",
+      "change": "Generate docs/agents/tokens.md and components.md from colors.js and the Component index (name, light, dark, use, status), linked from AGENTS.md, rebuilt by a script and checked by a test.",
+      "effort": "medium",
+      "findings": [
+        "atlassian-llms-txt",
+        "primer-mcp",
+        "dtcg-format"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "Polaris component lifecycle",
+      "url": "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/getting-started/components-lifecycle.mdx",
+      "why": "The clearest status criteria, including legacy and one-month notice rules."
+    },
+    {
+      "title": "Primer token names",
+      "url": "https://primer.style/product/primitives/token-names",
+      "why": "A complete, short token naming grammar with tiers and modifiers."
+    },
+    {
+      "title": "Primer writing documentation",
+      "url": "https://primer.style/contribute/documentation",
+      "why": "Exact component page structure and do/don't image rules."
+    },
+    {
+      "title": "Carbon component checklist",
+      "url": "https://carbondesignsystem.com/contributing/component-checklist",
+      "why": "A full definition of done across design, code, tests and docs."
+    },
+    {
+      "title": "Carbon accessibility status",
+      "url": "https://carbondesignsystem.com/components/overview/accessibility-status/",
+      "why": "Honest per-component testing table worth copying."
+    },
+    {
+      "title": "Primer designer checklist",
+      "url": "https://primer.style/accessibility/tools-and-resources/checklists/designer-checklist/",
+      "why": "WCAG 2.2 turned into design-time checks with annotations."
+    },
+    {
+      "title": "Primer ADR template",
+      "url": "https://github.com/primer/react/blob/main/contributor-docs/adrs/adr-000-template.md",
+      "why": "Short decision record format close to Credo's rule log."
+    },
+    {
+      "title": "Polaris error messages",
+      "url": "https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/content/error-messages.mdx",
+      "why": "Error anatomy with payout examples close to banking."
+    },
+    {
+      "title": "Atlassian llms.txt",
+      "url": "https://atlassian.design/llms.txt",
+      "why": "A working example of design docs split for AI agents."
+    },
+    {
+      "title": "Design Tokens Format 2025.10",
+      "url": "https://www.designtokens.org/TR/2025.10/format/",
+      "why": "The standard token file shape, including $deprecated."
+    }
+  ],
+  "gaps": [
+    {
+      "url": "https://m3.material.io/foundations/design-tokens",
+      "reason": "Page renders by script; the fetch returned only the title. Material token tiers were read from the Material Web theming docs instead."
+    },
+    {
+      "url": "https://m3.material.io/foundations/design-tokens/how-to-read-tokens",
+      "reason": "404."
+    },
+    {
+      "url": "https://atlassian.design/foundations/tokens/token-naming",
+      "reason": "404; naming read from the design tokens page and llms-tokens.txt."
+    },
+    {
+      "url": "https://atlassian.design/components/eslint-plugin-design-system",
+      "reason": "Page renders by script and came back empty; rules read from the package README on unpkg."
+    },
+    {
+      "url": "https://atlassian.design/foundations/color-new",
+      "reason": "Page renders by script and came back empty."
+    },
+    {
+      "url": "https://polaris-react.shopify.com/components/actions/button",
+      "reason": "Redirects to shopify.dev; old Polaris React docs were read from the archived source on GitHub."
+    },
+    {
+      "url": "https://primer.style/guides/component-lifecycle",
+      "reason": "Live page gives three statuses without entry criteria; older alpha/beta criteria seen only on draft preview sites and in search snippets, so not used."
+    },
+    {
+      "url": "https://carbondesignsystem.com/guidelines/content/writing-style/",
+      "reason": "Thin page that defers to the IBM Style guide; no concrete Carbon content rules to report."
+    },
+    {
+      "url": "https://atlassian.design/resources/contribution",
+      "reason": "Not fetched; search snippet only says contributions are open to Atlassians only. No public Atlassian 'design system maturity' page was found."
+    },
+    {
+      "url": "https://shopify.dev/docs/api/polaris",
+      "reason": "Current Polaris docs index loaded but holds no lifecycle, versioning or content guidance; Shopify's design blog posts on Polaris were not read."
+    }
+  ]
+}

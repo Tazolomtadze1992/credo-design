@@ -1,0 +1,9 @@
+[
+  { "slug": "atomic-design", "title": "Atomic Design", "by": "Brad Frost" },
+  { "slug": "apple-hig", "title": "Apple HIG", "by": "Apple" },
+  { "slug": "vercel", "title": "Vercel", "by": "Vercel" },
+  { "slug": "linear", "title": "Linear", "by": "Linear" },
+  { "slug": "big-product-teams", "title": "Airbnb, Spotify, Stripe", "by": "Airbnb, Spotify and Stripe" },
+  { "slug": "mature-systems", "title": "Mature design systems", "by": "Shopify, GitHub, Atlassian and IBM" },
+  { "slug": "fintech", "title": "Money and trust", "by": "Wise, Monzo, GOV.UK and others" }
+]

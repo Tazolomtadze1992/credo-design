@@ -1,0 +1,1028 @@
+{
+  "slug": "atomic-design",
+  "title": "Atomic Design",
+  "by": "Brad Frost",
+  "url": "https://atomicdesign.bradfrost.com/table-of-contents/",
+  "kind": "book",
+  "summary": "Brad Frost's 2016 book, free online, on building interfaces as systems of parts instead of sets of pages. It gives a mental model (atoms, molecules, organisms, templates, pages), a team workflow, the interface inventory, and ten principles for keeping a system alive. Later posts on his blog (2019-2026) add design tokens, a governance flow, the wider design system ecosystem and AI.",
+  "lens": "A design system is a product that is never finished: build parts and real screens together, test parts with real content, and fix problems in the system, not in one screen.",
+  "topics": [
+    {
+      "id": "why-systems",
+      "title": "Why design systems"
+    },
+    {
+      "id": "methodology",
+      "title": "The five stages"
+    },
+    {
+      "id": "pattern-library",
+      "title": "What a good pattern library shows"
+    },
+    {
+      "id": "inventory-and-selling",
+      "title": "Interface inventory and selling it"
+    },
+    {
+      "id": "workflow",
+      "title": "The atomic workflow"
+    },
+    {
+      "id": "maintenance",
+      "title": "Keeping the system alive"
+    },
+    {
+      "id": "later-writing",
+      "title": "Later writing (2019-2026, after the book)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "scope-by-components-not-pages",
+      "topic": "why-systems",
+      "title": "Scope work by components, not pages",
+      "human": "Page counts hide effort. Estimate a project by the distinct components, content types and layouts it needs.",
+      "agent": "Fact (ch. 1): Frost argues that the page metaphor misleads planning. A request for a five-page site or a homepage says nothing about effort, because one homepage can be a tagline over an image and another can hold carousels, dynamic forms and third-party integrations that take months. His example: a university site with 30,000 pages may reduce to three content types and two layouts. Effort follows the functionality and components on the pages, not their count. How to apply: before building a new flow, list every component and state it needs, mark which already exist in the system and which are new, and estimate from the new ones. A screen count is a poor proxy for both effort and risk.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo plans tend to be scoped as screens and flows. A plan could open with 'reused from the component index' versus 'new or changed', so new parts are visible before building."
+      },
+      "visual": "Two homepages side by side, one a single hero image, one a stack of widgets, both labelled '1 page'.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "small-steps-not-big-redesigns",
+      "topic": "why-systems",
+      "title": "Change in small steps, not big redesigns",
+      "human": "Big-bang redesigns push users back to square one. A system lets you improve continuously instead.",
+      "agent": "Fact (ch. 1): Many organisations replace their whole site every three to eight years. Frost cites Jared Spool's 'magic escalator of acquired knowledge': users climb it as they learn an interface, and a sudden total redesign knocks them back down to relearn everything. Big redesigns also leave the process untouched, so small updates get postponed until the next overhaul and the cycle repeats. The alternative is frequent, incremental shipping, which needs structural and workflow change, not just new visuals. Interpretation: a pattern library is what makes incremental change cheap, because one fix to a part spreads everywhere. When reviewing a redesign, ask what familiar behaviour users lose and whether the change can roll out in stages.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's users are 40+, so relearning costs more. The Home and Chat redesigns should name which familiar behaviours stay put, and could ship in stages rather than all at once."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "own-system-not-framework",
+      "topic": "why-systems",
+      "title": "Build your own small system",
+      "human": "Off-the-shelf UI kits give speed but look-alike products, bloat and foreign names. Make a tailored system instead.",
+      "agent": "Fact (ch. 1): Frameworks like Bootstrap and Foundation bring speed, tested cross-browser code and community support. Their costs: brands using them look alike, customising means fighting the framework's structure, users download unused code, gaps still need custom work, and the framework's vocabulary (Bootstrap's 'jumbotron') may not match the organisation's own names. Frost adopts Dave Rupert's idea of a 'tiny Bootstrap' for each client: a custom, living system whose deliverable documents itself. Takeaway: borrow the idea of a component framework, but own the parts and the names. Check: if a team spends more effort overriding a kit than using it, the kit costs more than it saves.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo already owns its parts (about 20 components on iOS conventions, SF Symbols, its own tokens) rather than a generic kit. Keep borrowing iOS behaviour, not a third-party visual kit."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "six-kinds-of-style-guide",
+      "topic": "why-systems",
+      "title": "Six kinds of style guide",
+      "human": "Brand, design language, voice and tone, writing, code and pattern library are different guides with different jobs.",
+      "agent": "Fact (ch. 1): Frost separates style guides by purpose. Brand identity: logos, type, colour, messaging, templates for third parties. Design language: the philosophy and principles of how products look and behave (his example is Material Design), which can change while the brand stays. Voice and tone: voice is the steady personality; tone shifts with the situation, for example serious rather than playful when a card is declined. Writing: rules for many authors so copy stays consistent. Code style: shared conventions so code stays legible. Pattern library (also called front-end style guide or component library): the interface parts themselves. Apply: when documenting, say which kind of guidance each rule is, and do not let the pattern library swallow voice, tone or brand rules without labelling them.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo has a pattern library and a 'Text and copy' pattern. Voice and tone (for example, calm wording for errors and declines) has no page of its own yet."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "consistency-builds-trust",
+      "topic": "why-systems",
+      "title": "Inconsistency erodes trust before the task",
+      "human": "Four different-looking screens in five clicks made a bill payment feel untrustworthy before the form even loaded.",
+      "agent": "Fact (ch. 1): Frost paid an insurance bill and passed through four visibly different designs in five clicks, some clearly outdated. The mismatch made him doubt the company before he reached the payment form. His point: consistent reuse of the same patterns makes users trust an interface, finish tasks faster and learn it more easily, and it lets third-party parts (payment portals, localised sites) match the main look. Interpretation: in money flows, visual inconsistency reads as a security risk, not just a style flaw. Check: walk a whole flow from entry to confirmation and note every place the header, buttons, type or surfaces change style.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: This is the strongest argument for Credo's shared Tray, Review Summary and Primary Button across transfers, orders and lombard. Watch partner or web-view screens that would break the look."
+      },
+      "visual": "A row of five screen thumbnails in a payment flow, each with a different header style, and a falling trust meter under them.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "shared-vocabulary-and-education",
+      "topic": "why-systems",
+      "title": "One vocabulary, and the system teaches",
+      "human": "Shared component names cut confusion across disciplines; a visible system explains why one-off requests get pushback.",
+      "agent": "Fact (ch. 1): Different disciplines name the same thing differently, and people invent names ('utility toolbar', 'touch slider hero'). A pattern library fixes the names so everyone means the same part. Frost cites Anna Debenham: a style guide educates as much as it documents, showing clients that a site is a system. It counters 'special snowflake syndrome', where each department believes its needs are unique; seeing the system makes it clear why custom requests are questioned. It also builds an empathetic workflow: people see the tools available and think about the whole system before going rogue. Apply: use the library's names in plans, reviews and code; when a request seems unique, show the existing parts first.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: The component index in AGENTS.md is exactly this shared vocabulary for agents. Keep plans and reviews using those names, not invented ones."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "style-guide-failure-modes",
+      "topic": "why-systems",
+      "title": "Seven ways style guides fail",
+      "human": "Guides die from short-term thinking, no time, side-project status, no owner, narrow audience, no context, no method.",
+      "agent": "Fact (ch. 1): Frost lists the usual failures. 1) Hard sell: organisations think short term. 2) Time: deadlines push the guide aside; building the machine that builds the product is the hard part. 3) Auxiliary project: treated as nice-to-have and cut first; he compares it to accessibility, which should be part of the work, not an extra. 4) No maintenance or governance: guides wither like old mockups. 5) Audience confusion: seen as only for developers or designers, or written too vaguely or too technically for others. 6) Lack of context: no record of where a component is used, so nobody knows what to retest after a change. 7) No methodology: a loose pile of modules. Use this as a health checklist for any system.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo covers governance (decided/proposed rules) and context (usedIn). Weakest spots are 6, since usedIn is hand-kept, and 7, since the index is flat."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/"
+      ]
+    },
+    {
+      "id": "five-stages-overview",
+      "topic": "methodology",
+      "title": "Five stages, from atoms to pages",
+      "human": "Atoms are basic elements, molecules small groups, organisms sections, templates skeletons, pages real content in the skeleton.",
+      "agent": "Fact (ch. 2): Atomic design borrows from chemistry: all matter comes from a few elements, and all interfaces from a limited set of basic elements. Five stages, each built from the one before. Atoms: the smallest functional parts (label, input, button) and base styles. Molecules: simple groups of atoms working as one unit with one job (label + input + button = search form). Organisms: distinct sections made of molecules, atoms or other organisms (logo + navigation + search = header; a product grid repeats one molecule). Templates: page-level layouts that place components and show the content structure. Pages: templates filled with real, representative content, which is what users and stakeholders see and judge. The stages are a way of thinking, not a folder structure or a build order.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's index is flat. Roughly, colour, type, spacing and icons are atoms; Keypad, List Row, Search Field are molecules; Tray, Review Summary, Tab Bar are organisms; prototypes are pages. No explicit template level."
+      },
+      "visual": "A horizontal strip: a button, a search field, a header, a grey wireframe screen, the same screen with real content.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "atoms-show-base-styles",
+      "topic": "methodology",
+      "title": "Atoms show every base style at once",
+      "human": "Atoms are the smallest useful parts; seeing them all together is the reference for building and maintaining.",
+      "agent": "Fact (ch. 2): Atoms are the basic elements that cannot be broken down further without losing their function: labels, inputs, buttons, basic text elements. Each has its own properties, such as the size of an image or the size of a main heading, and those properties shape how it is used everywhere. In the pattern library, the atoms page shows all base styles at a glance, which makes it a handy reference during development and maintenance. Atoms on their own are not very useful; they only mean something once combined. Apply: keep a single page that shows every type style, colour role, icon size and basic control together, so drift between them is easy to spot.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's Colors, Typography, Spacing and Icons pages play this role. Seeing every type size side by side also supports the 'few font sizes per screen' rule."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "molecules-do-one-thing",
+      "topic": "methodology",
+      "title": "Molecules do one thing well",
+      "human": "Group atoms into small units with one job; simple parts are easier to test, reuse and keep consistent.",
+      "agent": "Fact (ch. 2): A molecule is a simple group of atoms that works as a unit. In the search-form example, the label, input and button are generic alone; combined, the label describes the input and the button submits it, giving a self-contained part that can drop in wherever search is needed. Frost ties this to the single responsibility principle from software: a component should do one thing and do it well. Keeping molecules simple makes them easier to test, more reusable and more consistent across the interface. Check: if a component's description needs 'and' to explain its purpose, or it has props that switch it between unrelated jobs, consider splitting it.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo already splits Code Input (boxes) from Keypad (entry), and Amount Display from Keypad. Apply the same test before adding modes to List Row or Review Summary."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "organisms-are-regions",
+      "topic": "methodology",
+      "title": "Organisms are reusable regions",
+      "human": "Organisms are distinct sections, either mixed parts like a header or one part repeated like a grid.",
+      "agent": "Fact (ch. 2): Organisms are more complex sections built from molecules, atoms or other organisms, forming distinct regions of an interface. A header combines a logo atom, a navigation molecule and a search molecule; it is a standalone section even though its parts have their own behaviour. Organisms can mix different molecules (header) or repeat one molecule many times (a product grid repeating a product item). They are reusable: the product grid can serve category pages, search results and related products. Apply: name and document organisms by their structure so they can move between screens; when a section appears on more than one screen, it is a candidate organism rather than screen-specific code.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Tray, Review Summary and Tab Bar are Credo's organisms and are already reused across studies. Home widgets repeated across studies may be the next candidates."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "templates-are-content-skeletons",
+      "topic": "methodology",
+      "title": "Templates define content structure, not content",
+      "human": "A template shows where content goes and its limits: image sizes, character counts, which blocks appear.",
+      "agent": "Fact (ch. 2): Templates are page-level layouts that place components and expose the underlying content structure. They focus on the skeleton, not the final words, so they should state limits such as image dimensions and how long headings and text may be (the Time Inc. homepage template shows image sizes and character limits). Frost cites Mark Boulton: you can design a good experience without knowing the content, but not without knowing its structure. The question is what the content is made of, not what it says. Apply: for each screen type, write down the blocks, their order, the maximum title length, image ratios and which blocks are optional. Templates also prove the parts add up to a working whole.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: Credo has no explicit template level. The tray step (title, body, footer action) and the product page are de facto templates; writing their limits down (max title length, optional blocks) would help agents."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "pages-test-with-real-content",
+      "topic": "methodology",
+      "title": "Pages test the system with real content",
+      "human": "Fill templates with real content and its variations; if a part breaks, fix it at the part, not the page.",
+      "agent": "Fact (ch. 2): Pages are templates filled with realistic text, images and media. They are the most concrete stage and the one stakeholders approve, and they are where the system is actually tested: if a pattern fails with real content, you go back and change the molecule, organism or template. Pages also show variations of one template. Frost's examples: a cart with one item versus ten; a dashboard that hides recent activity for a first-time user; a 40-character headline versus a 340-character one; admins seeing extra actions. Planning for these makes the system resilient. Check list for any screen: shortest and longest content, none and many items, first-time and returning user, every role or permission, and error and loading states.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo prototypes use real English content. Missing are stress variants: long Georgian names and account labels, huge amounts, empty lists, first-time users, large text for 40+ readers."
+      },
+      "visual": "One template shown four times: one cart item, ten items, a very long name, an empty state.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "not-a-linear-process",
+      "topic": "methodology",
+      "title": "The stages are not a build order",
+      "human": "Don't finish atoms first and hope they fit. Build real screens and the system together, switching levels.",
+      "agent": "Fact (ch. 2): Atomic design is a mental model, not a sequence. Teams should not complete all atoms, then all molecules, and so on; designing parts in isolation and hoping they fit later is a mistake. Instead, work on the final interface and the underlying system at the same time, moving between abstract parts and concrete screens. Frost compares it to a painter stepping back to judge the whole canvas, then stepping in to fix one stroke. A component must work alone and inside the whole, and each shapes the other. Apply: when building a part, always show it in at least one real screen; when building a screen, pull out repeated pieces into parts as they emerge.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's habit of building studies (Transfers, Lombard, Home) and extracting shared parts into components/ follows this. Keep each component guide showing its part inside a real prototype."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "content-shapes-parts",
+      "topic": "methodology",
+      "title": "Real content exposes atom-level bugs",
+      "human": "A long name wrapping to five lines is a problem to fix in the small part, not patched on one screen.",
+      "agent": "Fact (ch. 2): Design and content shape each other, a chicken-and-egg loop: content needs structure, and structure changes content. A good system fits the content it will hold, and good content considers how it is shown. Frost's example: in a person block, a very long name wraps across five lines, which reveals a problem that must be fixed at the atomic level so every use benefits. Atomic design separates the content skeleton (templates) from final content (pages) while accepting that each affects the other. Apply: when a real-content screen breaks, trace the break to the smallest part responsible and fix it there; record the content limit in the part's guide.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: List Row, Receipt Rows and Account names should state what happens to long text (wrap or truncate) in their guides; only some labels mention text-wrap today."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "names-convey-hierarchy",
+      "topic": "methodology",
+      "title": "Pick names that carry hierarchy",
+      "human": "The labels matter less than everyone using the same ones; rename stages if your team needs to.",
+      "agent": "Fact (ch. 2): Frost hears many alternatives (elements, modules, components, base, sections) and notes they do not express hierarchy, while atoms, molecules and organisms do. He accepts the names may not suit every team: GE's team found the chemistry terms confusing and used Principles, Basics, Components, Templates, Features, Applications. The chemistry terms can be dropped when talking with stakeholders, and 'atomic design' can serve as shorthand for modular design. The taxonomy is a communication aid, not dogma. Later (2019 post 'Extending atomic design'): he still refuses to formally revise it, tells teams to rename or extend the stages to fit their language, and keeps concerns like motion, localisation and testing alongside it rather than inside it.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Judgment: Credo uses Foundations, Components, Patterns and Prototypes, which already express a hierarchy. No need to adopt chemistry terms."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/",
+        "https://bradfrost.com/blog/post/extending-atomic-design"
+      ]
+    },
+    {
+      "id": "applies-to-any-ui",
+      "topic": "methodology",
+      "title": "Not just web, not a code architecture",
+      "human": "Atomic design fits any interface, native apps included; it is about the design system, not CSS structure.",
+      "agent": "Fact (ch. 2): Although it came from web work, the model applies to any user interface: word processors, design tools, ATMs. Frost maps Instagram's app onto the stages: icons and text are atoms, navigation and action bars are molecules, the photo post is the main organism, the feed layout is the template and real posts are pages. He stresses atomic design is not a CSS or JavaScript architecture; it describes how to think about a UI design system regardless of technology. Apply: use the stages to analyse native app screens and reference apps, and do not force the code folder structure to mirror the five stages.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo is an iOS-first app built in a web lab; the model fits both, and the flat components/ folder is fine since the stages are not a code structure."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-2/"
+      ]
+    },
+    {
+      "id": "pattern-library-checklist",
+      "topic": "pattern-library",
+      "title": "Six things a pattern library shows",
+      "human": "Each pattern needs a description, code, size range, states, real content, and what it contains and where it's used.",
+      "agent": "Fact (ch. 3): Frost's tool-agnostic checklist for judging any pattern library tool: 1) pattern descriptions and annotations; 2) the code (HTML, templates, CSS or JavaScript) for each pattern; 3) viewing across the full range of viewport sizes; 4) variations such as active or disabled states; 5) real, representative content inside the patterns; 6) context: what each pattern is made of and where it is used. He adds that the tool matters less than how the team uses it, and that a working system needs changes in culture, process and workflow, not just software. Apply: audit each component page against the six items and list what is missing.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo component pages have descriptions, decided rules, 'Show code', states and usedIn. Weaker: real stress content, size range (Dynamic Type), and 'contains' lineage."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "include-patterns-one-source",
+      "topic": "pattern-library",
+      "title": "Patterns include patterns, so fixes spread",
+      "human": "Compose larger parts by including smaller ones, never copying; one change then updates every use.",
+      "agent": "Fact (ch. 3): Pattern Lab nests patterns like Russian dolls: atoms inside molecules, molecules inside organisms, organisms inside templates, using template includes rather than copied markup. This keeps code DRY: change one pattern and every place that includes it updates, with no hunting through design files. A named include can receive its own data so one instance can differ. Example: a block-post molecule includes a thumbnail atom, headline and excerpt; a header organism includes logo, navigation and search; the homepage template includes the header and other sections. Because of this, a team can zoom from a page down to one atom to find and fix a bug. Check: search for duplicated markup or styles that should be an import.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo prototypes import shared React components. Watch study files (HomeRedesign, LoanResult) that re-draw rows or buttons instead of importing List Row or Primary Button."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "real-data-not-lorem",
+      "topic": "pattern-library",
+      "title": "Keep data apart from structure",
+      "human": "Feed patterns realistic data from a separate file; grey boxes and lorem ipsum hide how designs really behave.",
+      "agent": "Fact (ch. 3): Placeholder content (grey 'for placement only' images, lorem ipsum) does not show whether a design holds up. Pattern Lab keeps default data in a data file, and each page can override only the values that differ. Data can be text, booleans or arrays that loop. Benefits Frost lists: structure and content stay separate, so content changes do not break structure; it acts as a lightweight CMS for showing variations without a database; back-end developers can see which parts are static and which dynamic; and writers and designers can edit copy safely. Apply: keep sample accounts, names and amounts in one data module that prototypes read, with overrides per screen.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo prototypes use realistic content, but sample names and amounts seem spread across study files. A shared sample-data module would make stress variants easy."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "variants-by-data-override",
+      "topic": "pattern-library",
+      "title": "Show edge cases as data variants",
+      "human": "Model edge cases (no photo, long title, huge cart, admin) as variants that inherit and override base data.",
+      "agent": "Fact (ch. 3): Static mockups usually show best-case content: short names, perfect photos, equal columns. Real content is messier. Frost lists cases to cover: no profile photo, very long titles, large carts, deeply nested comments, urgent banners. Pattern Lab's 'pseudo-patterns' handle these without copying the design: a variant file (for example dashboard~admin) inherits all base data and overrides a few values, such as an admin flag that makes a conditional include add edit and delete actions. Navigation, panels and controls can all change by data alone. Apply: for each component, define a small set of named variants (default, long, empty, error, role) driven by props or data, and show them side by side.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo compares variants with an on-page switcher (decided: switchers, not URL params). Adding 'long text', 'empty' and 'large text' entries to component switchers would cover this."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "test-a-range-not-devices",
+      "topic": "pattern-library",
+      "title": "Test across a range, not devices",
+      "human": "Check components at random sizes across the whole range; fluid parts can be reused in more places.",
+      "agent": "Fact (ch. 3): Responsive design needs fluid patterns, and the more fluid a component is, the more containers it fits: full width, inside an article, in a sidebar. Frost notes container queries (then still emerging) let components respond to their parent rather than the viewport. His tool 'ish.' picks random small, medium and large sizes instead of fixed device widths, which also teaches clients that the system must work at any size. Interpretation for native apps: the equivalent range is device widths plus text size settings. Apply: check each component at the narrowest and widest supported phone widths and at the largest text size, not only the default iPhone frame.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo renders one iPhone frame. For 40+ users, the important range is text size (Dynamic Type), plus small and Max widths; component pages could offer those."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "show-code-from-source",
+      "topic": "pattern-library",
+      "title": "Show the code users should copy",
+      "human": "Each pattern shows its usage code, ideally the include or import itself, so the library stays in sync.",
+      "agent": "Fact (ch. 3): Showing code beside each pattern speeds development, cuts copying errors and helps leads enforce conventions. Libraries vary: some show HTML, CSS and JavaScript; Salesforce's showed HTML and SCSS. Lonely Planet's Rizzo showed the include call rather than raw markup, so there was one source of truth and the library could not drift from production. Pattern Lab shows both the template source and the compiled output. Apply: the code snippet on a component page should be the real import and props a screen would use, generated from or tested against the component, not hand-written markup that can go stale.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo guides have 'Show code' snippets. Worth checking they are the live examples' own JSX, not hand-typed copies that can drift."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "living-docs-and-annotations",
+      "topic": "pattern-library",
+      "title": "Document inside the living system",
+      "human": "Specs in PDFs die at launch. Put descriptions and notes on the live patterns, from every discipline.",
+      "agent": "Fact (ch. 3): Wireframe and spec documents are usually abandoned after launch. Documentation should live inside the working system and carry input from every discipline: accessibility, performance, aesthetics, content. Pattern Lab reads a short description per pattern from a Markdown file and shows it in the list view. Annotations can attach to any element: when switched on, each annotated element gets a number, and clicking it jumps to the note, so reviewers read considerations in context. Apply: keep rules next to the live example they govern; when a review note matters beyond one screen, move it into the component or pattern guide rather than a chat or a plan file.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's guides put decided and proposed rules next to live examples, with dates and sources. In-place numbered annotations on previews are a possible extra, not a need."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/"
+      ]
+    },
+    {
+      "id": "lineage-contains-and-used-in",
+      "topic": "pattern-library",
+      "title": "Show what a part contains and where",
+      "human": "For every pattern, list what it's built from and where it's used, so you know what to retest.",
+      "agent": "Fact (ch. 3 and ch. 5 'make it contextual'): Because patterns include each other, Pattern Lab can show lineage both ways: a media-block molecule contains a thumbnail atom and a button bar, and is used by a media-block-list organism. This tells a team which templates to retest after a change (say, resizing an image), and helps find redundant or unused patterns to remove before launch. Chapter 5 adds showing patterns in real use, with screenshots or videos of where they appear (Material Design's docs do this). Frost calls lineage a paper trail for QA. Apply: generate both lists from imports rather than keeping them by hand, and flag any component used nowhere.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's registry has a hand-written usedIn per component (Account Field was found unused by hand). There is no 'contains' list; deriving both from imports would keep them true."
+      },
+      "visual": "A component card with two lists: 'Built from' (List Row, Icon) and 'Used in' (Transfers, Lombard), with arrows.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-3/",
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "sell-in-time-and-money",
+      "topic": "inventory-and-selling",
+      "title": "Sell the system in time and money",
+      "human": "Pitch to stakeholders as saved time and money, and ask for real time and budget, not applause.",
+      "agent": "Fact (ch. 4): The best time to start a system is now; the easiest route is to ride along with a redesign or replatform, though a funded standalone project also works. Reframe the pitch as 'do you like saving time and money?' and list concrete gains: a cohesive experience users learn faster (more conversion), reusable parts that speed new features, a shared vocabulary that cuts meetings, easier browser, device, performance and accessibility testing (faster launches, less legal risk), and a living system that absorbs lessons from tests. The goal is a concrete commitment of people, time and money. Chapter 5's path: make a thing on one pilot, show it is useful with numbers, then make it official.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo is one designer's lab, so selling is mostly for the case study and the bank. Tracking reuse (same Tray across four flows) gives the numbers for that pitch."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/",
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "interface-inventory-steps",
+      "topic": "inventory-and-selling",
+      "title": "Run an interface inventory in five steps",
+      "human": "Gather every discipline, screenshot one of each unique part by category, present, then decide keep, merge, cut.",
+      "agent": "Fact (ch. 4): An interface inventory collects every component of an existing UI, like a content inventory for interface parts. 1) Round up the team: designers, front- and back-end developers, writers, content strategists, project managers, business owners, QA. 2) Prepare: everyone uses one shared slide tool so results merge (Frost offers a Google Slides template). 3) Screenshot: give each person a category; capture one example of each unique pattern, not every instance; timebox the first pass to 30-90 minutes; dig into neglected corners (customer support, FAQs, sizing charts, 404 pages, legal terms). 4) Present: after a break, each person shows their category for 5-10 minutes; surface naming clashes but do not settle names yet; the lead merges all slides into one document. 5) Next steps: show the inconsistencies to stakeholders, then a smaller group decides what stays, merges or goes, what names to adopt, and how it becomes the pattern library.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: The 2026-11-26 cleanup was a partial inventory (it retired Account Field). A full pass across every Credo study by category would find duplicate rows, buttons and headers in study files."
+      },
+      "visual": "A slide grid with one column per category (buttons, rows, headers, icons), each showing many slightly different versions of the same part.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "inventory-categories",
+      "topic": "inventory-and-selling",
+      "title": "Sixteen categories to inventory",
+      "human": "Cover global parts, navigation, images, icons, forms, buttons, headings, blocks, lists, interactive parts, media, messages, colour, animation.",
+      "agent": "Fact (ch. 4): Frost's starting categories, to adapt per product: 1) global elements (headers, footers); 2) navigation (primary, footer, pagination, breadcrumbs, component controls); 3) image types (logos, heroes, avatars, thumbnails, backgrounds); 4) icons, including spinners; 5) forms (inputs, text areas, selects, checkboxes, switches, radios, sliders); 6) buttons (primary, secondary, sizes, disabled, active, loading, text buttons); 7) headings; 8) blocks (touts, callouts, media objects); 9) lists; 10) interactive components (accordions, tabs, carousels); 11) media players; 12) third-party components; 13) advertising; 14) messaging (alerts, errors, validation, loaders, popups, tooltips); 15) colours (tools like CSS Stats); 16) animation, captured with screen recording. Note animation is a category: motion drifts like visuals do.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: For Credo, add banking-specific categories (amounts, account and card art, receipts, confirmations) and keep animation, recorded per study, since motion handoffs are a core pattern."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "inventory-outcomes",
+      "topic": "inventory-and-selling",
+      "title": "What an inventory gives you",
+      "human": "It exposes redundancy, wins buy-in, defines scope and seeds the library's names and contents.",
+      "agent": "Fact (ch. 4): Frost lists four results of an inventory: it shows every pattern and its inconsistencies, including plain redundancy (non-designers grasp the problem quickly when shown thirty button styles); it builds buy-in across disciplines because everyone took part; it defines scope, including which parts will be hardest to adapt; and it lays the groundwork for the pattern library and its shared vocabulary. If gaps remain, run another round. Chapter 5 adds a naming trick: pull patterns out of their pages and blur the content so the team names them by structure. Check after an inventory: every category has one chosen version, a name, and a decision for each duplicate (merge, replace, remove).",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's decision log can record inventory outcomes as dated rules, marking merged or removed variants with replacedBy, as AGENTS.md already requires."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/",
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "ask-forgiveness",
+      "topic": "inventory-and-selling",
+      "title": "Build modularly even without approval",
+      "human": "If nobody funds the system, build it anyway as default practice, like accessibility, and show results later.",
+      "agent": "Fact (ch. 4): If stakeholders reject a formal system, Frost advises building one anyway and treating modular work as a default practice, the way performance or accessibility should be. Clients care about progress on the product, not internal process, and an organised set of parts makes building the whole faster (the Lego analogy he adapts from Wolfram Nagel: rummaging through a dumped pile is slower than working from sorted bins). After launch, reveal the system and use its success to win a formal initiative. Ideally get enthusiasm up front; at minimum get permission to work modularly. Chapter 5 repeats this: grassroots adoption can force official recognition.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Judgment: Not a Credo lab issue; relevant if the design system is pitched to the bank's product teams as part of the case study."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/",
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "parallel-not-waterfall",
+      "topic": "workflow",
+      "title": "Disciplines work in parallel",
+      "human": "Replace hand-offs with overlap: everyone starts early, nobody leaves after their part, and change is cheap.",
+      "agent": "Fact (ch. 4): Frost's waterfall story: a UX designer delivers a huge wireframe PDF, a visual designer makes comps through rounds of feedback, and the developer gets a late, overloaded design with little time, patches inconsistencies and ships something less polished than promised. Sequential hand-offs are costly and late; print had high change costs, but on screens 'pixels are cheap'. The new workflow: disciplines work in parallel; research and information architecture happen early but do not block others; no discipline disappears once its main work is done, everyone keeps consulting to protect their insights. Apply: involve the builder (often an agent in Credo's case) from the first sketch, and keep design review active through to the end.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's designer and agents already design and build together in the lab. The risk is the reverse: skipping lo-fi direction and jumping straight to polished builds."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "decide-in-the-real-medium",
+      "topic": "workflow",
+      "title": "Static comps are hypotheses; decide in code",
+      "human": "Get designs into the real medium early; only there do motion, rendering, sizes and performance show up.",
+      "agent": "Fact (ch. 4): Frost treats front-end development as part of design and wants designs in the browser as early as possible. The real medium reveals what static tools hide: flexibility across sizes, network impact, interaction and motion, ergonomics, colour and text rendering, pixel density, scrolling performance, device quirks and user preferences. Static comps are hypotheses that only the real medium confirms or rejects. He quotes Dan Mall's shift from 'designing in the browser' to 'deciding in the browser'. Static tools and code are used together; once a design is in code, keep it there, with designers reacting to live builds and making small spot comps for problem areas only.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: The Next.js lab is Credo's real medium for motion, glass and dark mode. For iOS details (Dynamic Type, real glass) the final check is still a device."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "set-direction-before-fidelity",
+      "topic": "workflow",
+      "title": "Agree content and order first",
+      "human": "Before visuals, list what each screen holds and in what order, small screen first, in a sketch or spreadsheet.",
+      "agent": "Fact (ch. 4): Agree on broad strokes before high fidelity. UX designers start with lo-fi sketches and a bulleted list of what appears on each screen and in what order, working small-screen first because it forces focus on core content and hierarchy. They define site-wide display patterns without committing to layout. A spreadsheet maps each screen's display patterns, content, order and purpose; reading the first column top to bottom gives the small-screen view. The key questions are which patterns go on this screen and in what order. Apply: for a new flow, write the ordered content list per screen and the job of each block before any visual build.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo already writes plans before builds; an ordered 'what is on this screen and why' list per screen fits the 'one decision per step' tray rule well."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "twenty-second-gut-test",
+      "topic": "workflow",
+      "title": "The 20-second gut test",
+      "human": "Show 20-30 sites for 20 seconds each, score 1-10, then discuss the top five, bottom five and splits.",
+      "agent": "Fact (ch. 4): A quick way to find shared aesthetic values with stakeholders. 1) Pick 20-30 relevant sites, including some from other industries. 2) Show each for 20 seconds; optionally swap in the client's logo. 3) Everyone scores each from 1 to 10 on how happy they would be if it were theirs, thinking about type, colour, density, layout, illustration and overall vibe. 4) Tally the scores. 5) Discuss the five highest, the five lowest and the most contested, and draw out the values behind them. It turns vague taste into a ranked, discussable list before any custom visual work. Apply with screenshots of real reference apps rather than websites.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo has reference sets (TBC and BOG home, liked screens). Scoring them this way would turn 'appealing' into named values, matching the no-lo-fi-sketch, real-reference preference."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "style-tiles-then-collages",
+      "topic": "workflow",
+      "title": "Style tiles, then element collages, then comps",
+      "human": "Explore colour, type and texture without layout, apply them to real parts, then compose full screens.",
+      "agent": "Fact (ch. 1 and ch. 4): Andy Clarke's 'design atmosphere' (mood from colour, texture, type) can be explored apart from layout. Samantha Warren's style tiles test colour, type, texture and icons on one sheet with no layout. Dan Mall's element collages apply that direction to actual interface parts, still without a full layout, sitting between tiles and comps. Full comps come only after a collage is approved, because a client said judging a collage alone is like judging a face from its nose. Feedback routes the next step: 'this feels all wrong' means a new comp; small tweaks (move, border, resize) go straight into code. Interpretation: this saves time and keeps early talk on direction, not pixel layout.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's user rejects lo-fi sketches for visual quality, so 'element collages' should be real-fidelity component sets in the lab, not mood boards."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-1/",
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "prep-chef-developers",
+      "topic": "workflow",
+      "title": "Developers prep before design settles",
+      "human": "Builders start early: set up the environment, shell screens and the obvious patterns the product will need.",
+      "agent": "Fact (ch. 4): Frost casts front-end developers as prep chefs who ready the kitchen before design is final. Early work: 1) environment setup (repositories, servers, tooling); 2) shell templates and basic markup for the frame of every screen; 3) patterns the product will almost certainly need. For e-commerce: search, cart, product detail, checkout. For an online service: sign-up, login, forgot password, dashboard. Early markup is crude but gives designers something real to react to and frees developers to collaborate during exploration. In the 'stop, collaborate and listen' step, UX, visual and front-end explore in parallel but not in isolation.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: For a banking app the obvious set is sign-in, code entry, amount entry, account picker, review and success; Credo has most. Sign-in and onboarding patterns are absent from the index."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "iterate-like-sculpting",
+      "topic": "workflow",
+      "title": "Iterate like sculpting, show work in progress",
+      "human": "Rough out the whole, refine sections, step back often; rolling updates beat big reveals.",
+      "agent": "Fact (ch. 4): Frost compares the process to sculpting: rough out the form, refine areas, step back often, raise fidelity gradually. Stakeholders should get used to reviewing work in progress; honest progress beats painting an unrealistic finished picture. His TechCrunch header example: Dan Mall made an element collage of the header; the team reviewed only the header to avoid distraction; Frost built a greyscale responsive version in Pattern Lab and changed it live with stakeholders during the call; they iterated on layout, structure, look and behaviour; the shipped header reflected those decisions. Pattern-based work speeds up over time: once patterns mature, new screens are mostly assembled from existing ones. The process feels messy; tight feedback loops hold it together.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's study rounds with dated frames (frames-2026-11-2x) and switchers follow this. Reviewing one region at a time, as with the header, keeps feedback focused."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "launch-deliverables",
+      "topic": "workflow",
+      "title": "Ship a product, a system and a guide",
+      "human": "At launch every role has a final job, and the deliverable is the product plus its system and style guide.",
+      "agent": "Fact (ch. 4): In the final stage, UX designers test flows and interactions; visual designers polish and propose tweaks; front-end developers test across browsers and devices and apply feedback; back-end developers integrate with the CMS; stakeholders make last suggestions; and the whole team writes the style guide documentation, cleans up the pattern library and prepares for launch, then fixes post-launch bugs. The outputs are three things: the product, the design system and a style guide. Apply: treat 'docs and library cleaned up' as part of done for any flow, not a later chore.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's AGENTS.md already asks agents to record lessons and update guides after animation work; extend 'done' to include usedIn and index updates."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-4/"
+      ]
+    },
+    {
+      "id": "product-not-project",
+      "topic": "maintenance",
+      "title": "The system is a product, not a project",
+      "human": "Projects end and get abandoned; a system needs an owner, a roadmap and a backlog for as long as products exist.",
+      "agent": "Fact (ch. 5): A style guide is an artifact of a design process; a design system is a living, funded product with a roadmap and backlog that serves an ecosystem of products. Projects have end dates and are abandoned after delivery, which is how style guides end up next to old mockups. Once the library no longer matches production it is useless, and maintenance decays into hotfixes. Digital work is never done: stakeholders should expect constant, cheap change. Frost's closing image: a system should appreciate like wine, not lose value like a car leaving the lot; even a full rebuild still needs buttons, fields and tabs, so keep the foundation. Check: does the system have a named owner, a roadmap and a list of pending changes?",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo has an owner (the designer) and a decision log, but no roadmap or backlog of proposed system work in one place; proposed rules are scattered across guides."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "fix-at-system-level",
+      "topic": "maintenance",
+      "title": "Problems show in a screen, fix the system",
+      "human": "When a part fails on one screen, ask if it fails everywhere and change the shared part.",
+      "agent": "Fact (ch. 5): Frost's 'design system first' mindset: pause on every change to consider its effect on the whole system, a deliberate 'friendly friction' that stops one-off erosion. His example: a custom dropdown performs worse than the browser's default on one product page. Rather than swapping it out on that page only, the team asks whether it underperforms elsewhere and updates the shared pattern for everyone. Problems appear at the application level but should be fixed at the system level. Apply: when a prototype review finds a flaw in a shared component, change the component and its guide, and check every usedIn screen, instead of overriding it locally.",
+      "key": true,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: This matches Credo's practice of turning review findings into decided rules in guides. Local CSS overrides of shared components in study files are the failure to watch for."
+      },
+      "visual": "Do/don't: a patch applied to one screen versus an arrow from that screen down to the shared component, then out to all screens.",
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "ten-principles",
+      "topic": "maintenance",
+      "title": "Ten principles for a lasting system",
+      "human": "Official, adaptable, maintainable, cross-disciplinary, approachable, visible, bigger, context-agnostic, contextual, built to last.",
+      "agent": "Fact (ch. 5): Frost's ten principles, each with its one-line meaning. Official: real time, money and people. Adaptable: expect change and have a governance plan. Maintainable: keep library and production in sync and make changes easy to make and announce. Cross-disciplinary: a hub for every discipline, not just code. Approachable: an attractive, easy guide that says what it is and who it is for. Visible: communicate changes, evangelise, consider making it public. Bigger: include brand, voice and tone, code, principles and writing. Context-agnostic: name patterns by structure, not by content or place. Contextual: show what each pattern contains and where it is used. Last: lay a foundation for years. Use the list as a periodic audit.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo is strong on approachable, contextual (partly) and maintainable. Weaker on visible (no changelog), bigger (no voice and tone) and context-agnostic naming."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "makers-and-users",
+      "topic": "maintenance",
+      "title": "Makers and users, and one owner",
+      "human": "Separate who builds the system from who uses it; someone with authority must own it.",
+      "agent": "Fact (ch. 5): Makers create, maintain and govern the system with a bird's-eye view; users apply it to specific products with an on-the-ground view. Roles may overlap but should be defined, and the two need a close, frequent relationship (Frost cites Jina Bolton: product design informs the system and the system informs product design). Large organisations staff dedicated teams (Salesforce had about a dozen full-time people). In small ones, a senior person governs as one of many hats and needs both experience and authority. Agencies can guide and teach but cannot own it. Users range from in-house teams to juniors and third parties; the further away they are, the more documentation matters. Built-in best practice gives quality regardless of the user's skill.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: In Credo the designer is the maker with authority, and agents are the main users. That is why 'only the user tags a rule decided' and clear guides for agents matter so much."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "governance-questions",
+      "topic": "maintenance",
+      "title": "Answer the governance questions up front",
+      "human": "Decide who approves changes, how patterns are added or retired, how bugs are handled, how people hear.",
+      "agent": "Fact (ch. 5): A living system must absorb feedback; if it is rigid, users feel boxed in and go elsewhere. Frost's governance plan questions: What happens when an existing pattern doesn't fit (modify it, recommend another, or create a new one)? How are new pattern requests handled? How are old patterns retired? What happens when bugs are found? Who approves changes? Who keeps documentation current? Who actually changes the patterns? How do changes reach live products? How will people learn about changes? Each needs a written answer and process. Support channels: a dedicated chat channel, office hours, a bug tracker, open ad hoc chats; regular 'state of the union' meetings review what works, what doesn't, and the roadmap.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: AGENTS.md answers several (only the user decides; mark, never delete; ask when nothing fits). Missing: how changes reach existing prototypes, and how agents learn what changed recently."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "modify-add-remove",
+      "topic": "maintenance",
+      "title": "Three kinds of change: modify, add, remove",
+      "human": "Modify to stay current, add only what is reusable, remove without breaking anyone and point to the replacement.",
+      "agent": "Fact (ch. 5): Changes come in three kinds. Modifying: for features, bug fixes, visual tweaks, performance, accessibility, refactoring and updated best practice; without it the system looks dated. Maintainers must know why, how and how to roll out. Adding: gaps appear as more products use the system, but a new pattern for every whim causes bloat and a 'Wild West'. Ask whether the need is one-off or reusable; a good signal is another team seeing a solution and wanting it too. Removing: when a pattern proves poor, falls out of use, gets negative feedback or the industry moves on. Removal must not break dependants: Salesforce's Sass Deprecate flagged soon-to-go patterns and suggested alternatives. Canonical's Vanilla team mapped a decision tree from proposal to acceptance.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's 'retired' flag (Account Field) and replacedBy on rules match deprecate-with-pointer. Retired components could also name their replacement, as rules do."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "library-production-sync",
+      "topic": "maintenance",
+      "title": "The holy grail: library equals production",
+      "human": "Aim for one source that feeds both the pattern library and the live product, so they never drift.",
+      "agent": "Fact (ch. 5): The biggest threat to a system is neglect (Frost cites Airbnb's Alex Schleifer), and friction causes neglect: if updating patterns, docs and products is hard, people stop. The ideal is that a pattern change updates the library and the live product at once. Lonely Planet's Rizzo exposed patterns through an API used by both. Approaches range from copy-and-paste to baking the library into production. CSS and JavaScript are easy to share (versioned files on a CDN); markup is hard because it mixes with back-end logic, so shared templating languages bridge it (Phase2 shared Twig templates between Pattern Lab and Drupal). This needs skilled people, good architecture and a fairly centralised culture; decentralised organisations should start with a few go-to patterns and principles.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's component pages render the same components/ files the prototypes import, so the lab already has this sync. The future risk is the hand-off to the bank's SwiftUI code."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "context-agnostic-names",
+      "topic": "maintenance",
+      "title": "Name parts by structure, not content",
+      "human": "Call it 'carousel', not 'homepage carousel'; 'card', not 'product card'. Content-based names limit reuse.",
+      "agent": "Fact (ch. 5): Neutral, structural names make patterns more reusable. Frost's examples: 'carousel' instead of 'homepage carousel'; 'card' instead of 'product card', since a card can hold products, promotions or store locations. Names tied to a place or a content type quietly restrict where people think a pattern may be used, which leads to near-duplicates. Technique: during an interface inventory, lift patterns out of their pages and blur their content so the team names what the thing is, not what it currently shows. He admits naming is hard. Check: for each component name, ask whether it would still be accurate if the content changed.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Product Card, Review Summary, Receipt Rows and Card Art are content-named. Product Card may be deliberately product-only; worth raising with the user and recording the decision either way."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "make-it-visible",
+      "topic": "maintenance",
+      "title": "Announce changes where people already work",
+      "human": "Publish a changelog, roadmap, success stories and tips, and push updates into the tools people use daily.",
+      "agent": "Fact (ch. 5): A system hidden in a corner of the intranet suffers however good it is. Start evangelising before launch (one client used an internal blog and a chat channel). Communication materials: change logs (what changed this month), roadmaps (what is coming), success stories (teams that shipped with it), tips and tricks. Keep them inside or next to the style guide (Material Design's changelog is cited) and push them where teams already work: chat, GitHub, wikis, email. Shyp auto-posted to chat whenever a pull request opened, inviting design feedback. Training: pairing, workshops, webinars, tutorials, onboarding. Support: issue tracker with a bug protocol, office hours, chat, forums, proactive outreach. Making it public adds accountability and helps recruiting.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: Credo's decision log is per page; there is no system-wide 'recently changed' view. Agents starting a session cannot see what changed since their last one."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "approachable-and-bigger",
+      "topic": "maintenance",
+      "title": "An inviting hub that grows",
+      "human": "The guide's front page says what it is, who it's for and how to use it; then add voice, principles, platforms.",
+      "agent": "Fact (ch. 5): People are drawn to attractive, well-organised things, so the guide itself should be inviting and easy to navigate. Yelp's front page states what the resource is, who it is for and how to use it. Polish should not block starting: make something useful first, prove value, then refine. Make it cross-disciplinary: in a carousel, business owners pick items, writers fit copy, art directors check images, UX checks clarity, developers check accessibility and performance; all should be able to read and contribute. Make it bigger: a visited hub is the right home for voice and tone, brand, principles and writing rules (Intuit's Harmony bundled them), and for native platform patterns shown next to web ones with platform switches.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: The /design-system overview could state its two readers (the designer, and agents) and point agents to what to read first, mirroring AGENTS.md."
+      },
+      "sources": [
+        "https://atomicdesign.bradfrost.com/chapter-5/"
+      ]
+    },
+    {
+      "id": "tokens-are-subatomic",
+      "topic": "later-writing",
+      "title": "Design tokens sit below atoms",
+      "human": "Later: tokens are named design decisions, the subatomic layer; they do nothing until an atom applies them.",
+      "agent": "Later than the book (posts from 2019 and 2025): Frost calls design tokens the 'subatomic particles' of an interface. A token is a named value that stores a decision, such as a brand colour, a spacing step or a radius. Alone it has no effect; it comes to life when an atom uses it, for example a colour token setting a button's background. Asked what he would change about atomic design, he says he would add tokens as the missing layer below atoms. His 2026 checklist before publishing tokens: names and values are right, design file and code agree, variables are scoped to where they apply, private tokens are hidden, and the tokens produce accessible results (contrast).",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's --credo-color-*, spacing and corner tokens with guard tests are this layer. Frost's pre-publish checklist adds 'tokens produce accessible contrast' as a test to consider."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/design-tokens-atomic-design-❤️/",
+        "https://bradfrost.com/blog/post/extending-atomic-design",
+        "https://bradfrost.com/blog/post/skills-to-pay-the-bills/"
+      ]
+    },
+    {
+      "id": "governance-process-flow",
+      "topic": "later-writing",
+      "title": "A ten-step path for new work",
+      "human": "Later: check the system, talk, decide one-off or system work, prototype, review, build, test, document, release, adopt.",
+      "agent": "Later than the book (2019 post, building on Canonical's Vanilla flow): 1) Product team checks the system; if a part meets every need, use it. 2) If not, contact the system team through an agreed channel; they may know an existing fit. 3) Decide: one-off ('snowflake', built by the product team in its backlog, following snowflake guidelines) or system work (system backlog). 4) The leading team makes a quick prototype. 5) Both teams review and iterate until requirements are met. 6) System team designs, builds on a feature branch and tests. 7) Final review with the product team. 8) Document on the style guide site, update the changelog, stage the merge. 9) Release on a set cadence with semantic versioning and announce it. 10) Product team pulls the new version, tests, reports bugs or ships. Adapt the flow, write each step down, and revisit it when users are frustrated.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's 'pick from the index; if nothing fits, say so and ask' covers steps 1-3. Steps 6-8 (test, document, update index and usedIn) could be spelled out for agents."
+      },
+      "visual": "A flowchart: need → in system? → yes: use / no: talk → one-off or system → prototype → review → build and test → document → release → adopt.",
+      "sources": [
+        "https://bradfrost.com/blog/post/a-design-system-governance-process/"
+      ]
+    },
+    {
+      "id": "test-checklist-for-new-parts",
+      "topic": "later-writing",
+      "title": "Test new parts against a fixed list",
+      "human": "Later: test long and translated text, accessibility, devices, sizes, functions, edge cases, reviews and real trial use.",
+      "agent": "Later than the book (2019 governance post, step 6): before a new or changed component joins the system, test it for: content (long text and translated text); accessibility; behaviour across browsers and devices; responsiveness across sizes; functionality (unit tests); stress and edge cases in the component workshop; internal code and design reviews; trial use inside a real product, ideally with product developers; plus any other in-house QA. Then a final review with the requesting team, because the work may have drifted during development. Apply: use this as the definition of ready for a new shared component.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's tests guard colour, spacing, corners and sentence case. Long text, translated (Georgian) text and large text sizes are not checked; these matter for 40+ users."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/a-design-system-governance-process/"
+      ]
+    },
+    {
+      "id": "talk-first",
+      "topic": "later-writing",
+      "title": "Governance is mostly talking",
+      "human": "Later: when someone can't find a part, talk before anyone builds; ask four questions to route the work.",
+      "agent": "Later than the book (2024 post): the 'one weird trick' of governance is conversation. Documentation alone does not guarantee correct use, and a short chat often reveals an existing solution and prevents rebuilding. Four questions route any request: What is the question, comment or concern? Does new work need to happen? If so, is it a change to the core system or a recipe (a composition of existing parts)? If core, can the team deliver it in the needed time? Make contact easy: Nord Health offers chat channels, an email address, office hours, FAQs and a documented bug process. Tools are easy; a culture of open, kind, curious, service-minded communication is the hard part.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: For Credo the 'conversation' is an agent asking the designer before building something new. The four questions make a good fixed shape for that ask, in one plain line each."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/master-design-system-governance-with-this-one-weird-trick/"
+      ]
+    },
+    {
+      "id": "ecosystem-layers",
+      "topic": "later-writing",
+      "title": "The design system ecosystem has layers",
+      "human": "Later: tokens and icons, core components, a reference site, then optional platform, recipe and smart layers, then products.",
+      "agent": "Later than the book (2023 post): Frost expands 'system informs products' into layers. Core: design tokens (a foundations design library plus a token repository converted per platform and published), icons (split out only when they need their own versioning), UI components (design library plus coded components and a workshop like Storybook), and a reference website combining docs and support. Optional platform layer: framework wrappers and separate native iOS and Android libraries, since native UI is not standardised and must respect OS conventions. Optional recipe layer and smart-component layer (logic and services). Then products. Core holds only common, 'boring' shared parts. Warnings: start simple (Gall's law), add layers only on real need, and remember sync between layers is a people problem.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo has the core layer in one repo. When the bank builds it in SwiftUI, a native layer mirroring the lab's tokens and components is the expected next step."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/the-design-system-ecosystem/"
+      ]
+    },
+    {
+      "id": "recipes-and-snowflakes",
+      "topic": "later-writing",
+      "title": "Recipes: product parts built from core",
+      "human": "Later: product teams compose their own parts from core pieces; the useful ones can graduate into core.",
+      "agent": "Later than the book (2023 and 2019 posts): a recipe is a product-specific composition built only from core ingredients, such as a product card or site header for one product family. Recipes have their own design library, code, workshop and docs. They relieve the core team, which otherwise tries to handle every request and burns out, while keeping products on core standards. If a recipe proves broadly useful and abstract enough, the core team can promote it, so recipes act as an incubator; most stay product-specific. Snowflakes are true one-offs owned by the product team, built by guidelines that make later refactoring into the system easy. Apply: keep study-specific parts out of the shared index until a second flow needs them.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's study files (LoanResult, HomeRedesign widgets) are recipes and snowflakes in practice. A rule that they import only from components/ and graduate on second use would formalise it."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/the-design-system-ecosystem/",
+        "https://bradfrost.com/blog/post/a-design-system-governance-process/"
+      ]
+    },
+    {
+      "id": "global-design-system",
+      "topic": "later-writing",
+      "title": "Common parts shouldn't be rebuilt everywhere",
+      "human": "Later: every organisation rebuilds the same accordions and dialogs, badly; share an accessible unstyled base, theme it per brand.",
+      "agent": "Later than the book (2024 post): organisations moved from bespoke UIs to their own systems, but each still rebuilds the same common parts (accordions, date pickers, tabs, form fields, alerts, dialogs), and quality suffers: WebAIM's survey found about 50 accessibility errors per home page on average. Frost proposes a shared, unstyled, accessible, themeable, internationalised, composable set of common components, with each organisation adding its own visual theme, design language, product patterns and one-offs. Caveats he names: scope must stay conservative, governance is hard and no single company should own it, and existing kits like Material or Bootstrap bring default looks that are hard to override. Interpretation: use proven platform controls for common parts and spend custom effort where the brand differs.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: On iOS the 'global system' is UIKit/SwiftUI controls. Credo copying iOS behaviour (sheets, menus, segmented control) rather than inventing new controls follows this logic."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/a-global-design-system/"
+      ]
+    },
+    {
+      "id": "ai-needs-sound-foundations",
+      "topic": "later-writing",
+      "title": "Fix the system before adding AI",
+      "human": "Later: AI magnifies a system's flaws; make it complete, in sync and accessible, then let agents build from it.",
+      "agent": "Later than the book (2025-2026 posts): AI tools amplify whatever the design system is. If it is fragile, out of sync or poorly documented, AI output will be too (Frost quotes TJ Pitre: don't strap rockets to a car with its check-engine light on). Targets: completeness, soundness, design-code parity, accessibility and AI readiness. His inspection routine: gather all assets (code, design library, docs), run an automated review, get a score and a prioritised improvement plan, fix, rerun; scores are a starting point for human judgment, not a verdict. Pilot new systems on one real page, flow or small app. His 'DS+AI' framing: generation should be deliberately constrained to the system's own high-quality parts, unlike free-form vibe coding.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo already constrains agents to the component index and decided rules. A periodic agent-run inspection (parity, unused parts, raw values, missing guides) would extend the existing guard tests."
+      },
+      "sources": [
+        "https://bradfrost.com/blog/post/skills-to-pay-the-bills/",
+        "https://bradfrost.com/blog/post/agentic-design-systems-in-2026/"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Generate lineage from imports",
+      "why": "Hand-kept usedIn lists drift, and there is no 'built from' list, so nobody knows what to retest after a change or which parts are unused.",
+      "change": "A script reads imports in components/ and prototype files to build 'Built from' and 'Used in' per component page, replacing hand-written usedIn, and a test fails on an unused live component.",
+      "effort": "medium",
+      "findings": [
+        "lineage-contains-and-used-in",
+        "fix-at-system-level",
+        "inventory-outcomes"
+      ]
+    },
+    {
+      "title": "Add stress variants to component pages",
+      "why": "Pages should test parts with real, messy content; 40+ users and long Georgian names make long text and large type the likely breakpoints.",
+      "change": "Each component guide's switcher gains Long text, Empty and Large text variants fed by one shared sample-data module, and the guide states each part's wrap or truncate rule.",
+      "effort": "medium",
+      "findings": [
+        "pages-test-with-real-content",
+        "variants-by-data-override",
+        "content-shapes-parts",
+        "test-checklist-for-new-parts"
+      ]
+    },
+    {
+      "title": "Write the new-work path for agents",
+      "why": "AGENTS.md says ask when nothing fits, but not how one-offs live, when they graduate, or what 'done' includes for a new shared part.",
+      "change": "A short proposed section in AGENTS.md: the four questions to ask, study-only parts import only from components/, graduate on second use, and done means guide, index line and lineage updated.",
+      "effort": "small",
+      "findings": [
+        "governance-process-flow",
+        "talk-first",
+        "recipes-and-snowflakes",
+        "launch-deliverables"
+      ]
+    },
+    {
+      "title": "A system-wide 'recently changed' view",
+      "why": "Decision logs are per page; a new agent session cannot see what changed since last time, so stale assumptions slip in.",
+      "change": "A Changes page under /design-system listing every decided, replacedBy and retired entry across patterns and guides, newest first, with links; AGENTS.md points agents to it.",
+      "effort": "small",
+      "findings": [
+        "make-it-visible",
+        "governance-questions",
+        "modify-add-remove"
+      ]
+    },
+    {
+      "title": "Run a full interface inventory",
+      "why": "Study files may hold near-duplicate rows, buttons and headers that never reached the index.",
+      "change": "Screenshot one of each unique part per category across all prototypes, including motion, then the user decides keep, merge or retire; results become dated rules and component updates.",
+      "effort": "medium",
+      "findings": [
+        "interface-inventory-steps",
+        "inventory-categories",
+        "inventory-outcomes",
+        "context-agnostic-names"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "Chapter 2: Atomic design methodology",
+      "url": "https://atomicdesign.bradfrost.com/chapter-2/",
+      "why": "The five stages and why pages test the system."
+    },
+    {
+      "title": "Chapter 5: Maintaining design systems",
+      "url": "https://atomicdesign.bradfrost.com/chapter-5/",
+      "why": "Ten principles, governance questions, keeping library and product in sync."
+    },
+    {
+      "title": "Chapter 4: The atomic workflow",
+      "url": "https://atomicdesign.bradfrost.com/chapter-4/",
+      "why": "Interface inventory steps, gut test, who does what when."
+    },
+    {
+      "title": "Chapter 3: Tools of the trade",
+      "url": "https://atomicdesign.bradfrost.com/chapter-3/",
+      "why": "What a pattern library should show: variants, real data, lineage."
+    },
+    {
+      "title": "Chapter 1: Designing systems",
+      "url": "https://atomicdesign.bradfrost.com/chapter-1/",
+      "why": "Why systems over pages, and the classic ways style guides fail."
+    },
+    {
+      "title": "A design system governance process (2019)",
+      "url": "https://bradfrost.com/blog/post/a-design-system-governance-process/",
+      "why": "Step-by-step flow from need to release, with a testing list."
+    },
+    {
+      "title": "The design system ecosystem (2023)",
+      "url": "https://bradfrost.com/blog/post/the-design-system-ecosystem/",
+      "why": "Tokens, core, recipes, native layers; what belongs in core."
+    },
+    {
+      "title": "Master design system governance with this one weird trick (2024)",
+      "url": "https://bradfrost.com/blog/post/master-design-system-governance-with-this-one-weird-trick/",
+      "why": "Four questions that route every request."
+    },
+    {
+      "title": "Skills to pay the bills (2026)",
+      "url": "https://bradfrost.com/blog/post/skills-to-pay-the-bills/",
+      "why": "Fixing a system before AI; token pre-publish checklist."
+    }
+  ],
+  "gaps": [
+    {
+      "url": "https://bradfrost.com/blog/tag/ai-and-design-systems/",
+      "reason": "Returned 404; used https://bradfrost.com/tags/ai-and-design-systems/ to find posts instead."
+    },
+    {
+      "url": "https://bradfrost.com/blog/post/agentic-design-systems-in-2026/",
+      "reason": "Most substance is in an embedded video; the page text only gives the DS+AI framing and constrained generation."
+    },
+    {
+      "url": "https://bradfrost.com/blog/post/foundations-matter-more-than-ever/",
+      "reason": "Read, but mostly a course promotion with no concrete checks; not used for findings."
+    },
+    {
+      "url": "https://bradfrost.com/blog/post/skills-to-pay-the-bills/",
+      "reason": "Describes only one agent skill (an inspection); the other skills in the set are not listed on the page."
+    },
+    {
+      "url": "https://atomicdesign.bradfrost.com/chapter-5/",
+      "reason": "The book does not cover versioning beyond versioned CDN files; semantic versioning comes only from the 2019 governance post."
+    }
+  ]
+}

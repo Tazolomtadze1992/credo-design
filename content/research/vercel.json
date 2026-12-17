@@ -1,0 +1,1061 @@
+{
+  "slug": "vercel",
+  "title": "Vercel on interfaces, design systems and agents",
+  "by": "Vercel (Web Interface Guidelines, Geist, blog, agent skills) with Rauno Freiberg and Guillermo Rauch",
+  "url": "https://vercel.com/design/guidelines",
+  "kind": "guidelines",
+  "summary": "Vercel publishes its interface rules as a checklist of about 130 short, testable lines, documents Geist with a fixed 'when to use / behavior / content / accessibility' shape per component, and ships the same rules as AGENTS.md files and agent skills. It is the clearest public example of a design system written so that both people and coding agents can follow and check it.",
+  "lens": "Write every design rule as a short, checkable line an agent can find and flag, keep it always in the agent's context, and back it with examples and a closed token API.",
+  "topics": [
+    {
+      "id": "interaction",
+      "title": "Interaction and touch"
+    },
+    {
+      "id": "motion",
+      "title": "Motion"
+    },
+    {
+      "id": "forms-feedback",
+      "title": "Forms, loading and feedback"
+    },
+    {
+      "id": "copy-numbers",
+      "title": "Copy, numbers and content states"
+    },
+    {
+      "id": "visual",
+      "title": "Visual details"
+    },
+    {
+      "id": "geist",
+      "title": "Geist: how the system is built and documented"
+    },
+    {
+      "id": "agents",
+      "title": "Making the system readable by agents"
+    },
+    {
+      "id": "culture",
+      "title": "Design engineering and performance"
+    }
+  ],
+  "findings": [
+    {
+      "id": "hit-targets-24-44",
+      "topic": "interaction",
+      "title": "Hit targets 24px, 44px on mobile",
+      "human": "If a control looks smaller than 24px, grow its tap area; on touch screens the floor is 44px.",
+      "agent": "Fact (Web Interface Guidelines, Interactions): the clickable area should match the visible target, but when the visible control is under 24px its hit area is expanded to at least 24px; on mobile the minimum is 44px. Related rules: checkbox and radio share one generous hit target with their label; list items should have no dead gaps between them (Rauno: increase padding instead of margins); and anything that looks interactive must be interactive. How to check: measure the element's box including any pseudo-element hit area, not the drawn glyph. Edge case: neighbouring small targets must not overlap once expanded; split the shared space instead.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo already makes every text link 44px tall and splits neighbouring Edit targets in Receipt Rows. Keypad keys and the Tray X should be measured against the same 44px floor."
+      },
+      "visual": "A 16px icon with a dashed 44px square around it labelled 'tap area', next to an un-padded icon marked 'too small'.",
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "focus-visible-ring",
+      "topic": "interaction",
+      "title": "Every focusable thing shows a ring",
+      "human": "Use :focus-visible for a clear ring that sticky bars never cover; draw it with box-shadow so it follows the radius.",
+      "agent": "Fact: the guidelines require a visible, unobscured focus indicator on every focusable element, using :focus-visible (keyboard only) rather than :focus, and :focus-within for grouped controls. Sticky headers, footers and overlays must not cover the focused element. The agent checklist flags 'outline: none' without a visible replacement. Rauno adds: draw rings with box-shadow, because outline ignored border-radius in Safari before 16.4. How to check: tab through a screen with a keyboard and confirm each stop is visible and not under a bar. Interpretation: :focus-visible is what lets a touch-first app avoid rings on tap while still serving keyboard users.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo decided no focus ring while typing (caret only) in Search Field and the chat field. Buttons, rows and the Tray X should still show a :focus-visible ring; worth confirming they do."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/AGENTS.md",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "overlay-focus-trap-return",
+      "topic": "interaction",
+      "title": "Overlays trap focus and give it back",
+      "human": "While a menu, sheet or modal is open focus stays inside; on close it returns to the button that opened it.",
+      "agent": "Fact (Geist Modal, Menu, Sheet, Drawer, Command Menu best practices): every overlay keeps keyboard focus inside while open and returns it to the trigger when it closes. Modal: after an error inside, keep focus there for a retry; after success, return to the trigger; restore body scroll at the same moment the modal unmounts. Menu: arrow keys move, Home/End jump, Enter or Space activates, typeahead jumps to the label starting with the typed letter, so labels must start with the words people see. Drawer: Escape closes it and so does the mobile back gesture; lock background scroll so iOS bounce does not leak through. How to check: open, tab, press Escape, confirm focus lands on the trigger.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's Menu already returns focus to its button and moves with arrows. Tray should be checked for trap, return to trigger, and background scroll lock."
+      },
+      "sources": [
+        "https://vercel.com/geist/modal.md",
+        "https://vercel.com/geist/menu.md",
+        "https://vercel.com/geist/drawer.md"
+      ]
+    },
+    {
+      "id": "gesture-has-tap-alternative",
+      "topic": "interaction",
+      "title": "Every gesture has a tap alternative",
+      "human": "Anything done by drag, swipe or pinch also needs a visible button and a keyboard path.",
+      "agent": "Fact: the guidelines say each drag, swipe, pinch or path-based action needs a tap/click control and a keyboard alternative unless the gesture itself is essential. During a drag, disable text selection and mark the dragged element inert so selection and hover do not fire together. Rauno adds: custom pan and zoom components disable touch-action; a tiny slider must keep dragging even when the finger slides off it. How to check: for every swipe-to-dismiss or drag handle, find the equivalent visible control (for a bottom sheet, the close button) and the key that does the same (Escape).",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Tray has a visible X and Escape alongside swipe down. Keep this true for any future swipe actions in List Row or Card Art carousels."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "touch-hover-and-zoom",
+      "topic": "interaction",
+      "title": "Scope hover to pointers; never block zoom",
+      "human": "Hover styles only under (hover: hover); inputs at least 16px; never disable zoom; replace the tap highlight, don't just remove it.",
+      "agent": "Fact: Rauno's list scopes hover styles to @media (hover: hover) because touch devices flash the hover state on press. Inputs use at least 16px text so iOS Safari does not zoom on focus; browser zoom is never disabled. Controls get touch-action: manipulation to remove the double-tap-zoom delay. The iOS tap highlight may be removed only if another pressed indicator replaces it. Desktop rubber-banding may be turned off only inside (pointer: fine), keeping pull-to-refresh on touch. Autofocus a single main input on desktop, rarely on mobile, since the keyboard shifts the layout. How to check: grep CSS for :hover outside a hover media query and for user-scalable=no.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's press scale (.97) is its tap indicator. Check that lab hover styles inside the phone frame are scoped to (hover: hover), and that the Search Field text is 16px or larger."
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md",
+        "https://vercel.com/design/guidelines"
+      ]
+    },
+    {
+      "id": "links-navigate-buttons-act",
+      "topic": "interaction",
+      "title": "Links navigate, buttons change state",
+      "human": "Use a real link for going somewhere and a button for doing something; never a div for either.",
+      "agent": "Fact: the guidelines say navigation uses <a> or a framework Link so Cmd/Ctrl-click, middle-click and right-click work; never a <button> or <div>. Geist's Button page repeats the split: Button for actions that change state (save, deploy, delete), ButtonLink for navigation that changes the URL. Native elements (button, a, label, table) come before ARIA. Icon-only buttons need an aria-label naming the action and the target; buttons with visible text should not get one. How to check: search for onClick handlers that call router.push on non-link elements.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo already says navigation is a List Row or link, not a Primary Button. Inside the prototype, rows that open screens could still be checked for link versus button semantics."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/button.md"
+      ]
+    },
+    {
+      "id": "animate-rarely-used-things",
+      "topic": "motion",
+      "title": "Don't animate what people use constantly",
+      "human": "Motion on frequent, low-novelty actions starts to feel slow; keep it for rare or meaningful moments.",
+      "agent": "Fact (Rauno, Invisible Details): animation is not always good. On actions repeated many times a day it adds cognitive load. Rauno animated a command menu, then removed the motion after days of use because it felt sluggish. macOS context menus appear instantly and only fade out, with a brief accent flash on the chosen item; the app switcher shows nothing if Cmd-Tab is pressed quickly. Keyboard and mouse tolerate less motion than touch. His public list names right-click menus, adding or removing list items and hovering trivial buttons as places to skip extra motion. The guidelines add: animate only to explain cause and effect or for deliberate delight. How to apply: rank each animation by how often it is seen; the most frequent get the shortest or none.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Interpretation: Keypad presses, Segmented Control and Menu are high-frequency. Credo's motion guide could add a frequency check: daily actions get the quickest motion, rare moments (success, a new product) can carry more."
+      },
+      "visual": "A 2x2: frequency (rare to constant) against novelty, with 'animate fully' in the rare corner and 'instant or fade only' in the constant corner.",
+      "sources": [
+        "https://rauno.me/craft/interaction-design",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md",
+        "https://vercel.com/design/guidelines"
+      ]
+    },
+    {
+      "id": "gesture-commit-timing",
+      "topic": "motion",
+      "title": "Light actions mid-gesture, destructive on release",
+      "human": "Respond to a finger at once; reveal light things while it moves, but commit anything costly only when it lifts.",
+      "agent": "Fact (Rauno): gestures must give feedback immediately. A pinch should scale the card as the fingers move, then animate once past a threshold; waiting until the end hides that the card is pinchable. Lightweight results (showing a search overlay) can trigger as soon as the swipe passes a distance. Destructive results (iOS never kills an app mid-swipe) wait for the gesture to end, because people change their mind. Peeking lets someone reveal a screen and cancel by reversing. A quick reverse swipe that is ignored until the animation ends (iOS Settings) feels less responsive than one that turns around at once. How to apply: list each gesture, mark its result light or costly, and set the commit point accordingly.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Tray swipe-to-close and step changes that 'turn around from where they are' already follow this. Keep payment confirmation off any gesture commit."
+      },
+      "sources": [
+        "https://rauno.me/craft/interaction-design"
+      ]
+    },
+    {
+      "id": "spatial-origin",
+      "topic": "motion",
+      "title": "Motion starts where the thing lives",
+      "human": "Things open from where they came from and return there, so people never lose track of origin.",
+      "agent": "Fact: the guidelines say set transform-origin to where the motion physically starts. Rauno's examples: an app tapped in the Dynamic Island slides out of the Island; the same app opened from the expanded switcher comes from its icon or from the right, matching its place in the stack; the Clock app always opens from the Island because only one timer can exist. Interruption matters as much: physical things can be stopped mid-move, so animations must accept new input at any point. How to check: for each overlay, confirm its scale origin sits on its trigger and that a second tap mid-animation reverses it from its current state.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Menu grows from its button's corner and trays reverse mid-move. Card Art and Product Card transitions into detail screens should start from the tapped card."
+      },
+      "sources": [
+        "https://rauno.me/craft/interaction-design",
+        "https://vercel.com/design/guidelines"
+      ]
+    },
+    {
+      "id": "motion-implementation-rules",
+      "topic": "motion",
+      "title": "CSS first, transform and opacity only",
+      "human": "Prefer CSS, then WAAPI, then a JS library; animate transform and opacity; never write transition: all.",
+      "agent": "Fact (guidelines, Animations): honour prefers-reduced-motion with a reduced variant; prefer CSS, then the Web Animations API, then libraries such as Motion, keeping animation off the main thread; animate compositor-friendly properties (transform, opacity), not width, height, top or left; choose easing by what changes (size, distance, trigger); let user input cancel animations; avoid autoplay except muted, non-essential loops, and give anything moving over 5 seconds a pause control; never use transition: all, list properties. For SVG, put transforms on a <g> with transform-box: fill-box and transform-origin: center so Safari agrees. How to check: grep for 'transition: all' and for animated layout properties.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Matches Credo's motion guide and reduced-motion pattern (movement becomes opacity). A grep for transition: all could join the existing guard tests."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/AGENTS.md"
+      ]
+    },
+    {
+      "id": "rauno-motion-numbers",
+      "topic": "motion",
+      "title": "Short durations, scale matched to size",
+      "human": "Rauno's rule of thumb: UI motion at 200ms or less; dialogs scale from about 0.8, buttons press to 0.9-0.96.",
+      "agent": "Fact (Rauno's interfaces list, Motion): keep interface animation durations at or under 200ms. Scale the effect to the size of the trigger: a dialog fades and scales in from roughly 0.8, a button presses to roughly 0.9 to 0.96. Switching theme must not trigger transitions; disable them for the switch so hover transitions do not fire across the page. Pause looping animations when they are off screen. In-page anchor links scroll smoothly with an offset. Interpretation: these are one designer's working defaults for a desktop web app, not a standard, and springs on touch can run longer while still feeling quick.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo presses to .97 (subtler than Rauno's range) and uses longer tray springs on purpose. The theme-switch rule applies: check the Light/Dark button does not animate colours across the phone."
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "sensitive-content-blur",
+      "topic": "interaction",
+      "title": "Hide sensitive screens in the app switcher",
+      "human": "Banking apps blur their content in the app switcher on purpose, so balances aren't shown to onlookers.",
+      "agent": "Fact (Rauno, Implicit input): some apps blur their content in the iOS app switcher; this is a privacy choice to hide data such as medical records or bank statements, not a performance trick. The same essay lists other context-as-input examples: Wallet raises brightness when showing a pass, Maps shows navigation on a glance without unlocking. Interpretation: for a bank prototype this is a product detail worth showing in a case study rather than something the web lab can enforce.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Interpretation: Credo has no rule for privacy states (hidden balances, switcher blur). Worth a proposed rule if Home's balances become a case study topic."
+      },
+      "sources": [
+        "https://rauno.me/craft/interaction-design"
+      ]
+    },
+    {
+      "id": "dont-pre-disable-submit",
+      "topic": "forms-feedback",
+      "title": "Don't disable submit before it is pressed",
+      "human": "Keep the main button enabled until the request starts; let people press it to see what is missing.",
+      "agent": "Fact (guidelines, Forms): do not pre-disable the submit button; let people submit incomplete forms to see validation. Keep it enabled until submission starts, then disable it during the request, show a spinner, and send an idempotency key so a double tap cannot submit twice. Show errors next to their fields and move focus to the first error. Never block keystrokes; accept any input and explain. Geist's Button page adds: disable only when the action is impossible right now, and explain why with a tooltip. Rauno notes the catch: disabled buttons leave the tab order, so a tooltip on them is unreachable by keyboard. How to check: find disabled={!valid} patterns.",
+      "key": false,
+      "credo": {
+        "fit": "conflict",
+        "note": "Credo's Consent List keeps the action disabled until every box is ticked. Raise with the user as a proposed change: enabled button that points to the unticked box, versus the current decided rule."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/button.md",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "loading-delay-and-minimum",
+      "topic": "forms-feedback",
+      "title": "Delay spinners, then keep them visible",
+      "human": "Wait 150-300ms before showing a spinner, then keep it at least 300-500ms so it never flickers.",
+      "agent": "Fact (guidelines, Interactions): spinners and skeletons get a show-delay of about 150 to 300ms and a minimum visible time of about 300 to 500ms; React Suspense does this by default. Loading buttons show an indicator and keep their original label, and loading text ends with the ellipsis character (Saving…). Skeletons mirror the final layout exactly to avoid shift. Geist Button: use the built-in loading prop so the button stays focusable and announces busy. Rauch (2014) cites Nielsen's thresholds: 0.1s feels instant, 1s keeps the flow of thought, 10s is the limit of attention. How to apply: fast responses show no spinner at all; slow ones show it long enough to read.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Primary Button already has sending and success states. Interpretation: give the sending state a show-delay and a minimum time as motion tokens, so quick prototype responses don't flash the spinner."
+      },
+      "visual": "A timeline: 0-200ms nothing shown, spinner appears, stays at least 400ms, then success.",
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/button.md",
+        "https://rauchg.com/2014/7-principles-of-rich-web-applications"
+      ]
+    },
+    {
+      "id": "optimistic-not-for-money",
+      "topic": "forms-feedback",
+      "title": "Optimistic updates, except where false success hurts",
+      "human": "Update instantly when success is likely, roll back on failure, but never fake success for payments.",
+      "agent": "Fact: the guidelines say update the UI immediately when success is likely, then reconcile with the server; on failure show an error and roll back or offer Undo. Guillermo Rauch's essay gives the limit: skip optimistic updates where a false 'done' does harm, his example being payments, and defer spinners until a response is noticeably slow. Mutating requests (POST, PATCH, DELETE) should finish under 500ms. Toggles take effect immediately without confirmation (Rauno). How to apply in a bank: settings and toggles can be optimistic; transfers and payments wait for the real result and show a sending state.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's Primary Button carries sending then success for payments, which is the right side of this line. Settings toggles on More could be optimistic."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://rauchg.com/2014/7-principles-of-rich-web-applications",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "one-time-codes-and-autofill",
+      "topic": "forms-feedback",
+      "title": "Let codes paste and autofill",
+      "human": "Never block paste; mark code fields as one-time-code so SMS autofill and password managers work.",
+      "agent": "Fact (guidelines, Forms): never block paste in inputs; support password managers and allow pasting one-time codes; use autocomplete=\"one-time-code\" on OTP fields and autocomplete=\"off\" on non-auth fields like search so password managers don't trigger; set correct type and inputmode; disable spellcheck for emails, codes and usernames; trim trailing whitespace. The agent checklist flags onPaste with preventDefault as an anti-pattern. Placeholders end with an ellipsis and show an example value or pattern. How to check: inspect each code or phone field for autocomplete, inputmode and a paste handler.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Interpretation: Code Input is filled by Credo's Keypad. The real app should still accept an SMS autofill or pasted code; worth a proposed note in the Code Input guide."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md"
+      ]
+    },
+    {
+      "id": "destructive-confirmation-rules",
+      "topic": "forms-feedback",
+      "title": "Destructive confirms focus Cancel, not the action",
+      "human": "Confirm destructive actions in a blocking modal, focus Cancel by default, and never let Enter fire the deletion.",
+      "agent": "Fact (Geist Modal and Drawer): confirm destructive actions in a Modal, because Sheets and Drawers do not dim enough for deletes or revocations. Default focus goes to Cancel; Enter must never trigger the destructive action without typed confirmation. For high-stakes deletes, keep the primary disabled until the resource name is typed. The cancel label is always exactly 'Cancel'; say the action cannot be undone only when that is true, and say 'some effects' when only part is irreversible. The primary label is a verb plus noun that matches the title's verb. Guidelines: otherwise offer Undo within a safe window.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Interpretation: Credo confirms payments in a tray, which is not a deletion. For true destructive actions (closing a card, cancelling an automatic order) Credo has no rule yet; Geist suggests a blocking surface and Cancel-first focus."
+      },
+      "sources": [
+        "https://vercel.com/geist/modal.md",
+        "https://vercel.com/geist/drawer.md",
+        "https://vercel.com/design/guidelines"
+      ]
+    },
+    {
+      "id": "drawer-rules",
+      "topic": "forms-feedback",
+      "title": "Bottom drawers: short task, action always visible",
+      "human": "A mobile bottom drawer holds one short task; its main button and Cancel stay visible without scrolling.",
+      "agent": "Fact (Geist Drawer): use a drawer only on small screens, for short tasks such as one form, a filter panel or one main action with Cancel. Set a custom height only when the default would clip the main action; the primary button and cancel must be visible without scrolling. Tapping outside or swiping down closes it by default; keep both unless the form holds unsaved input. Long content scrolls inside the drawer, not the page behind. Title names the item it covers, not the page heading. Keep it brief, no long warnings. Lock background scroll; Escape and the mobile back gesture close it. Sheet (desktop side panel) and Modal (blocking decision) are the siblings.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Close to Credo's Tray and 'tray or full screen' rule. One addition to consider: guard swipe-down and tap-outside when a tray step holds unsaved input (an amount typed)."
+      },
+      "sources": [
+        "https://vercel.com/geist/drawer.md",
+        "https://vercel.com/geist/sheet.md"
+      ]
+    },
+    {
+      "id": "toast-copy-rules",
+      "topic": "forms-feedback",
+      "title": "Toasts: one line, verb matches the button",
+      "human": "A toast is one short sentence like 'Project deleted'; failures needing action also stay on the page.",
+      "agent": "Fact (Geist Toast): toasts confirm actions people started, briefly and without blocking. A failure that needs follow-up (billing, permission, build) gets a toast of six words or fewer plus a persistent row with the recovery step. Field errors live on the field. Pick the toast type by how the user experienced the event, not the HTTP status (a cancelled deploy is neutral). Don't stack toasts to narrate one async flow; show only the final result. Copy: one sentence, sentence case, no trailing period; completion uses noun plus past participle; drop 'successfully'; errors are two sentences with a recovery step, 'Couldn't' for user-state and 'Failed to' for system faults. Undo snackbars stay 5 to 10 seconds with one 'Undo'. Region is aria-live polite.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Credo shows success inside the Primary Button and has no toast. If one is added (copied IBAN, saved template), these copy rules transfer directly, adapted to sentence case."
+      },
+      "sources": [
+        "https://vercel.com/geist/toast.md"
+      ]
+    },
+    {
+      "id": "numbers-tabular-and-locale",
+      "topic": "copy-numbers",
+      "title": "Tabular figures and one decimal style",
+      "human": "Use tabular numerals where numbers are compared; in one context show money with 0 or 2 decimals, never both.",
+      "agent": "Fact (guidelines, Content and copywriting): use font-variant-numeric: tabular-nums (or a mono face) wherever numbers are compared or change in place, such as tables and timers; Rauno adds this keeps them from shifting. Within one context, currency uses either 0 or 2 decimal places, never a mix. Use numerals for counts ('8 deployments'). Separate number and unit with a non-breaking space so they never wrap apart. Format dates, times, numbers and currencies for the user's locale, and detect language from Accept-Language and navigator.languages, never IP or GPS. How to check: grep amount components for tabular-nums and compare decimal formats across a screen.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo has a money-format test. Confirm Receipt Rows, balances and Amount Display use tabular-nums, and that a screen never mixes ₾50 and ₾12.40 styles."
+      },
+      "visual": "Two columns of balances, proportional digits wobbling versus tabular digits aligned on the right edge.",
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "typographic-characters",
+      "topic": "copy-numbers",
+      "title": "Real ellipsis, curly quotes, no broken units",
+      "human": "Use … not three dots, curly quotes, and non-breaking spaces so '10 MB' or a name never splits.",
+      "agent": "Fact: the guidelines ask for the single ellipsis character, curly quotes, avoiding widows and orphans, and non-breaking spaces to keep units, shortcuts and names together (with a word joiner where no space is wanted). The ellipsis also has a meaning: a menu item that opens a follow-up ends with one (Rename…), and so does a loading label (Saving…). Geist Menu: add the ellipsis only when the item opens a follow-up dialog. Brand and product names get translate=\"no\" so browser translation leaves them alone. How to check: grep for '...' and straight quotes in copy strings.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo already uses curly apostrophes in patterns.js. A sentence-case test exists; the same test could flag '...' and straight quotes in screen copy."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/menu.md"
+      ]
+    },
+    {
+      "id": "specific-verb-noun-labels",
+      "topic": "copy-numbers",
+      "title": "Labels say verb and noun",
+      "human": "Name the exact action ('Save API Key', 'Delete Project'), not 'Continue' or 'OK'; toasts reuse the same verb.",
+      "agent": "Fact: Vercel's copy rules prefer specific labels over generic ones. Geist Button: verb plus noun, avoid bare verbs and generic confirms like OK. Geist Modal: the primary label uses the same verb as the title; the success toast reuses that verb and noun ('Delete Project' leads to 'Project deleted', not 'removed'). Menu items are verb plus noun, a bare verb only when the object is obvious. Errors say how to fix the problem and offer an action, in positive problem-solving language. Keep nouns consistent and introduce as few terms as possible. How to check: list every button label in a flow and confirm the verb carries through to the result message.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's 'Labels name what happens' (Add payment, Confirm transfer) matches. Check tray steps that still say Continue, and that the success state repeats the button's verb."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/button.md",
+        "https://vercel.com/geist/modal.md"
+      ]
+    },
+    {
+      "id": "title-case-is-brand-not-rule",
+      "topic": "copy-numbers",
+      "title": "Vercel's Title Case is a brand choice",
+      "human": "Vercel product UI uses Title Case buttons and headings, but marks this as brand style, not a universal rule.",
+      "agent": "Fact: the guidelines put copywriting in a separate 'Vercel-specific' section and say it reflects brand choices, not universal guidance: Title Case (Chicago) for headings and buttons in product UI, sentence case on marketing pages, '&' over 'and', second person, active voice. Geist component docs follow this (Title Case modal titles, menu items, command labels). Vercel's own writing handbook for docs uses sentence case for page headings and Title Case only for sidebar labels, and design.md (report sites) asks for sentence-case headings. Interpretation: an agent reading Vercel material may import Title Case; the case rule should come from the product's own system.",
+      "key": false,
+      "credo": {
+        "fit": "conflict",
+        "note": "Credo decided sentence case everywhere and tests it. Agents learning from Geist examples must not copy Title Case labels; keep Credo's rule explicit in AGENTS.md."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/vercel-labs/writing-guidelines/main/command.md",
+        "https://vercel.com/design.md"
+      ]
+    },
+    {
+      "id": "design-every-state",
+      "topic": "copy-numbers",
+      "title": "Design empty, sparse, dense and error states",
+      "human": "Every screen needs its empty, sparse, dense and error versions, and a next step out of each.",
+      "agent": "Fact (guidelines, Content): design empty, sparse, dense and error states; layouts must handle short, average and very long user content; every screen offers a next step or a recovery path (no dead ends); skeletons mirror the final content exactly. Rauno: empty states prompt people to create the first item, optionally with templates. Status is never shown by colour alone; add a text label. Prefer inline help over tooltips. How to check: for each list screen, render it with zero items, one item, a hundred items and a long name, and with a failed load.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo has an Amount Display error state. Interpretation: lists such as Transfers, Automatic orders and Chat would benefit from built empty and error states in the lab, plus long Georgian names."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "docs-prose-rules",
+      "topic": "copy-numbers",
+      "title": "Vercel's handbook flags AI-sounding prose",
+      "human": "Short sentences, no em dashes, bold only for UI names, and no summary-style openers.",
+      "agent": "Fact (Vercel writing guidelines, used by its review skill): sentences under about 20 words; paragraphs of two to four sentences, one idea each; open each page and major section with a summary; spell out acronyms; anchor text names the destination, never 'here'. Flagged on sight: em dashes or hyphens as punctuation, bold used for tone, rhetorical questions, 'we' standing in for 'you', paragraphs that open by summarising the last one, choppy fragments, datasheet voice, personified machines, vague quantifiers, horizontal rules between sections. It also tests a doc by checking whether a model can complete the task from that page alone. Interpretation: these rules suit design-system guide text as much as product docs.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's guides are already plain. A prose pass on patterns.js and guides.jsx using this anti-pattern list would keep agent-written rules readable."
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/vercel-labs/writing-guidelines/main/command.md",
+        "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/writing-guidelines/SKILL.md"
+      ]
+    },
+    {
+      "id": "layered-shadows-tinted-borders",
+      "topic": "visual",
+      "title": "Two-layer shadows, tinted semi-transparent borders",
+      "human": "Shadows use at least two layers; borders pair with shadows; on coloured surfaces tint borders, shadows and text toward that hue.",
+      "agent": "Fact (guidelines, Design): use at least two shadow layers to mimic ambient plus direct light; combine borders with shadows, and semi-transparent borders improve edge clarity; on non-neutral backgrounds tint borders, shadows and text toward the background's hue. Geist Colors adds: use solid gray borders by default and a gray-alpha step only when an edge must blend with its surface; avoid overlapping alpha borders; keep shadows translucent so they do not leave a halo. How to check: inspect box-shadow values for a single hard layer and coloured cards for neutral grey text or shadows.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's glass X uses a hairline plus soft shadow. Product Card text is white at 75%; the hue-tint rule suggests checking any shadow or border on coloured cards is tinted, not grey."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/colors"
+      ]
+    },
+    {
+      "id": "concentric-radii",
+      "topic": "visual",
+      "title": "Nested corners are concentric",
+      "human": "A child's corner radius is the parent's radius minus the gap between them, never larger.",
+      "agent": "Fact (guidelines, Design): nested radii are concentric and the child radius is less than or equal to the parent's. Interpretation of the usual arithmetic: inner radius equals outer radius minus the padding between them, so the curves stay parallel. Related guideline items: optical alignment may shift an element by about 1px when perception differs from geometry; align every element to a grid, baseline, edge or optical centre on purpose; balance icon and text lockups by weight, size or colour (a thin icon beside medium text may need a heavier stroke). How to check: for each rounded container with rounded children, compare child radius to parent radius minus padding.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo uses --credo-corner-* tokens and continuous corners. A floating tray inset 8px from a rounded screen, and fields inside Review Summary, are the places to check concentricity."
+      },
+      "visual": "A card with an inner field: correct pair with parallel curves, wrong pair where the inner corner bulges past the outer.",
+      "sources": [
+        "https://vercel.com/design/guidelines"
+      ]
+    },
+    {
+      "id": "states-gain-contrast",
+      "topic": "visual",
+      "title": "Hover, active and focus add contrast",
+      "human": "Each interaction state is more contrasted than rest; Vercel prefers APCA to WCAG 2 for judging contrast.",
+      "agent": "Fact (guidelines, Design): hover, active and focus states have more contrast than the rest state; prefer APCA over WCAG 2 contrast; use colour-blind-safe chart palettes. Theme plumbing: set <meta name=\"theme-color\"> to the page background and color-scheme: dark on <html> in dark themes, and give Windows <select> explicit background and text colours. Scaling text can change anti-aliasing, so animate a wrapper instead of the text node. Fading to dark with CSS masks bands; use a background image. Geist's colour scale encodes this: steps 100, 200, 300 are rest, hover and active backgrounds; 400, 500, 600 are rest, hover and active borders.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo measures WCAG ratios (4.5:1 on product cards). Pressed states mostly scale rather than change colour. Check theme-color and color-scheme follow useAppearance."
+      },
+      "sources": [
+        "https://vercel.com/design/guidelines",
+        "https://vercel.com/geist/colors"
+      ]
+    },
+    {
+      "id": "color-steps-have-jobs",
+      "topic": "geist",
+      "title": "Each colour step has one job",
+      "human": "Geist's 10 steps are roles: 100-300 backgrounds, 400-600 borders, 700-800 strong fills, 900-1000 text.",
+      "agent": "Fact (Geist Colors): ten scales (backgrounds, gray, gray-alpha, blue, red, amber, green, teal, purple, pink). Each non-background scale has steps 100 to 1000 with fixed jobs: 100 default background, 200 hover background, 300 active background, 400 default border, 500 hover border, 600 active border, 700 high-contrast background, 800 its hover, 900 secondary text and icons, 1000 primary text and icons. Backgrounds has two values: background-100 for almost everything, background-200 sparingly for subtle separation. Tokens are var(--ds-<scale>-<step>). P3 colours are served where supported. Interpretation: because the step number already says what it is for, an agent can pick the right value from the role alone, and a reviewer can spot misuse (text at 600).",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo maps OKLCH ramps to semantic roles (--credo-color-*), which is a stronger layer. Geist's fixed role-per-step is a useful check for the ramps themselves: is each step used only for its job?"
+      },
+      "visual": "One horizontal ramp of 10 swatches with role labels under each: bg, hover, active, border, hover, active, strong, strong hover, text 2, text 1.",
+      "sources": [
+        "https://vercel.com/geist/colors"
+      ]
+    },
+    {
+      "id": "named-materials",
+      "topic": "geist",
+      "title": "Elevation comes as named materials",
+      "human": "Geist names surfaces by lift (base, small, medium, large; tooltip, menu, modal, fullscreen), each with a fixed radius.",
+      "agent": "Fact (Geist Materials): materials are presets bundling radius, fill, stroke and shadow. On-page surfaces: base (6px radius), small (6px), medium (12px), large (12px), each slightly more raised. Floating surfaces: tooltip (6px, lightest shadow, the only floating element with a triangular stem), menu (12px), modal (12px, lifted further), fullscreen (16px, biggest lift). The page does not publish the fill or shadow values. Interpretation: naming a whole surface ('menu material') instead of separate radius, shadow and fill tokens stops agents from mixing a modal's shadow with a card's radius.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo has bg/elevated for menus and a glass recipe for trays and bars. Interpretation: a named material per surface (card, field, menu, tray, glass bar) in one file would give agents one choice instead of four tokens."
+      },
+      "sources": [
+        "https://vercel.com/geist/materials.md"
+      ]
+    },
+    {
+      "id": "type-by-role-classes",
+      "topic": "geist",
+      "title": "Type styles named by role and size",
+      "human": "Geist type is heading, button, label or copy plus a size; labels are single-line, copy is multi-line.",
+      "agent": "Fact (Geist Typography): each class bundles size, line height, letter spacing and weight. Four roles: heading-72 down to 14 (pages and sections); button-16, 14 (default), 12 (only for a tiny button inside an input), used only inside button components; label-20 to 12 for single lines with room for icons (label-14 is the most common, used in menus; label-13 is secondary and tabular for numbers); copy-24 to 13 for multi-line text with taller line height (copy-14 is the most common; 24 to 18 mostly marketing). Strong and Subtle modifiers come from a nested <strong>. Mono variants pair with nearby sizes. The page does not list the numeric values.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo fixes sizes by rule (titles 18/500, sections 16/500) but not as named role classes. Interpretation: label versus copy styles would make the single-line versus paragraph line-height choice explicit for agents."
+      },
+      "sources": [
+        "https://vercel.com/geist/typography.md"
+      ]
+    },
+    {
+      "id": "best-practices-four-headings",
+      "topic": "geist",
+      "title": "Every component guide has four parts",
+      "human": "Geist guides show examples, then best practices under When to use, Behavior, Content and Accessibility.",
+      "agent": "Fact (Geist Modal, Menu, Sheet, Drawer, Toast, Command Menu pages): each page is a title and one-line purpose, a set of labelled live examples with code, then Best Practices in the same four subsections. 'When to use' always names the sibling component to use instead (Menu versus ContextMenu versus CommandMenu; Modal versus Sheet versus Drawer). 'Behavior' covers opening, closing, dismissal and focus. 'Content' gives copy patterns (case, verb plus noun, sentence counts). 'Accessibility' gives keys and ARIA. Rules carry numbers where possible (about 10 menu items, 30 command items, 5 to 10 second undo, six-word toasts). Every page is also served as Markdown at the same URL plus .md. Interpretation: the fixed shape lets an agent find the answer to a question type without reading the whole page.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's guides already follow Geist (examples then practices, tagged decided or proposed). The practices are one flat list; grouping them under the four headings would make each guide scannable and comparable."
+      },
+      "visual": "A component page skeleton: examples strip on top, then four labelled boxes: When to use, Behavior, Content, Accessibility.",
+      "sources": [
+        "https://vercel.com/geist/modal.md",
+        "https://vercel.com/geist/menu.md",
+        "https://vercel.com/geist/toast.md",
+        "https://vercel.com/geist/introduction"
+      ]
+    },
+    {
+      "id": "menu-rules",
+      "topic": "geist",
+      "title": "Menus: about ten items, open on click",
+      "human": "Keep menus near ten items, open them on click, close on pick, Escape or outside tap, never on pointer leave.",
+      "agent": "Fact (Geist Menu): use a Menu for a visible trigger revealing actions on one resource; ContextMenu for right-click or long-press; CommandMenu for global commands; a split button when two actions are equally important. Keep to about ten items; beyond that add sections or move secondary actions elsewhere. Open on click, not hover (hover menus fight screen readers and trackpad scroll). Let it reposition to fit the window. Close on activation, Escape or outside click, not when the pointer leaves. Destructive items go last, after a divider. Locked items show a lock and disabled state to explain missing permission. Rauno adds: open dropdowns on mousedown for speed, and use a prediction cone for nested menus.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's Menu (few picks, grows from its button, closes on outside tap, Escape or pick) agrees. The 'destructive last after a divider' and 'explain locked items' rules are worth adding to the Menu guide."
+      },
+      "sources": [
+        "https://vercel.com/geist/menu.md",
+        "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md"
+      ]
+    },
+    {
+      "id": "overlay-choice-by-blocking",
+      "topic": "geist",
+      "title": "Choose the overlay by how much it blocks",
+      "human": "Modal blocks for decisions, Sheet keeps the page usable for details, Drawer is mobile's bottom panel.",
+      "agent": "Fact (Geist Modal, Sheet, Drawer): a Modal is for a decision that must block the page and for destructive confirmation; don't use it for routine creation that has its own page. A Sheet slides from the side for supporting details of an item (a log row, a member profile) while the page stays usable; it is non-modal by default, does not close on outside click, so it needs a visible Close and Escape; its side follows the trigger (row inspectors from the right) and never changes in a session. A Drawer is the bottom panel, mobile only. Each overlay's title names the entity, not the page action, and does not repeat the page header.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's 'tray or full screen' rule is the mobile version of this. The 'title names the entity, never repeats the page header' rule could be added to Tray."
+      },
+      "sources": [
+        "https://vercel.com/geist/modal.md",
+        "https://vercel.com/geist/sheet.md",
+        "https://vercel.com/geist/drawer.md"
+      ]
+    },
+    {
+      "id": "grid-as-component",
+      "topic": "geist",
+      "title": "Layout rules come with limits",
+      "human": "Geist's grid component states when not to use it: no nesting past one level, plain CSS grid otherwise.",
+      "agent": "Fact (Geist Grid): GridSystem, Grid, GridCell and GridCross draw visible guide lines as part of the Vercel look. Usage rules: use it only when guides are part of the design; for plain cards or lists use ordinary CSS grid utilities; don't nest grids more than one level, because overlapping guides become noise and cell maths breaks; set columns and rows at sm, md and lg; hiding both axes means a plain grid was the right choice. Accessibility: guides are decorative and aria-hidden; tappable cells get their own focus ring and tab order follows reading order; check guide contrast in both themes since custom borders can drop below 3:1. Interpretation: the doc states when not to use the component, which agents need most.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Credo has no grid component; its layout is one 16px gutter. The lesson that transfers is writing 'when not to use it' into every component guide."
+      },
+      "sources": [
+        "https://vercel.com/geist/grid.md"
+      ]
+    },
+    {
+      "id": "agents-md-passive-context",
+      "topic": "agents",
+      "title": "Always-loaded AGENTS.md beat on-demand skills",
+      "human": "In Vercel's evals a docs index in AGENTS.md passed 100%; a skill the agent had to choose to load passed 53-79%.",
+      "agent": "Fact (Vercel blog, AGENTS.md outperforms skills): on Next.js 16 APIs missing from training data, baseline with no docs passed 53%; a default skill 53% (it was never invoked in 56% of cases); a skill plus explicit instructions to use it 79%; an AGENTS.md containing a compressed docs index 100% on build, lint and test. Their working theory: with always-present context there is no decision point, it is available every turn, and there is no ordering problem between reading docs and exploring the project. Advice: put an AGENTS.md snippet in projects; keep skills for user-triggered vertical workflows (upgrades, migrations, reviews); build evals on things outside training data. Caveats: one team, one suite; the index costs tokens every turn.",
+      "key": true,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's AGENTS.md already carries the component index and points to patterns.js and guides. Keep the must-follow decided rules reachable from it rather than only in a skill."
+      },
+      "visual": "Bar chart: baseline 53, skill 53, skill with instructions 79, AGENTS.md index 100.",
+      "sources": [
+        "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals"
+      ]
+    },
+    {
+      "id": "compressed-index-retrieval",
+      "topic": "agents",
+      "title": "An index that points to files",
+      "human": "Vercel shrank 40KB of injected docs to an 8KB index of file paths with no loss, plus 'prefer retrieval'.",
+      "agent": "Fact: the first docs injection was about 40KB; compressing it to an 8KB pipe-delimited index (a header naming the docs root, one 'IMPORTANT' line, then one line per directory listing its files) kept the 100% pass rate. The IMPORTANT line tells the agent to prefer retrieval-led reasoning over pre-training-led reasoning for that framework, i.e. read the local file rather than trust memory. A codemod downloads version-matched docs into the repo and writes the index into AGENTS.md. Instruction wording mattered for skills: 'You MUST invoke the skill' made agents read docs first and miss project files; 'explore the project first, then invoke the skill' did better. Interpretation: an index plus files beats pasting full rules into the always-on file.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's AGENTS.md is an index of components. Interpretation: a one-line 'read the guide before trusting memory of iOS or Geist' and a pointer list to each pattern slug would follow this shape."
+      },
+      "sources": [
+        "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals"
+      ]
+    },
+    {
+      "id": "must-should-never-lines",
+      "topic": "agents",
+      "title": "Rules as MUST, SHOULD, NEVER one-liners",
+      "human": "Vercel's agent file states each rule in one line starting with MUST, SHOULD or NEVER, with numbers inline.",
+      "agent": "Fact (web-interface-guidelines AGENTS.md): the file opens with one line of purpose and says to use MUST, SHOULD and NEVER to guide decisions. Every rule is one bullet: 'MUST: Hit target ≥24px (mobile ≥44px)', 'NEVER: transition: all, list properties explicitly', 'MUST: Virtualize large lists (>50 items)', 'SHOULD: Prefer CSS > WAAPI > JS libraries'. Numbers and code tokens sit inside the rule; links point to the external standard (WAI-ARIA APG, APCA). The human page says the same things in fuller prose. Interpretation: the keyword gives strength (hard rule versus preference) separately from status, and the one-line form makes each rule greppable and quotable in a review finding.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo tags rules decided or proposed (who decided) and adds a 'short' line. It has no strength keyword; a decided preference and a decided hard rule look alike to an agent."
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/AGENTS.md",
+        "https://github.com/vercel-labs/web-interface-guidelines"
+      ]
+    },
+    {
+      "id": "terse-review-output",
+      "topic": "agents",
+      "title": "Reviews report file:line, one issue each",
+      "human": "Vercel's review command prints findings as 'file:line - issue', grouped per file, with '✓ pass' for clean files.",
+      "agent": "Fact (command.md and the web-design-guidelines skill): the review prompt takes a file or pattern ($ARGUMENTS), reads the files, checks every rule, and outputs findings grouped under a heading per file. Each line is 'path:line - short issue', with the fix shown as 'old → new' when obvious ('\"...\" → \"…\"', 'transition: all → list properties'); no preamble, explanation only when the fix is not obvious; clean files get '✓ pass'. No severity levels. The rules are grouped (Accessibility, Focus, Forms, Animation, Typography, Content handling, Images, Performance, Navigation and state, Touch, Safe areas, Dark mode, Locale, Hydration, Hover states, Copy) and end with a list of anti-patterns to flag on sight. Install is one curl command or 'npx skills add'.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Credo has guard tests but no review command. A Credo review skill reading patterns.js and guides, printing file:line findings against decided rules only, would make reviews repeatable."
+      },
+      "visual": "A terminal block: '## components/Tray.jsx', two findings with line numbers, then '## components/Menu.jsx ✓ pass'.",
+      "sources": [
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
+        "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
+        "https://vercel.com/changelog/web-interface-guidelines-now-available-as-an-agent-command"
+      ]
+    },
+    {
+      "id": "anti-pattern-list",
+      "topic": "agents",
+      "title": "End every rule set with anti-patterns",
+      "human": "A short 'flag these on sight' list (transition: all, blocked paste, unlabeled icon buttons) catches most misses fast.",
+      "agent": "Fact: Vercel's review command ends with an 'Anti-patterns (flag these)' section of 14 concrete code smells, for example transition: all, onPaste with preventDefault, outline-none without a replacement, and icon buttons without aria-label. The writing handbook does the same for prose (dashes as punctuation, bold for emphasis, 'here' as link text, rhetorical questions). Interpretation: positive rules tell an agent what to build; a list of recognisable bad patterns is what a reviewer, human or agent, scans for first, and each item maps to a grep or test.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's memory holds rejected patterns (amber tints, background glows, Lucide icons, kitsch loyalty marks) but not in one agent-facing list. Collecting them in AGENTS.md or a pattern would help."
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
+        "https://raw.githubusercontent.com/vercel-labs/writing-guidelines/main/command.md"
+      ]
+    },
+    {
+      "id": "rule-files-impact-examples",
+      "topic": "agents",
+      "title": "One rule per file, ranked, with examples",
+      "human": "Each rule is its own file with title, impact and tags, plus a labelled wrong and right example; all compile into AGENTS.md.",
+      "agent": "Fact (react-best-practices skill and launch post): rules live in rules/<prefix>-<name>.md. Frontmatter: title, impact (CRITICAL to LOW), impactDescription, tags. Body: a short why, an 'Incorrect' example labelled with what goes wrong (e.g. sequential, 3 round trips), a 'Correct' example labelled with the gain (parallel, 1 round trip), then context and references. Categories carry a priority and a filename prefix (async-, server-). SKILL.md is the quick reference (when to apply, category table, one line per rule, how to read a rule file); a build compiles all files into one AGENTS.md. Ordering by impact is deliberate: a 600ms waterfall matters more than micro-tuning, so agents and people fix the big things first.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's practices have status, source, short and replacedBy, but no impact level and no wrong/right pair. Adding both to the most-broken decided rules (gutter, tray frame, blue means tappable) would help agents most."
+      },
+      "visual": "A rule card: frontmatter strip (title, impact HIGH, tags), then a red 'Incorrect' code box and a green 'Correct' box side by side.",
+      "sources": [
+        "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
+        "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/rules/async-parallel.md",
+        "https://vercel.com/blog/introducing-react-best-practices"
+      ]
+    },
+    {
+      "id": "pinned-rule-snapshot",
+      "topic": "agents",
+      "title": "Pin the rules the agent reviews against",
+      "human": "The review skill bundles a copy of the rules pinned to a commit and checksum, instead of fetching live.",
+      "agent": "Fact (web-design-guidelines SKILL.md v1.1.0): the skill reads its rules from a bundled references/command.md, not the network. The snapshot is pinned to a specific upstream commit and recorded with a SHA-256 checksum. Updating is a deliberate procedure: fetch the latest commit SHA, download that version, review the diff, update the recorded URL and checksum, rebuild the packaged skill. Frontmatter gives name, description with trigger phrases ('review my UI', 'check accessibility'), version and an argument hint. Interpretation: a pinned rule set means two reviews a week apart judge by the same rules, and a rule change is visible as a diff.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Credo's rules live in the same repo as the code, so they are versioned already. Relevant only if Credo's rules are later packaged as a skill used outside the lab."
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md"
+      ]
+    },
+    {
+      "id": "design-md-four-passes",
+      "topic": "agents",
+      "title": "Agent brief: priorities, passes, private review",
+      "human": "Vercel's design.md gives agents a ranked priority list, four working passes, and a silent render-and-fix loop.",
+      "agent": "Fact (vercel.com/design.md, a skill for Vercel report sites, not product UI): priorities in order: keep supplied facts and units, keep the project's framework, make the question and answer clear, establish authorship, choose a composition fit for the material, refine responsiveness. Ask one grouped set of questions only when the answer would change material meaning; otherwise label unknowns and proceed. Work in four passes: frame the reader's job, choose the composition, apply the visual system, inspect. Inspection: render the real result, check first viewport, full page, both themes and narrow widths, fix the biggest systemic defect first, re-render, repeat. Keep that review internal: deliver the work, not scores or a process diary. Numbers: 12/6/4 columns, prose 60 to 68 characters per line.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's AGENTS.md says what to read but not a work order. A short ranked priority list (decided rules, then the case study, then polish) and 'render light and dark before showing' would fit."
+      },
+      "sources": [
+        "https://vercel.com/design.md"
+      ]
+    },
+    {
+      "id": "reject-generated-reflexes",
+      "topic": "agents",
+      "title": "Name the generated-design reflexes to refuse",
+      "human": "Vercel tells agents what not to make: glows, gradients, pills for metadata, nested cards, all-caps eyebrows, icon tiles.",
+      "agent": "Fact (design.md, Reject generated-design reflexes): no all-caps or letter-spaced eyebrows or numbered section labels; no em dashes; no decorative gradients, glows, blobs, textures, glass or ornamental shadows; no centred hero followed by a card grid; no repeated metric boxes; no badges or pills for ordinary metadata; no nested cards or borders used to fake hierarchy; no arbitrary icon tiles, oversized icons or mixed icon styles; no tiny muted prose or arbitrary font sizes; no colour without meaning; no repeated conclusions; no narrating the process. It adds the counterweight: avoiding these is not a licence for a sterile template; restraint means precise hierarchy and strong type. Interpretation: this is a ready list of common AI-design habits.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo already rejected background glows, amber tints, generic icons and kitsch marks. Glass is allowed in Credo on bars and trays only, which is a deliberate difference from this list."
+      },
+      "sources": [
+        "https://vercel.com/design.md"
+      ]
+    },
+    {
+      "id": "closed-token-api",
+      "topic": "agents",
+      "title": "Agents may not invent tokens",
+      "human": "Only published classes and tokens are API; never invent, alias or redeclare one; custom work goes in its own namespace.",
+      "agent": "Fact (design.md, Use the published CSS API): use exact public class names and never invent synonyms (their example: the real name, not a plausible near-match). If nothing fits, use semantic HTML plus a page-owned custom namespace; never inspect the stylesheet for internal selectors or guess names. Custom selectors must never restyle a published class. Page CSS may read only the listed token families, by exact name; never invent, alias or redeclare a token; prefer currentColor, inherit or transparent when no role is needed; custom font weights use a published weight token. v0's Design Systems 2.0 says the same: the agent should not use any component, prop or token it cannot verify from the sources.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's colour-guard and spacing-guard tests enforce this for colours and spacing. Interpretation: extending the guard to unknown --credo-* names (typos and invented tokens) would close the remaining gap."
+      },
+      "sources": [
+        "https://vercel.com/design.md",
+        "https://v0.app/docs/design-systems-2"
+      ]
+    },
+    {
+      "id": "v0-design-system-skill",
+      "topic": "agents",
+      "title": "Teach the agent from a real app",
+      "human": "v0 learns a design system from its source plus one real app using it, then saves a reviewed starter.",
+      "agent": "Fact (v0 Design Systems 2.0): you give v0 the package or repo, at least one real consumer app showing providers, global styles, fonts and correct usage, plus docs, Storybook or Figma frames, and notes on deprecated components, anti-patterns and conventions. v0 builds a small starter app, pauses for review, and saves a skill (SKILL.md, v0.json, assets/starter) with revision history. It should not use anything it cannot verify. Advice: prefer current docs and working examples over large stale references; remove old docs that contradict the API; keep to one system and one stack; flag gotchas hard to infer from code; on updates supply release notes and breaking changes. Existing apps do not update automatically.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's liked screens (Products, Home, chats, Transfers) play the 'real consumer app' role. Marking them in AGENTS.md as the reference screens to copy would apply this directly."
+      },
+      "sources": [
+        "https://v0.app/docs/design-systems-2"
+      ]
+    },
+    {
+      "id": "plain-components-for-ai",
+      "topic": "agents",
+      "title": "Transparent components are easier for models",
+      "human": "Simple components with consistent APIs and token styling generate better than heavily wrapped, overridden ones.",
+      "agent": "Fact (Vercel blog, AI-powered prototyping with design systems; v0 registry docs): start with tokens mapped onto a standard theme; treat tokens as base, small controls as atoms and layouts as larger pieces; keep components open, with consistent APIs and token-based styling, because heavy wrapping, style overrides and mismatched APIs make model output harder to predict. Publish a registry (registry.json) with a demo for each component and declared dependencies; models were trained on default primitives, so heavy customisation of them confuses generation; put custom pieces in their own folder. Vercel's composition-patterns skill adds: avoid boolean props that switch behaviour; make explicit variant components; use compound components and children over render props.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's components are plain JSX plus CSS with guides. Interpretation: components with many boolean flags (Tray's glass and floating modes) are the first place to check against the explicit-variant advice."
+      },
+      "sources": [
+        "https://vercel.com/blog/ai-powered-prototyping-with-design-systems",
+        "https://v0.app/docs/design-systems",
+        "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/composition-patterns/SKILL.md"
+      ]
+    },
+    {
+      "id": "markdown-twins-of-docs",
+      "topic": "agents",
+      "title": "Every doc page has a Markdown twin",
+      "human": "Vercel serves each docs page as Markdown at '.md' or via Accept: text/markdown; 500KB of HTML became 3KB.",
+      "agent": "Fact (Vercel blog, content negotiation; Geist introduction): every Geist page is available by appending .md or sending Accept: text/markdown; the blog example dropped from about 500KB HTML to 3KB Markdown. Markdown sitemaps list pages with titles and keep the parent-child hierarchy by indentation, which flat XML sitemaps lose. A <link rel=\"alternate\" type=\"text/markdown\"> in the head points agents that don't send the header to llms.txt. Vercel's llms.txt is an H1, a one-paragraph summary, H2 sections and bullets of '[Title](url): short description'. Caveat from Vercel's own study: these additions did not change retrieval when the answer was already in server-rendered HTML; fix the HTML first.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Credo's agents read source files (patterns.js, guides.jsx) directly, so web mirrors add little. The transferable part is a plain-text export of all decided rules for agents outside the repo."
+      },
+      "sources": [
+        "https://vercel.com/blog/making-agent-friendly-pages-with-content-negotiation",
+        "https://vercel.com/geist/introduction",
+        "https://vercel.com/llms.txt",
+        "https://vercel.com/kb/guide/make-your-documentation-readable-by-ai-agents"
+      ]
+    },
+    {
+      "id": "code-examples-get-copied",
+      "topic": "agents",
+      "title": "Agents copy code examples verbatim",
+      "human": "In Vercel's study 61% of agent answers with code copied lines straight from a page; examples must be correct.",
+      "agent": "Fact (Vercel KB, make your documentation readable by AI agents): across 1,033 runs on 25 sites, 119 answers included code and 61% of those contained lines copied verbatim from a fetched page. Advice: fenced, language-tagged code blocks separate from prose; one canonical, current page per answer; answers present in the initial HTML; critical facts repeated in visible text. Vercel's writing handbook adds: code snippets under 25 lines and 80 columns, explain each block right after it, inline the code rather than pointing to an external example file, omit defaults. Interpretation: in a design system, the 'Show code' snippet is what agents will paste, so it carries the rule more than the prose does.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's guides have 'Show code' snippets. They should show the decided usage exactly (onClose and onBack on Tray, size tiers on Icon), since agents will copy them."
+      },
+      "sources": [
+        "https://vercel.com/kb/guide/make-your-documentation-readable-by-ai-agents",
+        "https://raw.githubusercontent.com/vercel-labs/writing-guidelines/main/command.md"
+      ]
+    },
+    {
+      "id": "agents-md-format",
+      "topic": "agents",
+      "title": "AGENTS.md: nearest file wins, user wins",
+      "human": "AGENTS.md is plain Markdown for agents; the closest file to the edited code applies, and the user's chat overrides it.",
+      "agent": "Fact (agents.md): AGENTS.md is a README for agents, kept separate so the README stays for people. No required fields. Suggested content: overview, build and test commands, code style, testing instructions, security notes, PR conventions. In a monorepo each package can have its own; agents read the nearest one in the directory tree, and explicit user prompts override everything. If test commands are listed, agents try to run them and fix failures before finishing. Migrate other agent files by renaming to AGENTS.md and symlinking the old name. Stewarded by the Agentic AI Foundation under the Linux Foundation (the page lists OpenAI Codex, Amp, Jules, Cursor and Factory; Vercel publishes AGENTS.md files and recommends the format).",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Credo's AGENTS.md names what to read but not the test command. Adding 'run the guard tests (colour, spacing, sentence case) before finishing' would make agents self-check."
+      },
+      "sources": [
+        "https://agents.md/",
+        "https://github.com/vercel-labs/web-interface-guidelines"
+      ]
+    },
+    {
+      "id": "design-engineers-skip-handoff",
+      "topic": "culture",
+      "title": "Design engineers prototype what Figma can't",
+      "human": "At Vercel there is no handoff: design engineers build the UI and prototype motion, keyboard and touch in code.",
+      "agent": "Fact (Vercel blog, Design engineering at Vercel): design engineers combine visual sense with code and can take a problem from understanding to shipped work on their own. A designer sketches, then iterates with a design engineer in Figma or code. Design engineers advise whether an animation's build cost is worth its effect, whether a component is one-off or reusable, and on web best practice, and they prototype in code what Figma handles badly: animation, keyboard control, touch. They care about reusable primitives, page speed, cross-browser support, touch and pointer input, user preferences and assistive tech. Principles: quality over quantity with time kept for polish, 'Iterate to Greatness' (steady improvement over perfection), outcomes over process or tools.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's lab is this model: motion and touch decided in code, not in Figma. The 'one-off or reusable' question matches the AGENTS.md rule to pick from the component index first."
+      },
+      "sources": [
+        "https://vercel.com/blog/design-engineering-at-vercel"
+      ]
+    },
+    {
+      "id": "explain-why-it-feels-right",
+      "topic": "culture",
+      "title": "Name why an interaction feels right",
+      "human": "Rauno argues taste grows by explaining, in specifics, why something feels right instead of stopping at 'it feels nice'.",
+      "agent": "Fact (Rauno, Invisible Details of Interaction Design): explaining why something feels right is harder than making it feel right, but the two are linked; analysing details beyond 'it feels nice' builds taste and improves execution. His method throughout the essay is to take one real interaction (iOS app dismissal, the Dynamic Island, macOS menus, the loupe), describe its physics, origin and timing, and name the principle it shows (metaphor, momentum, interruptibility, spatial consistency, frequency, Fitts's law). Fitts's law example: screen corners act as infinitely large targets because the pointer stops at the edge; radial menus put every option at equal distance.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Credo's case studies and the motion guide's study notes (watching Family clips, naming the curve) already work this way."
+      },
+      "sources": [
+        "https://rauno.me/craft/interaction-design"
+      ]
+    },
+    {
+      "id": "performance-is-design",
+      "topic": "culture",
+      "title": "Speed is treated as a design goal",
+      "human": "Vercel's dashboard work treats speed as design: render time 270ms to 90ms, Lighthouse 51 to 94, checked with real users.",
+      "agent": "Fact (Vercel blog, 2019 Dashboard redesign; 2022 Dashboard twice as fast): the 2019 redesign treated speed and usefulness as equal goals and cut time to first meaningful paint by over 1.2s using preconnect to API, asset and avatar origins, higher priority for critical API calls, memoisation and batched updates (20% fewer re-renders); browser tab icons and titles showed deployment state. In 2022 Lighthouse rose from 51 to 94; removing 400+ redundant per-render calls cut render from about 270ms to 90ms; caching a 1-3ms helper saved about 200ms; below-the-fold parts loaded on scroll. Lesson stated: optimise the hot path first and confirm with real-user data, not lab scores alone. Guidelines add: test on iOS Low Power Mode and Safari.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Credo is a prototype lab, so load speed is not measured. The transferable rule is testing motion on Safari and iOS Low Power Mode, where springs and blur may drop frames."
+      },
+      "sources": [
+        "https://vercel.com/blog/dashboard-redesign",
+        "https://vercel.com/blog/how-we-made-the-vercel-dashboard-twice-as-fast",
+        "https://vercel.com/design/guidelines"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Group component practices under four headings",
+      "why": "Geist's fixed When to use, Behavior, Content, Accessibility shape lets people and agents find an answer without reading every practice.",
+      "change": "In guides.jsx, add a 'kind' field to each practice (use, behavior, content, a11y) and render them grouped. Each 'When to use' names the sibling component instead. Statuses stay unchanged.",
+      "effort": "medium",
+      "findings": [
+        "best-practices-four-headings",
+        "overlay-choice-by-blocking",
+        "grid-as-component"
+      ]
+    },
+    {
+      "title": "A Credo review command with file:line output",
+      "why": "Reviews become repeatable and comparable; agents can check their own work against decided rules before showing it.",
+      "change": "Add a review skill or command that reads patterns.js, guides.jsx and icon-rules.js, checks given files against decided rules only, and prints 'path:line - issue' per file with '✓ pass'. End it with a Credo anti-pattern list.",
+      "effort": "medium",
+      "findings": [
+        "terse-review-output",
+        "anti-pattern-list",
+        "pinned-rule-snapshot"
+      ]
+    },
+    {
+      "title": "Add strength and a wrong/right pair to key rules",
+      "why": "Agents can't tell a hard rule from a preference, and examples are what they copy.",
+      "change": "Add optional 'strength' (must, should, never) and 'example' ({wrong, right}) fields to practices, starting with the gutter, tray frame, blue means tappable and icon tiers. Show them in the Decision log.",
+      "effort": "medium",
+      "findings": [
+        "must-should-never-lines",
+        "rule-files-impact-examples",
+        "code-examples-get-copied"
+      ]
+    },
+    {
+      "title": "Write Credo's rejected-reflexes list into AGENTS.md",
+      "why": "Rejected looks (glows, amber, Lucide icons, kitsch marks) live in memory notes; agents building new screens never see them.",
+      "change": "Add a short 'Never make' section to AGENTS.md listing the user's rejections, each linked to its decided rule, plus the guard test command to run before finishing.",
+      "effort": "small",
+      "findings": [
+        "reject-generated-reflexes",
+        "anti-pattern-list",
+        "agents-md-format"
+      ]
+    },
+    {
+      "title": "Spinner timing tokens for the sending state",
+      "why": "A spinner that flashes for 80ms reads as a glitch; one that never shows for a slow payment reads as frozen.",
+      "change": "Proposed rule for Primary Button: show the sending indicator after about 150-300ms and keep it at least 300-500ms, as motion tokens. Payments stay non-optimistic.",
+      "effort": "small",
+      "findings": [
+        "loading-delay-and-minimum",
+        "optimistic-not-for-money"
+      ]
+    },
+    {
+      "title": "Raise the disabled-until-ticked consent rule",
+      "why": "Vercel and Geist say don't pre-disable submit; Credo decided the opposite for Consent List. The user should choose knowingly.",
+      "change": "Add a proposed practice to Consent List: keep the action enabled and, on tap, point to the unticked box. Present it beside the current decided rule; do not change the decided rule without the user.",
+      "effort": "small",
+      "findings": [
+        "dont-pre-disable-submit"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "Web Interface Guidelines",
+      "url": "https://vercel.com/design/guidelines",
+      "why": "About 130 checkable interface rules; the core of this source."
+    },
+    {
+      "title": "Web Interface Guidelines AGENTS.md",
+      "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/AGENTS.md",
+      "why": "Same rules as MUST, SHOULD, NEVER one-liners for agents."
+    },
+    {
+      "title": "Review command (command.md)",
+      "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
+      "why": "A model review prompt: rules, anti-patterns, file:line output."
+    },
+    {
+      "title": "AGENTS.md outperforms skills in our agent evals",
+      "url": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals",
+      "why": "Evidence for always-loaded context and instruction wording."
+    },
+    {
+      "title": "Geist Modal",
+      "url": "https://vercel.com/geist/modal.md",
+      "why": "Best example of a four-part component guide with copy rules."
+    },
+    {
+      "title": "Geist Colors",
+      "url": "https://vercel.com/geist/colors",
+      "why": "Ten-step scales where every step has one job."
+    },
+    {
+      "title": "Vercel design.md",
+      "url": "https://vercel.com/design.md",
+      "why": "An agent brief: priorities, passes, banned reflexes, closed token API."
+    },
+    {
+      "title": "Invisible Details of Interaction Design",
+      "url": "https://rauno.me/craft/interaction-design",
+      "why": "Why gestures and motion feel right, explained with iOS examples."
+    },
+    {
+      "title": "Rauno's interfaces list",
+      "url": "https://raw.githubusercontent.com/raunofreiberg/interfaces/main/README.md",
+      "why": "The original craft checklist with motion and touch numbers."
+    },
+    {
+      "title": "React best practices skill",
+      "url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
+      "why": "Template for ranked rule files compiled into AGENTS.md."
+    },
+    {
+      "title": "v0 Design Systems 2.0",
+      "url": "https://v0.app/docs/design-systems-2",
+      "why": "How an agent should learn a design system from sources."
+    },
+    {
+      "title": "Design engineering at Vercel",
+      "url": "https://vercel.com/blog/design-engineering-at-vercel",
+      "why": "How designers and design engineers work without handoff."
+    }
+  ],
+  "gaps": [
+    {
+      "url": "https://vercel.com/geist/icons.md",
+      "reason": "Returned 404; the HTML icons page gives no size, stroke or usage rules, so Geist icon guidance is not covered."
+    },
+    {
+      "url": "https://vercel.com/geist/typography.md",
+      "reason": "Page lists class names and roles but not the numeric sizes, line heights or weights; those are not reported here."
+    },
+    {
+      "url": "https://vercel.com/geist/materials.md",
+      "reason": "Gives radii only; fills, strokes and shadow values are not published on the page."
+    },
+    {
+      "url": "https://vercel.com/blog",
+      "reason": "No design category index or blog post on keyboard and command menus was found; command menu guidance comes from the Geist Command Menu doc instead."
+    },
+    {
+      "url": "https://emilkowal.ski",
+      "reason": "Not covered: searches found no Vercel-era Emil Kowalski post about design systems, and the brief limits him to that topic."
+    },
+    {
+      "url": "https://rauchg.com",
+      "reason": "Only the 2014 '7 principles of rich web applications' essay was read; other Guillermo Rauch writing on design was not searched."
+    },
+    {
+      "url": "https://vercel.com/kb/guide/how-to-serve-documentation-for-agents",
+      "reason": "Found but not read; the related 'make your documentation readable by AI agents' guide was used instead."
+    }
+  ]
+}

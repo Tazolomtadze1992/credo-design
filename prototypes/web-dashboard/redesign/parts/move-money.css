@@ -1,0 +1,85 @@
+/* ── Move money ───────────────────────────────────────────────────────────
+   Two steps in one card: who or what, then how much. Nothing is coral until there is something to send.
+   It has no surface of its own: it lies on the floating card, whose corners are 24. */
+/* --in is how far everything lies from the card's edge: the same as the text in the button that opens it. */
+.rd-move { --in: var(--desk-transfer-sides, 16px); position: relative; min-width: 0; border-radius: inherit; }
+.rd-move *, .rd-move *::before, .rd-move *::after { box-sizing: border-box; }
+.rd-move i { font-style: normal; }
+.rd-move-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 8 all round; a little more over faces and over a header. */
+.rd-move-step { padding: 12px 8px 8px; font-size: var(--rd-text-body); font-weight: var(--rd-weight-body); }
+.rd-move-step:has(> .rd-move-rows:first-child) { padding-top: 8px; }
+/* The step that is leaving lies over the new one, which has the card's height. */
+.rd-move-step[inert] { position: absolute; top: 0; left: 0; width: 100%; }
+
+/* ── Who or what ───────────────────────────────────────────────────────── */
+/* Three across: the longest first name fits under its face, with the text set bigger too. */
+.rd-move-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; }
+.rd-move-face { display: grid; justify-items: center; gap: 7px; width: 100%; padding: 8px 0; border-radius: 16px; font-size: var(--rd-text-small); font-weight: var(--rd-weight-small); line-height: var(--rd-line-row); transition: background-color 150ms; }
+.rd-move-face > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-move-face > span:first-child { transition: scale 250ms var(--rd-ease); }
+.rd-move-face:active > span:first-child { scale: 0.96; transition-duration: 120ms; }
+.rd-move-mark { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--rd-raised); box-shadow: var(--rd-shadow-raised); color: var(--rd-ink-2); font-size: var(--rd-text-title); line-height: 1; }
+
+/* A row's corners are the card's minus the space around it. The arrow is as far from the right as the icon is from the left,
+   and on one line with the arrow of the button that opens the card. */
+.rd-move-rows button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px calc(var(--in) - 10.5px) 6px calc(var(--in) - 8px); border-radius: 16px; line-height: var(--rd-line-row); transition: background-color 150ms; }
+.rd-move-rows--saved button { min-height: 52px; }
+/* This icon fills its own box, the others have air around them: smaller, it looks the same size. */
+.rd-move-small { display: grid; place-items: center; flex: none; width: 20px; height: 20px; }
+.rd-move-rows svg { color: var(--rd-ink-2); }
+.rd-move-rows button > svg:last-child { color: var(--rd-ink-3); }
+.rd-move-rows button > span:not([class]) { flex: 1; min-width: 0; }
+
+/* ── How much ──────────────────────────────────────────────────────────── */
+.rd-move-head { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 4px; }
+.rd-move-head h3 { min-width: 0; overflow: hidden; line-height: var(--rd-line-row); text-overflow: ellipsis; white-space: nowrap; }
+.rd-move-head > .rd-move-back + :not(h3) { margin-right: 4px; }
+.rd-move-back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0 -4px 0 calc(var(--in) - 20px); border-radius: 50%; color: var(--rd-ink-2); transition: background-color 150ms, color 150ms; }
+
+.rd-move-amount { display: flex; justify-content: center; gap: 0.22em; margin-top: 20px; font-size: var(--rd-text-figure); font-weight: var(--rd-weight-figure); line-height: var(--rd-line-figure); letter-spacing: var(--rd-track-figure); cursor: text; }
+.rd-move-digits { display: inline-grid; min-width: 1ch; max-width: calc(100% - 1em); }
+.rd-move-digits > i { grid-area: 1 / 1; padding-right: 2px; visibility: hidden; white-space: pre; }
+.rd-move-digits > input { grid-area: 1 / 1; width: 0; min-width: 100%; padding: 0; border: 0; outline: 0; background: none; font: inherit; letter-spacing: inherit; caret-color: var(--rd-blue); transition: color 150ms; }
+/* The caret says it has the focus. A box round a figure this big reads as an error. */
+.rd .rd-move-digits > input:focus-visible { outline: 0; }
+.rd-move-digits > input::placeholder { color: var(--rd-ink-3); opacity: 1; }
+.rd-move-amount > b { font-weight: inherit; transition: color 150ms; }
+.rd-move-amount[data-empty] > b { color: var(--rd-ink-3); }
+/* Which account it leaves from, and what it has. When that isn't enough, the same line says so. */
+.rd-move-from { margin: 4px calc(var(--in) - 8px) 24px; color: var(--rd-ink-2); font-size: var(--rd-text-small); font-weight: var(--rd-weight-small); line-height: var(--rd-line-text); text-align: center; }
+.rd-move-from > span { display: block; }
+.rd-move-pay[data-short] :is(input, .rd-move-amount > b, .rd-move-from > [data-short]) { color: var(--rd-bad); }
+
+/* As far in as the rows' icons on the first step. */
+.rd-move-end { position: relative; margin: 0 calc(var(--in) - 8px) calc(var(--in) - 8px); }
+.rd-move-end > .mc-btn { width: 100%; min-height: 48px; padding: 6px 18px; border-radius: 24px; }
+.rd .rd-move-end > .mc-btn.mc-btn--primary:not(:disabled) { transition: scale 250ms var(--rd-ease), box-shadow 250ms var(--rd-ease), background-color 150ms, color 150ms, opacity 120ms, visibility 0s; }
+/* Nothing to send: not coral yet. */
+.rd .rd-move-pay:not([data-ready]) .mc-btn.mc-btn--primary:not(:disabled) { background: var(--rd-sunk); box-shadow: none; color: var(--rd-ink-2); }
+
+.rd-move-done { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; gap: 10px; line-height: var(--rd-line-row); }
+.rd-move-tick { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--rd-in); color: var(--rd-raised); }
+.rd-move-tick path { stroke-width: 2; }
+.rd-move-undo { position: absolute; top: 2px; right: 0; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 16px; border-radius: 22px; background: var(--rd-raised); box-shadow: var(--rd-shadow-raised); white-space: nowrap; }
+.rd-move-undo svg { flex: none; fill: none; stroke-width: 1.5; rotate: -90deg; }
+.rd-move-undo circle:first-child { stroke: var(--rd-line); }
+.rd-move-undo circle:last-child { stroke: var(--rd-ink-2); stroke-linecap: round; stroke-dasharray: 1; animation: rd-move-drain linear both; }
+@keyframes rd-move-drain { to { stroke-dashoffset: 1; } }
+.rd-move-undo:active { scale: 0.97; }
+.rd-move-done, .rd-move-undo { opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity 150ms, translate 200ms var(--rd-out), visibility 0s 150ms, scale 250ms var(--rd-ease), box-shadow 150ms; }
+.rd-move-pay[data-state='yes'] :is(.rd-move-done, .rd-move-undo) { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 60ms, 60ms, 0s, 0s, 0s; }
+.rd .rd-move-pay[data-state='yes'] .rd-move-end > .mc-btn.mc-btn--primary { opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, 0s, 0s, 120ms; }
+
+@media (hover: hover) {
+  .rd-move-face:hover, .rd-move-rows button:hover, .rd-move-back:hover:not(:disabled) { background: var(--rd-hover); }
+  .rd-move-back:hover:not(:disabled) { color: var(--rd-ink); }
+  .rd-move-undo:hover:not(:active) { box-shadow: var(--rd-shadow-raised), 0 6px 14px -6px rgb(var(--rd-shade) / 0.2); }
+}
+.rd-move-rows button:active { background: var(--rd-press); }
+@media (prefers-reduced-motion: reduce) {
+  .rd-move-face > span:first-child { transition: none; }
+  .rd-move-face:active > span:first-child, .rd-move-undo:active { scale: 1; }
+  .rd-move-undo circle:last-child { animation: none; }
+  .rd-move-done, .rd-move-undo { translate: 0 0; }
+}

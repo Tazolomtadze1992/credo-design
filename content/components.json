@@ -1,0 +1,1484 @@
+[
+  {
+    "name": "Button",
+    "title": "Button",
+    "group": "Actions",
+    "summary": "Pill button in three styles: primary (brand gradient), secondary and destructive, at 56, 48 and 40px. Its text style is a separate part, `TextLink`, exported from the same file.",
+    "guidelines": [
+      { "text": "Use one primary per screen for the main action (e.g. შესვლა, გაგრძელება); secondary for the alternative; destructive for delete/cancel-product.", "from": "original" },
+      { "text": "Use `TextLink` for an action written as a link, like “დაგავიწყდა მონაცემები?”.", "from": "original" },
+      { "text": "Full-width primary buttons sit 24px from the screen edge (342px wide in the 390 frame).", "from": "original" },
+      { "text": "Hover = Gradient/5, press = Gradient/1 + Alpha/300 overlay, disabled = Alpha/100 with white label (low contrast in the source — keep it for disabled only).", "from": "original" },
+      { "text": "Set `busy` while the action runs: a spinner covers the label, the button keeps its width, taps are ignored and screen readers still hear the label.", "from": "proposed" },
+      { "text": "A long label wraps onto a second line and the button grows; the three heights are minimums.", "from": "proposed" },
+      { "text": "Labels are in capitals, Georgian ones too.", "from": "user" },
+      { "text": "The button draws them: type the label in normal letters.", "from": "user" },
+      { "text": "`TextLink` stays in normal letters.", "from": "user" }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "values": "`primary | secondary | destructive`"
+      },
+      {
+        "name": "size",
+        "values": "`large | medium | small`"
+      },
+      {
+        "name": "iconStart / iconEnd",
+        "values": "icon name or node"
+      },
+      {
+        "name": "fullWidth",
+        "values": ""
+      },
+      {
+        "name": "busy",
+        "values": "spinner over the label; `aria-busy`"
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      },
+      {
+        "name": "type",
+        "values": "`button | submit | reset`"
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      },
+      {
+        "name": "`TextLink`: size",
+        "values": "`medium | small` (16 / 14px)"
+      },
+      {
+        "name": "`TextLink`: iconStart / iconEnd, disabled, onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "29:135",
+      "source": "Button page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "IconButton",
+    "title": "Icon button",
+    "group": "Actions",
+    "summary": "Circle icon button (Button_Primary_circle, Button_Secondary_Circle) at 56 / 48 / 40px.",
+    "guidelines": [
+      { "text": "Secondary circle buttons are the standard header actions in navigation bars (48px in large/home bars, 40px in the transfer bar).", "from": "original" },
+      { "text": "Always pass `label` for screen readers.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "values": ""
+      },
+      {
+        "name": "label (required)",
+        "values": ""
+      },
+      {
+        "name": "variant",
+        "values": "`primary | secondary`"
+      },
+      {
+        "name": "size",
+        "values": "`large | medium | small`"
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "29:423",
+      "source": "Button page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "Chip",
+    "title": "Chip",
+    "group": "Actions",
+    "summary": "A pill you tap: it filters a list, picks an option or opens a list of choices. 40 or 32px high.",
+    "guidelines": [
+      { "text": "1px Grayscale/100 border on Background/Additional; hover Black/Alpha 4% + Grayscale/200.", "from": "original" },
+      { "text": "Pressed is Black/Alpha 8%.", "from": "proposed" },
+      { "text": "From the screens: a selected chip is filled with Secondary/500 and its text is white.", "from": "proposed" },
+      { "text": "Pass `iconEnd=\"chevron-down\"` when the chip opens a list.", "from": "proposed" },
+      { "text": "A label that can’t be tapped is a Badge, not a Chip.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "size",
+        "values": "`large | small` (40 / 32px)"
+      },
+      {
+        "name": "iconStart / iconEnd",
+        "values": "icon name or node"
+      },
+      {
+        "name": "selected",
+        "values": ""
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "10603:918",
+      "source": "Dropdown & Filters 10603:918"
+    }
+  },
+  {
+    "name": "TextField",
+    "title": "Text field",
+    "group": "Inputs",
+    "summary": "Text input with a floating label (Input_field), and a multiline variant (Text_Field).",
+    "guidelines": [
+      { "text": "States follow the file: default (Background/Main fill, label Alpha/600), typing (Background/Additional + 1px Secondary/500 border, label floats to 12px Alpha/300), filled (Alpha/50), error (Background/System/Negative fill, helper in Negative/500), disabled (Alpha/50, label Alpha/200).", "from": "original" },
+      { "text": "Height 64, radius 16, 24px side padding; helper text 12px sits 4px below.", "from": "original" },
+      { "text": "Optional 20px start/end slots for icons (eye toggle, clear, dropdown arrow).", "from": "original" },
+      { "text": "The end icon becomes a button when `onIconEndClick` is given, for “show password” or “clear”.", "from": "proposed" },
+      { "text": "Give that button a spoken label with `iconEndLabel`.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "values": ""
+      },
+      {
+        "name": "value / defaultValue / onChange(value)",
+        "values": ""
+      },
+      {
+        "name": "helper",
+        "values": ""
+      },
+      {
+        "name": "error",
+        "values": "true or a message"
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      },
+      {
+        "name": "iconStart / iconEnd",
+        "values": ""
+      },
+      {
+        "name": "onIconEndClick",
+        "values": "makes the end icon a button"
+      },
+      {
+        "name": "iconEndLabel",
+        "values": "spoken, default პაროლის ჩვენება"
+      },
+      {
+        "name": "type",
+        "values": ""
+      },
+      {
+        "name": "inputMode",
+        "values": ""
+      },
+      {
+        "name": "multiline + rows",
+        "values": "Text_Field, 164px tall"
+      }
+    ],
+    "figma": {
+      "id": "47:312",
+      "source": "Input page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "CodeInput",
+    "title": "Code input",
+    "group": "Inputs",
+    "summary": "One-time code input: 64×64 cells, radius 16 (OTP_Input).",
+    "guidelines": [
+      { "text": "Default cell Background/Main, focused cell Background/Additional with a Secondary/500 border, filled cell Alpha/100 with a 16px medium digit.", "from": "original" },
+      { "text": "Focus moves forward on entry and back on Backspace.", "from": "original" },
+      { "text": "Use with SMS confirmation; pair with a text button to resend the code.", "from": "original" },
+      { "text": "Pasting a code or filling it from an SMS fills every cell.", "from": "proposed" },
+      { "text": "Helper or error text sits under the cells and is read out with them.", "from": "proposed" },
+      { "text": "Disabled cells borrow Text field’s disabled colours (Alpha/50 fill, Alpha/300 digit).", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "length",
+        "values": "default 4"
+      },
+      {
+        "name": "value / defaultValue / onChange(code)",
+        "values": ""
+      },
+      {
+        "name": "helper",
+        "values": ""
+      },
+      {
+        "name": "error",
+        "values": "true or a message"
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      },
+      {
+        "name": "label",
+        "values": "spoken, default ერთჯერადი კოდი"
+      },
+      {
+        "name": "digitLabel",
+        "values": "spoken, default ციფრი"
+      }
+    ],
+    "figma": {
+      "id": "77:1829",
+      "source": "Input page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "AmountInput",
+    "title": "Amount input",
+    "group": "Inputs",
+    "summary": "Large amount entry for transfers and payments (Transfer_Amount): 48px bold value with a currency suffix and a 1px underline.",
+    "guidelines": [
+      { "text": "Underline Alpha/200, Secondary/500 when focused, Negative/500 on error (the helper turns Negative/500 too).", "from": "original" },
+      { "text": "Label and helper are 14px Alpha/400.", "from": "original" },
+      { "text": "Takes one dot and two decimals; a typed comma becomes the dot.", "from": "proposed" },
+      { "text": "Pasted thousands such as 1,250.00 are read as 1250.00.", "from": "proposed" },
+      { "text": "Disabled: the value, the currency and the underline fade to Alpha/300 and Alpha/100.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "values": "default თანხა"
+      },
+      {
+        "name": "value / defaultValue / onChange(value)",
+        "values": ""
+      },
+      {
+        "name": "currency",
+        "values": "default ₾"
+      },
+      {
+        "name": "helper",
+        "values": ""
+      },
+      {
+        "name": "error",
+        "values": "true or a message"
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "112:1852",
+      "source": "Input page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "SearchField",
+    "title": "Search field",
+    "group": "Inputs",
+    "summary": "Pill search field (Search), 48px tall on Secondary/50.",
+    "guidelines": [
+      { "text": "Hover Secondary/100; placeholder Alpha/300, value Alpha/900; a 20px clear icon appears while typing.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "value / defaultValue / onChange",
+        "values": ""
+      },
+      {
+        "name": "placeholder",
+        "values": ""
+      },
+      {
+        "name": "clearLabel (spoken, default გასუფთავება)",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "56:370",
+      "source": "Search 56:370"
+    }
+  },
+  {
+    "name": "AccountField",
+    "title": "Account field",
+    "group": "Inputs",
+    "summary": "Account picker field (Account_Dropdown, Insurance_Dropdown) on Background/Main.",
+    "guidelines": [
+      { "text": "Tapping it opens the list of accounts; the field itself only shows the choice.", "from": "proposed" },
+      { "text": "Pressed adds an Alpha/50 veil.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "values": ""
+      },
+      {
+        "name": "value {title,iban,amount,media}",
+        "values": ""
+      },
+      {
+        "name": "placeholder",
+        "values": ""
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "978:1930",
+      "source": "Content 978:1930"
+    }
+  },
+  {
+    "name": "Checkbox",
+    "title": "Checkbox",
+    "group": "Selection",
+    "summary": "20px checkbox with label and optional description (Check_Base, Checkbox).",
+    "guidelines": [
+      { "text": "Box radius 6, 2px Grayscale/200 border; hover Secondary/600; checked Secondary/500 fill with a white check; disabled Alpha/100 + Alpha/200; checked-disabled Grayscale/300.", "from": "original" },
+      { "text": "Label 14px Grayscale/900, description 12px Alpha/500, 8px from the box.", "from": "original" },
+      { "text": "Pressed: the border, and the fill when checked, go to Secondary/700.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "label",
+        "values": ""
+      },
+      {
+        "name": "description",
+        "values": ""
+      },
+      {
+        "name": "checked / defaultChecked / onChange(bool)",
+        "values": ""
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "27:708",
+      "source": "Checkbox page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "Radio",
+    "title": "Radio",
+    "group": "Selection",
+    "summary": "20px radio (Radio_Base, Radio Button) with label and description.",
+    "guidelines": [
+      { "text": "2px Grayscale/200 ring; hover Secondary/600; selected Secondary/500 ring with a 12px Secondary/500 dot; disabled Alpha/100 fill; selected-disabled Grayscale/300.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "values": ""
+      },
+      {
+        "name": "value",
+        "values": ""
+      },
+      {
+        "name": "checked",
+        "values": ""
+      },
+      {
+        "name": "onChange(value)",
+        "values": ""
+      },
+      {
+        "name": "label",
+        "values": ""
+      },
+      {
+        "name": "description",
+        "values": ""
+      },
+      {
+        "name": "disabled. Group state is owned by the consumer",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "27:812",
+      "source": "Radio Button page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "Switch",
+    "title": "Switch",
+    "group": "Selection",
+    "summary": "On/off switch, 44×24 (Switch).",
+    "guidelines": [
+      { "text": "Off track Alpha/200, on track Secondary/500, 20px knob in Background/Additional.", "from": "original" },
+      { "text": "Takes effect immediately — use a checkbox when the choice is submitted with a form.", "from": "original" },
+      { "text": "Pressed: the track goes to Alpha/300, or Secondary/700 when on.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "checked / defaultChecked / onChange(bool)",
+        "values": ""
+      },
+      {
+        "name": "label or ariaLabel",
+        "values": ""
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "1738:23225",
+      "source": "Checkbox page of the MyCredo Design System file"
+    }
+  },
+  {
+    "name": "SegmentedControl",
+    "title": "Segmented control",
+    "group": "Selection",
+    "summary": "Switches between two or three views of the same screen (Tab_group, Tab).",
+    "guidelines": [
+      { "text": "Background/Main track with a Background/Secondary 1px ring, padding 6, fully round; the selected tab is a Background/Additional pill.", "from": "original" },
+      { "text": "An 8px Negative/500 dot flags news on a tab.", "from": "original" },
+      { "text": "It is a group of toggle buttons, not tabs: screen readers hear which one is pressed.", "from": "proposed" },
+      { "text": "The segments are 32px high.", "from": "original" },
+      { "text": "They take taps up to 44px.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "values": "strings or {label, dot}"
+      },
+      {
+        "name": "value / defaultValue / onChange(index)",
+        "values": ""
+      },
+      {
+        "name": "label",
+        "values": "spoken, default ხედი"
+      }
+    ],
+    "figma": {
+      "id": "4167:1451",
+      "source": "Content 4167:1451"
+    }
+  },
+  {
+    "name": "Accordion",
+    "title": "Accordion",
+    "group": "Selection",
+    "summary": "Expandable section (Accordion Item).",
+    "guidelines": [
+      { "text": "1px Grayscale/100 border, radius 8, padding 16; 16px medium title with a chevron; body 16px Grayscale/700.", "from": "original" },
+      { "text": "`detail` puts a quieter text after the title, such as the date of a payment.", "from": "proposed" },
+      { "text": "With Key-value rows inside, this is the Schedule recipe.", "from": "user" }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "detail",
+        "values": "text after the title"
+      },
+      {
+        "name": "children",
+        "values": ""
+      },
+      {
+        "name": "open / defaultOpen / onChange(open)",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "10625:1445",
+      "source": "Dropdown & Filters 10625:1445"
+    }
+  },
+  {
+    "name": "SelectCard",
+    "title": "Select card",
+    "group": "Selection",
+    "summary": "A card that is a radio: pick one plan, currency or delivery option (Top_up_Credit_Card, Insurance, Radio Button box).",
+    "guidelines": [
+      { "text": "Background/Additional with a 2px Grayscale/100 border, radius 16, padding 16.", "from": "original" },
+      { "text": "From the screens: selected is a 2px Secondary/500 border on Background/Secondary, with the radio filled.", "from": "proposed" },
+      { "text": "That is the look RadioBox had.", "from": "note" },
+      { "text": "It is a real radio: cards with the same `name` form one group, the arrow keys move between them and the whole card can be tapped.", "from": "proposed" },
+      { "text": "Use it for 2–4 choices where only one can be picked.", "from": "original" },
+      { "text": "To go somewhere, use Option card.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "name / value / checked / onChange(value)",
+        "values": "the same as Radio"
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "description",
+        "values": "12px second line"
+      },
+      {
+        "name": "amount",
+        "values": "16px bold"
+      },
+      {
+        "name": "rows",
+        "values": "[[label, value]], drawn as Key-value rows"
+      },
+      {
+        "name": "radio",
+        "values": "`start | end`: the side the radio sits on"
+      },
+      {
+        "name": "disabled",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "4702:1794",
+      "source": "Content 4702:1794, 2698:1039. Also holds RadioBox 571:1310"
+    }
+  },
+  {
+    "name": "AccountRow",
+    "title": "Account row",
+    "group": "Selection",
+    "summary": "An account or card you can pick, for P2P and transfers (P2P transaction), with its currency lines (Select currency Base).",
+    "guidelines": [
+      { "text": "Selected adds a Secondary/500 border on Background/Secondary (inferred).", "from": "original" },
+      { "text": "Card art is not imported: pass your own `media`.", "from": "original" },
+      { "text": "Currency lines sit under the account: Alpha/50 fill, radius 12, 48px, each a radio.", "from": "original" },
+      { "text": "Flags are not imported: pass `flag`.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "iban",
+        "values": ""
+      },
+      {
+        "name": "amount",
+        "values": ""
+      },
+      {
+        "name": "starred",
+        "values": ""
+      },
+      {
+        "name": "media",
+        "values": ""
+      },
+      {
+        "name": "selected",
+        "values": ""
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      },
+      {
+        "name": "currencies",
+        "values": "[{id, label, amount, flag}]"
+      },
+      {
+        "name": "currency / onCurrencyChange(id)",
+        "values": "the picked line"
+      },
+      {
+        "name": "currenciesLabel",
+        "values": "spoken, default ვალუტა"
+      }
+    ],
+    "figma": {
+      "id": "4028:1221",
+      "source": "Content 4028:1221. Also holds CurrencyOption 4924:1359"
+    }
+  },
+  {
+    "name": "Badge",
+    "title": "Badge",
+    "group": "Feedback",
+    "summary": "A label with a colour: a status, a count, a currency. It can’t be tapped.",
+    "guidelines": [
+      { "text": "Neutral is Alpha/50 with Alpha/900 text.", "from": "original" },
+      { "text": "The four tones use the 10% system backgrounds with 700 text: success (Background/System/Positive + Positive/700), info, warning (Notice) and error (Negative).", "from": "original" },
+      { "text": "`outline` adds a 1px Alpha/50 border and `filled` uses Grayscale/800 with Grayscale/00 text.", "from": "original" },
+      { "text": "`outline` and `filled` are neutral only.", "from": "proposed" },
+      { "text": "Four sizes: large 36px with 16px text, medium 32px with 14px, small 24px with 12px, xsmall 18px with 10px for the corner of a card.", "from": "original" },
+      { "text": "Keep the words: status must read without colour.", "from": "proposed" },
+      { "text": "A badge that can be tapped is a Chip.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "tone",
+        "values": "`neutral | success | warning | error | info`"
+      },
+      {
+        "name": "variant",
+        "values": "`soft | outline | filled`"
+      },
+      {
+        "name": "size",
+        "values": "`large | medium | small | xsmall`"
+      },
+      {
+        "name": "icon",
+        "values": "icon name or node"
+      }
+    ],
+    "figma": {
+      "id": "48:1850",
+      "source": "Badge page of the MyCredo Design System file. Also holds StatusBadge 10191:716, CardStatus 3704:1396"
+    }
+  },
+  {
+    "name": "Message",
+    "title": "Message",
+    "group": "Feedback",
+    "summary": "Tells people something beside the thing it is about: in a box, as a plain line, or as a banner across the top.",
+    "guidelines": [
+      { "text": "`box`: padding 16, radius 16, 2px border, 20px icon, 14px text, in the 50 / 200 / 800 steps of the tone (fills read from the file; borders and text assumed to follow the info variant).", "from": "original" },
+      { "text": "With `tone=\"neutral\"` the box is Background/Main with no border and no icon: a note.", "from": "original" },
+      { "text": "`plain`: icon and one line of text in the 600 step, for a hint under a field.", "from": "original" },
+      { "text": "`banner`: edge to edge, padding 24, in the 300 / 800 steps with a 40px icon disc in the 600 step, a title and a close button.", "from": "original" },
+      { "text": "An error is announced at once (`role=\"alert\"`); the other tones wait their turn.", "from": "proposed" },
+      { "text": "Each tone has its own icon, so colour is never the only signal.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "values": "`box | plain | banner`"
+      },
+      {
+        "name": "tone",
+        "values": "`info | success | warning | error | neutral`"
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "children",
+        "values": ""
+      },
+      {
+        "name": "icon",
+        "values": "replaces the tone’s icon"
+      },
+      {
+        "name": "onClose",
+        "values": "adds a close button"
+      },
+      {
+        "name": "closeLabel",
+        "values": "spoken, default დახურვა"
+      }
+    ],
+    "figma": {
+      "id": "354:1093",
+      "source": "Feedback page of the MyCredo Design System file. Also holds SmallFeedback 356:1854, Disclaimer 4922:1595, Alert 1009:3518"
+    }
+  },
+  {
+    "name": "ResultMark",
+    "title": "Result mark",
+    "group": "Feedback",
+    "summary": "The mark at the top of a result screen (Result, System_feedback): three rings and an icon.",
+    "guidelines": [
+      { "text": "144 / 114 / 72px discs in the 50 / 200 / 500 steps of the tone.", "from": "original" },
+      { "text": "Only the mark: the title and text around it belong to the screen (see the StatusScreen template).", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "tone",
+        "values": "`success | warning | error | info`"
+      },
+      {
+        "name": "icon",
+        "values": "replaces the tone’s icon"
+      }
+    ],
+    "figma": {
+      "id": "360:83",
+      "source": "Feedback 360:83, Content 979:2100"
+    }
+  },
+  {
+    "name": "ProgressBar",
+    "title": "Progress bar",
+    "group": "Feedback",
+    "summary": "3px step progress line (Progress Bar) under the page navigation bar.",
+    "guidelines": [
+      { "text": "Track Alpha/50, fill Positive/500.", "from": "original" },
+      { "text": "Steps come in quarters in the file (1/4 … 4/4).", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "value (0–1)",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "50:1350",
+      "source": "Progress 50:1350"
+    }
+  },
+  {
+    "name": "CarouselDots",
+    "title": "Carousel dots",
+    "group": "Feedback",
+    "summary": "Pager dots for carousels (Carousel dots): 8px dots, 4px apart.",
+    "guidelines": [
+      { "text": "Inactive Secondary/50, active filled with the brand gradient.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "count",
+        "values": ""
+      },
+      {
+        "name": "index",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "375:699",
+      "source": "Slider carousel 375:699"
+    }
+  },
+  {
+    "name": "EmptyState",
+    "title": "Empty state",
+    "group": "Feedback",
+    "summary": "Empty screen state (Empty State): icon disc, title, text, up to two full-width buttons.",
+    "guidelines": [
+      { "text": "Use it when a list or a screen has nothing to show yet, in the place where the content would be.", "from": "proposed" },
+      { "text": "Don’t use it for an error: that is a Message.", "from": "proposed" },
+      { "text": "The title says what is empty in a few words.", "from": "proposed" },
+      { "text": "The text says what will appear here, or how to get started.", "from": "proposed" },
+      { "text": "Leave the text out if it only repeats the title.", "from": "proposed" },
+      { "text": "Give one main action when the person can fix the emptiness from here, such as “გადარიცხვა”.", "from": "proposed" },
+      { "text": "A second action is for a different route, not for “Cancel”.", "from": "proposed" },
+      { "text": "When there is nothing to do, as with a search that found nothing, give no button.", "from": "proposed" },
+      { "text": "Pick an icon that names the missing thing, not a warning sign.", "from": "proposed" },
+      { "text": "It sits in a 56px Alpha/50 disc.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "values": ""
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "children",
+        "values": ""
+      },
+      {
+        "name": "primaryAction {label,onClick}",
+        "values": ""
+      },
+      {
+        "name": "secondaryAction",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "3700:1210",
+      "source": "Content 3700:1210"
+    }
+  },
+  {
+    "name": "PageHeader",
+    "title": "Page header",
+    "group": "Navigation",
+    "summary": "The top of a screen: a large title, a back button with a recipient, or a page title with a step counter and progress.",
+    "guidelines": [
+      { "text": "All are 390 wide with 24px side padding.", "from": "original" },
+      { "text": "Actions are secondary circle buttons (48px in large and page, 40px in the default header).", "from": "original" },
+      { "text": "The default header has a 1px Alpha/50 bottom hairline; the page header ends in a 3px Positive/500 progress bar.", "from": "original" },
+      { "text": "A title takes two lines at most, then it is cut.", "from": "proposed" },
+      { "text": "From the screens: the back arrow is Secondary/500.", "from": "proposed" },
+      { "text": "The greeting header (avatar and “Welcome”) is no longer a variant: it lives with the Home screen as `HomeHeader` in `system/recipes`.", "from": "note" }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "values": "`large | default | page`"
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "subtitle",
+        "values": ""
+      },
+      {
+        "name": "media",
+        "values": ""
+      },
+      {
+        "name": "actions",
+        "values": "[{icon, label, onClick}]"
+      },
+      {
+        "name": "step",
+        "values": ""
+      },
+      {
+        "name": "steps",
+        "values": ""
+      },
+      {
+        "name": "onBack",
+        "values": ""
+      },
+      {
+        "name": "backLabel",
+        "values": "spoken, default უკან"
+      }
+    ],
+    "figma": {
+      "id": "50:1290",
+      "source": "Navigation Bars 50:1186, 50:445, 50:1290, 55:384"
+    }
+  },
+  {
+    "name": "TabBar",
+    "title": "Tab bar",
+    "group": "Navigation",
+    "summary": "Bottom tab bar with 4–5 items (Tabbar, Tabbar_Base).",
+    "guidelines": [
+      { "text": "Background/Additional with a top Alpha/50 hairline; 20px icon over a 10px medium label; active item in Primary/500, inactive Grayscale/600.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "values": "[{icon, label, id}]"
+      },
+      {
+        "name": "value",
+        "values": ""
+      },
+      {
+        "name": "onChange(value)",
+        "values": "the item’s id, or its position"
+      }
+    ],
+    "figma": {
+      "id": "58:422",
+      "source": "Tabbar 58:422"
+    }
+  },
+  {
+    "name": "ListRow",
+    "title": "List row",
+    "group": "Lists & data",
+    "summary": "The row lists are made of (List, List_Item, Chat_List): something at the start, a title with a second line, something at the end, and a divider.",
+    "guidelines": [
+      { "text": "Padding 12px top and bottom, 24px at the sides, 12px between the start and the text.", "from": "original" },
+      { "text": "Title 14px Grayscale/900, description 12px Alpha/400; divider 1px Alpha/50, inset 24px or edge to edge.", "from": "original" },
+      { "text": "A row is never under 44px high, even with a title only.", "from": "proposed" },
+      { "text": "`size=\"large\"` is for a label above its value and for rows with a 48px logo: title 16px medium, label and second line 14px Alpha/400.", "from": "proposed" },
+      { "text": "The medium weight of that title was not read from Figma.", "from": "note" },
+      { "text": "`end` takes one thing or several: an icon, a flag, a Badge, a button.", "from": "proposed" },
+      { "text": "With `onClick` the row is a button: pressed adds Alpha/50.", "from": "proposed" },
+      { "text": "`selected` fills it with Background/Secondary.", "from": "proposed" },
+      { "text": "`fill=\"card\"` is a white box for a single row that goes somewhere.", "from": "original" },
+      { "text": "`fill=\"tint\"` is the muted “add new” row on Secondary/50.", "from": "original" },
+      { "text": "`align=\"top\"` with a 20px green Icon disc makes a checklist.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "description",
+        "values": ""
+      },
+      {
+        "name": "overline",
+        "values": "a label above the title"
+      },
+      {
+        "name": "start",
+        "values": ""
+      },
+      {
+        "name": "end",
+        "values": ""
+      },
+      {
+        "name": "amount",
+        "values": ""
+      },
+      {
+        "name": "amountTone",
+        "values": "`success`"
+      },
+      {
+        "name": "badge",
+        "values": "sits under the text"
+      },
+      {
+        "name": "size",
+        "values": "`medium | large`"
+      },
+      {
+        "name": "align",
+        "values": "`center | top`"
+      },
+      {
+        "name": "fill",
+        "values": "`none | card | tint`"
+      },
+      {
+        "name": "divider",
+        "values": "`inset | full | none`"
+      },
+      {
+        "name": "flush",
+        "values": "no side padding, inside a Card"
+      },
+      {
+        "name": "selected",
+        "values": ""
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "64:1388",
+      "source": "Content 64:1388, 78:1446, 4111:1399. Also holds SmallList 370:649, NewOperationButton 163:4795, CheckListItem 134:3175"
+    }
+  },
+  {
+    "name": "IconDisc",
+    "title": "Icon disc",
+    "group": "Lists & data",
+    "summary": "The round spot that holds an icon, a logo or a count (List_slot). Other components use it for their circles.",
+    "guidelines": [
+      { "text": "A tinted disc is the 10% background of its colour family with the icon in that family’s colour: Secondary/500, Primary/500, and the 600 step of green, blue, amber and red.", "from": "proposed" },
+      { "text": "Neutral is Alpha/50 with a Grayscale/900 icon.", "from": "proposed" },
+      { "text": "A logo or picture sits on Background/Additional with a 1px Alpha/100 ring.", "from": "original" },
+      { "text": "`quiet` is the pale ringed disc of a list row: Secondary/50 with the same ring.", "from": "original" },
+      { "text": "Sizes in use: 20 (checklist), 32 (Tile), 40 (rows), 48 (Option card, logos), 56 (Empty state, Quick action) and 72 (Quick action).", "from": "proposed" },
+      { "text": "The icon is 16px in discs under 32px and 20px otherwise; set `iconSize` for the big ones.", "from": "proposed" },
+      { "text": "For a person, use Avatar.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "values": "icon name or node"
+      },
+      {
+        "name": "src / alt",
+        "values": "a logo or picture instead"
+      },
+      {
+        "name": "label",
+        "values": "a short count instead"
+      },
+      {
+        "name": "size",
+        "values": "px, default 40"
+      },
+      {
+        "name": "iconSize",
+        "values": "px"
+      },
+      {
+        "name": "tint",
+        "values": "`secondary | primary | success | warning | info | error | neutral | quiet`"
+      }
+    ],
+    "figma": {
+      "id": "62:1291",
+      "source": "Content 62:1291"
+    }
+  },
+  {
+    "name": "Avatar",
+    "title": "Avatar",
+    "group": "Lists & data",
+    "summary": "Round avatar (Avatar, 32px master, used at 40–64px) with a photo or initials.",
+    "guidelines": [
+      { "text": "Photos from the file are not imported; without `src` it shows initials on Secondary/100, or a person icon.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "values": ""
+      },
+      {
+        "name": "src",
+        "values": ""
+      },
+      {
+        "name": "size (px)",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "50:970",
+      "source": "Avatars 50:970"
+    }
+  },
+  {
+    "name": "TransactionRow",
+    "title": "Transaction row",
+    "group": "Lists & data",
+    "summary": "One line of the transaction history (Transaction): money out, money in, and what state it is in.",
+    "guidelines": [
+      { "text": "Money out is Grayscale/900 with a minus.", "from": "original" },
+      { "text": "Money in is Positive/600.", "from": "original" },
+      { "text": "It also gets a plus, so colour is not the only sign, and screen readers hear “შემოსული” or “გასული” before the amount.", "from": "proposed" },
+      { "text": "A blocked transaction shows a small outlined badge with an icon in place of the meta line.", "from": "original" },
+      { "text": "Pending and failed ones show the same badge.", "from": "proposed" },
+      { "text": "Figma was not read for separate looks.", "from": "note" }
+    ],
+    "props": [
+      {
+        "name": "direction",
+        "values": "`out | in`"
+      },
+      {
+        "name": "status",
+        "values": "`done | pending | failed | blocked`"
+      },
+      {
+        "name": "statusLabel",
+        "values": "replaces the status’s own words"
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "amount",
+        "values": ""
+      },
+      {
+        "name": "currency",
+        "values": "default ₾"
+      },
+      {
+        "name": "meta",
+        "values": ""
+      },
+      {
+        "name": "icon",
+        "values": ""
+      },
+      {
+        "name": "logo",
+        "values": "image address"
+      },
+      {
+        "name": "inLabel / outLabel",
+        "values": "spoken, default შემოსული / გასული"
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "64:1579",
+      "source": "Content 64:1579"
+    }
+  },
+  {
+    "name": "KeyValueRows",
+    "title": "Key-value rows",
+    "group": "Lists & data",
+    "summary": "Label and value lines for receipts, schedules and details (List_Text).",
+    "guidelines": [
+      { "text": "Label 14px Grayscale/700, value 14px medium Grayscale/900.", "from": "original" },
+      { "text": "A 1px Alpha/50 rule separates the rows.", "from": "original" },
+      { "text": "Give it all the rows: it draws the rule between them, 12px above and below, so no row needs to know whether it is first or last.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "rows",
+        "values": "[[label, value]]"
+      }
+    ],
+    "figma": {
+      "id": "980:2183",
+      "source": "Content 980:2183"
+    }
+  },
+  {
+    "name": "Divider",
+    "title": "Divider",
+    "group": "Lists & data",
+    "summary": "Hairline divider, optionally with centred text (Divider).",
+    "guidelines": [],
+    "props": [
+      {
+        "name": "label",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "3748:1311",
+      "source": "Content 3748:1311"
+    }
+  },
+  {
+    "name": "AccountCard",
+    "title": "Account card",
+    "group": "Banking blocks",
+    "summary": "Account balance card (Card): name, status, balance, card number, currency chips.",
+    "guidelines": [
+      { "text": "Secondary/100 with a 1px Alpha/100 border, radius 16, 136px tall; balance 20px bold.", "from": "original" },
+      { "text": "From the screens: `surface=\"dark\"` puts the card on the dark gradient (Gradient/2) with white text, for a card with a status label and a number line.", "from": "proposed" },
+      { "text": "With `onClick` the whole card is a button.", "from": "proposed" },
+      { "text": "Pass a Badge as `status`; the corner size is `xsmall`.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "values": ""
+      },
+      {
+        "name": "starred",
+        "values": ""
+      },
+      {
+        "name": "status",
+        "values": "a Badge"
+      },
+      {
+        "name": "balance",
+        "values": ""
+      },
+      {
+        "name": "number",
+        "values": "card number line, already masked"
+      },
+      {
+        "name": "currencies",
+        "values": ""
+      },
+      {
+        "name": "surface",
+        "values": "`tint | dark`"
+      },
+      {
+        "name": "onClick",
+        "values": "makes the card a button"
+      }
+    ],
+    "figma": {
+      "id": "3704:2046",
+      "source": "Content 3704:2046"
+    }
+  },
+  {
+    "name": "OptionCard",
+    "title": "Option card",
+    "group": "Banking blocks",
+    "summary": "A card that goes somewhere: a product category or a service (Categories_Horizontal, Phone_service).",
+    "guidelines": [
+      { "text": "Radius 16, padding 16, a 48px Icon disc, a chevron, optional rate pills and a footnote.", "from": "original" },
+      { "text": "The card is filled with the palest step of its tint (Secondary/50 by default) and the disc and pills use the 10% background of the same colour.", "from": "proposed" },
+      { "text": "Five tints from the real screens: secondary, primary (coral), success (green), info (light blue) and warning (amber).", "from": "proposed" },
+      { "text": "To pick one of several, use Select card.", "from": "proposed" },
+      { "text": "The vertical card is now a large Tile.", "from": "note" }
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "values": ""
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "description",
+        "values": ""
+      },
+      {
+        "name": "rates",
+        "values": ""
+      },
+      {
+        "name": "note",
+        "values": ""
+      },
+      {
+        "name": "tint",
+        "values": "`secondary | primary | success | warning | info`"
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "3796:1867",
+      "source": "Content 3796:1867, 990:2888, 985:2577"
+    }
+  },
+  {
+    "name": "QuickAction",
+    "title": "Quick action",
+    "group": "Banking blocks",
+    "summary": "A circle with a label under it: a shortcut, a person, or “add” (Shortcut, Favurite_Item, Contact_List_Vertical).",
+    "guidelines": [
+      { "text": "`kind=\"action\"` is an icon in an Icon disc;", "from": "proposed" },
+      { "text": "`kind=\"person\"` is an Avatar with a photo or initials;", "from": "proposed" },
+      { "text": "`kind=\"add\"` is a plus in a dashed ring.", "from": "proposed" },
+      { "text": "The circle is 56, 64 or 72px and the piece is 24px wider than its circle, so the label has room.", "from": "proposed" },
+      { "text": "Label 12px medium; a person’s name is cut with an ellipsis.", "from": "original" },
+      { "text": "`surface` says what it sits on.", "from": "proposed" },
+      { "text": "`brand`: the brand gradient, with a White/Alpha 4% disc and white icon and label.", "from": "original" },
+      { "text": "`picture`, from the screens: a dark picture, with a White/Alpha 64% disc and a Secondary/500 icon.", "from": "proposed" },
+      { "text": "`page`: a Background/Secondary disc and dark text.", "from": "proposed" },
+      { "text": "`detail` is a second line, such as a bank;", "from": "original" },
+      { "text": "`detailTone=\"error\"` draws it in Negative/600 for an amount due.", "from": "original" },
+      { "text": "`starred` pins a 16px star on Notice/100 to the corner.", "from": "original" }
+    ],
+    "props": [
+      {
+        "name": "kind",
+        "values": "`action | person | add`"
+      },
+      {
+        "name": "label",
+        "values": ""
+      },
+      {
+        "name": "detail",
+        "values": "second line"
+      },
+      {
+        "name": "detailTone",
+        "values": "`neutral | error`"
+      },
+      {
+        "name": "icon",
+        "values": ""
+      },
+      {
+        "name": "photo",
+        "values": "image address, for a person"
+      },
+      {
+        "name": "size",
+        "values": "`56 | 64 | 72`"
+      },
+      {
+        "name": "surface",
+        "values": "`page | brand | picture`"
+      },
+      {
+        "name": "starred",
+        "values": ""
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "59:1758",
+      "source": "Content 59:1758. Also holds FavouriteItem 971:1291, ContactVertical 81:1562"
+    }
+  },
+  {
+    "name": "Tile",
+    "title": "Tile",
+    "group": "Banking blocks",
+    "summary": "A box with an icon on top and one or two lines under it: an operation, a saved template, a product (Opertion_Item, Template, Categories_Vertical).",
+    "guidelines": [
+      { "text": "Small: padding 12, radius 12, at least 96px high, a 32px Icon disc and 12px medium text.", "from": "original" },
+      { "text": "Large: padding 16, radius 16, a 48px disc and 14px text.", "from": "original" },
+      { "text": "A tile fills the column it is in: the grid sets the width (114px in the 3-column grid, 165px in the 2-column one).", "from": "proposed" },
+      { "text": "The tile is filled with the palest step of its tint and the disc uses the 10% background of the same colour.", "from": "proposed" },
+      { "text": "Five tints from the real screens: secondary, primary (coral), success (green), info (light blue) and warning (amber).", "from": "proposed" },
+      { "text": "`badge` puts a word such as “New” in the corner on Primary/500.", "from": "proposed" },
+      { "text": "`unread` puts a red dot there.", "from": "original" },
+      { "text": "`count` shows a number in the disc in place of the icon.", "from": "original" },
+      { "text": "What the count and the dot meant on the old Template was never established.", "from": "note" }
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "values": ""
+      },
+      {
+        "name": "count",
+        "values": "a number in the disc"
+      },
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "description",
+        "values": "second line"
+      },
+      {
+        "name": "size",
+        "values": "`small | large`"
+      },
+      {
+        "name": "tint",
+        "values": "`secondary | primary | success | warning | info`"
+      },
+      {
+        "name": "badge",
+        "values": ""
+      },
+      {
+        "name": "unread",
+        "values": ""
+      },
+      {
+        "name": "unreadLabel",
+        "values": "spoken, default ახალი"
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      }
+    ],
+    "figma": {
+      "id": "2785:3128",
+      "source": "Content 2785:3128. Also holds Template 99:2094"
+    }
+  },
+  {
+    "name": "Card",
+    "title": "Card",
+    "group": "Banking blocks",
+    "summary": "The base card: a rounded box other content sits on (Widget: Exchange, Orders, Contact, Locations, Personal banker, Loan calculator).",
+    "guidelines": [
+      { "text": "Background/Additional, radius 16, padding 24; an optional 12px medium Alpha/500 title over free content.", "from": "original" },
+      { "text": "Padding can be 16 too.", "from": "proposed" },
+      { "text": "On a white page add `outlined` for a 1px Alpha/100 border.", "from": "proposed" },
+      { "text": "`tint` fills it with the palest step of a colour family.", "from": "proposed" },
+      { "text": "Use it for a group of content that belongs together.", "from": "proposed" },
+      { "text": "For something tappable use Option card, Select card or Tile.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "title",
+        "values": ""
+      },
+      {
+        "name": "children",
+        "values": ""
+      },
+      {
+        "name": "tint",
+        "values": "`secondary | primary | success | warning | info`"
+      },
+      {
+        "name": "outlined",
+        "values": ""
+      },
+      {
+        "name": "padding",
+        "values": "`large | small` (24 / 16px)"
+      }
+    ],
+    "figma": {
+      "id": "110:1802",
+      "source": "Content 110:1802"
+    }
+  },
+  {
+    "name": "UploadSlot",
+    "title": "Upload slot",
+    "group": "Banking blocks",
+    "summary": "Where a document or photo is uploaded (Image Upload): empty, loading, failed, uploaded.",
+    "guidelines": [
+      { "text": "Default: Background/Main with a Secondary/600 outline and a 14px bold Secondary/500 label (the outline is drawn dashed here).", "from": "original" },
+      { "text": "Loading turns the plus into a spinner and ignores taps.", "from": "proposed" },
+      { "text": "The uploaded look is inferred.", "from": "original" },
+      { "text": "A failed upload borrows Text field’s error colours, a Negative/500 outline and an error icon on Background/System/Negative, and says what to do.", "from": "proposed" },
+      { "text": "Tapping it tries again.", "from": "proposed" },
+      { "text": "With `onDelete`, an uploaded file gets a delete button with its own 44px tap area.", "from": "proposed" }
+    ],
+    "props": [
+      {
+        "name": "state",
+        "values": "`default | loading | error | uploaded`"
+      },
+      {
+        "name": "label",
+        "values": ""
+      },
+      {
+        "name": "loadingLabel",
+        "values": ""
+      },
+      {
+        "name": "errorLabel",
+        "values": "default ვერ აიტვირთა. სცადეთ თავიდან"
+      },
+      {
+        "name": "fileName",
+        "values": ""
+      },
+      {
+        "name": "onClick",
+        "values": ""
+      },
+      {
+        "name": "onDelete",
+        "values": "adds a delete button"
+      },
+      {
+        "name": "deleteLabel",
+        "values": "spoken, default წაშლა"
+      }
+    ],
+    "figma": {
+      "id": "3704:3121",
+      "source": "Content 3704:3121"
+    }
+  }
+]

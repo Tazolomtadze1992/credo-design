@@ -1,0 +1,42 @@
+[
+  {
+    "name": "radius-xs",
+    "value": "4px",
+    "usage": "Digits/Radius/xs."
+  },
+  {
+    "name": "radius-sm",
+    "value": "8px",
+    "usage": "Digits/Radius/sm."
+  },
+  {
+    "name": "radius-md",
+    "value": "12px",
+    "usage": "Digits/Radius/md."
+  },
+  {
+    "name": "radius-lg",
+    "value": "16px",
+    "usage": "Digits/Radius/lg — inputs, OTP cells, radio boxes, inline feedback, cards."
+  },
+  {
+    "name": "radius-xl",
+    "value": "24px",
+    "usage": "Digits/Radius/xl — sheets, large cards."
+  },
+  {
+    "name": "radius-button",
+    "value": "32px",
+    "usage": "Buttons and badges use a 32px corner in the file (fully rounded at 56/48/40px heights). Not a variable in Figma."
+  },
+  {
+    "name": "radius-control",
+    "value": "6px",
+    "usage": "Checkbox box corner (literal in the file)."
+  },
+  {
+    "name": "radius-full",
+    "value": "999px",
+    "usage": "Switch, radio, tab group, avatars."
+  }
+]

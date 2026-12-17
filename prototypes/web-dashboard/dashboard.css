@@ -1,0 +1,128 @@
+/* The web bank's dashboard, copied from mycredo.ge on 17 Dec 2026 at 1728px wide. Sizes are the live page's own.
+   Colours are our tokens: the live page uses the same values. */
+
+.wd { --wd-side: 65px; min-height: 100vh; background: var(--bg-main); color: var(--gray-900); font: 400 16px/24px var(--font-sans); letter-spacing: 0; }
+.wd.is-pinned, .wd:has(.wd-side:hover), .wd:has(.wd-side :focus-visible) { --wd-side: 224px; }
+.wd button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: 0; text-align: left; cursor: pointer; }
+.wd h1, .wd h2, .wd h3, .wd ul { display: block; margin: 0; padding: 0; letter-spacing: 0; list-style: none; }
+.wd svg, .wd img { display: block; flex: none; }
+html:has(.wd)::-webkit-scrollbar { width: 5px; height: 5px; }
+html:has(.wd)::-webkit-scrollbar-thumb { border-radius: 4px 0 0 4px; background: var(--primary-500); }
+
+/* Header */
+.wd-header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 0 12px; border-bottom: 1px solid var(--alpha-100); background: var(--bg-additional); }
+.wd-header__start { display: flex; align-items: center; gap: 12px; }
+.wd .wd-apps { display: grid; place-items: center; width: 40px; height: 40px; color: var(--secondary-500); }
+.wd-header__end { display: flex; align-items: center; gap: 24px; color: var(--alpha-600); }
+.wd-lang { position: relative; }
+.wd .wd-lang__button { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; line-height: 20px; }
+.wd-lang__menu { position: absolute; top: 36px; right: 0; width: 280px; overflow: hidden; border-radius: 12px; background: var(--bg-additional); box-shadow: 0 1px 4px #0000001a; }
+.wd-lang__menu li + li { border-top: 1px solid var(--alpha-100); }
+.wd .wd-lang__menu button { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 24px; color: var(--alpha-700); font-weight: 500; line-height: 20px; }
+.wd .wd-lang__menu button:hover { background: var(--alpha-50); }
+.wd-lang__menu svg { margin-left: auto; color: var(--secondary-500); }
+
+/* Sidebar: 65px of icons, 224px with labels while the pointer is over it or the grid button has pinned it */
+.wd-side { position: fixed; z-index: 2; inset: 32px auto 0 0; display: flex; flex-direction: column; justify-content: space-between; width: var(--wd-side); padding: 90px 12px 12px; overflow: hidden; border-right: 1px solid var(--alpha-100); background: var(--bg-additional); transition: width 0.3s ease-in-out; }
+.wd .wd-side__item { display: flex; align-items: center; width: 100%; height: 40px; margin-bottom: 8px; padding: 8px; border-radius: 12px; color: var(--secondary-500); transition: background 0.3s; }
+.wd .wd-side__item:hover, .wd .wd-side__item.is-on { background: var(--negative-100); }
+.wd .wd-side__item.is-person { cursor: default; }
+.wd .wd-side__item.is-person:hover { background: none; }
+.wd .wd-side__item.is-on, .wd .wd-side__item.is-exit { color: var(--primary-500); }
+.wd-side__item span { margin-left: 8px; font-size: 14px; line-height: 20px; white-space: nowrap; transform: scale(0.9); opacity: 0; transition: opacity 0.3s; }
+.wd.is-pinned .wd-side__item span, .wd-side:hover .wd-side__item span, .wd-side:has(:focus-visible) .wd-side__item span { opacity: 1; }
+.wd-side__foot { display: flex; flex-direction: column; gap: 8px; }
+.wd-side .mc-divider-line { width: 100%; }
+.wd .mc-divider-line { height: 0; margin: 0; border: 0; border-top: 1px solid var(--alpha-100); background: none; }
+
+/* Page: two equal columns under the blue bar */
+.wd-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 24px; margin-left: var(--wd-side); padding: 102px 36px 96px; transition: margin-left 0.3s ease-in-out; }
+.wd-column { display: flex; flex-direction: column; gap: 24px; }
+.wd-card { padding: 24px 24px 16px; overflow-x: auto; border-radius: 16px; background: var(--bg-additional); }
+.wd-card__head { display: flex; justify-content: space-between; height: 40px; }
+.wd .wd-card__head h2 { color: var(--alpha-900); font-size: 20px; font-weight: 700; line-height: 28px; white-space: nowrap; }
+.wd .wd-all { align-self: flex-start; color: var(--secondary-500); font-weight: 500; }
+.wd-disc { display: grid; flex: none; place-items: center; width: 48px; height: 48px; border: 1px solid var(--alpha-50); border-radius: 50%; background: var(--secondary-50); color: var(--secondary-500); }
+
+/* My money */
+.wd-money { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; height: 174px; padding: 24px; border-radius: 16px; background: linear-gradient(210deg, #2c6098, #1c416a 50%, #2f344f 80%, #0d152c); color: #fff; }
+.wd .wd-money h1 { color: #fffffff5; font-size: 16px; font-weight: 700; line-height: 20px; }
+.wd-money__total { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
+.wd-money__total strong { font-size: 32px; font-weight: 700; line-height: 40px; }
+.wd .wd-money ul { display: flex; gap: 4px; }
+.wd-money li { padding: 6px 12px; border: 1px solid #ffffff1a; border-radius: 999px; background: #ffffff1a; font-size: 14px; font-weight: 500; line-height: 20px; }
+.wd-money__actions { display: flex; align-items: flex-start; gap: 16px; }
+.wd .wd-money__actions button { display: flex; flex-direction: column; align-items: center; gap: 8px; width: min-content; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; }
+.wd-money__actions span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #f4f8f9; color: #1e6e91; }
+
+/* Accounts */
+.wd .wd-account { display: flex; align-items: center; gap: 16px; width: 100%; padding: 12px 0; color: var(--alpha-900); }
+.wd-account img { border-radius: 8px; }
+.wd-account__text { display: grid; gap: 4px; flex: 1; font-size: 14px; line-height: 18px; }
+.wd-account__chips { display: flex; gap: 8px; }
+.wd-account__chips span { padding: 6px 12px; border: 1px solid var(--alpha-100); border-radius: 999px; background: var(--alpha-100); font-size: 12px; font-weight: 500; line-height: 16px; }
+.wd-account strong { font-weight: 700; line-height: 20px; }
+
+/* Loyalty */
+.wd .wd-eye { height: 52px; margin-top: -12px; color: var(--secondary-500); }
+.wd-points { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 22px 24px; border: 1px solid var(--secondary-100); border-radius: 16px; background: var(--secondary-50); }
+.wd-points__name { color: var(--alpha-900); font-weight: 500; line-height: 20px; }
+.wd-points__value { display: grid; grid-template-columns: auto auto; align-items: center; gap: 8px; margin-left: auto; }
+.wd-points__value b { color: var(--positive-500); font-size: 20px; font-weight: 400; line-height: 28px; }
+.wd-points__value.is-hidden b { padding-top: 8px; font-size: 16px; line-height: 24px; }
+.wd-points__value small { color: var(--gray-600); font-size: 12px; line-height: 16px; text-align: right; }
+
+/* Transactions */
+.wd-day { margin-top: 24px; }
+.wd .wd-day h3 { color: var(--gray-600); font-size: 14px; font-weight: 500; line-height: 16px; }
+.wd .wd-tx { display: flex; align-items: center; gap: 16px; width: 100%; padding: 12px 0; }
+.wd .wd-tx + .wd-tx { border-top: 1px solid var(--alpha-100); }
+.wd-tx__text { display: grid; gap: 8px; flex: 1; }
+.wd-tx__line { display: flex; justify-content: space-between; gap: 8px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.wd-tx__title { overflow: hidden; text-overflow: ellipsis; }
+.wd-tx__amount.is-in { color: var(--positive-600); }
+.wd-tx__amount { flex: none; }
+.wd-tx__meta { display: flex; align-items: center; gap: 4px; color: var(--alpha-400); font-size: 14px; line-height: 18px; }
+.wd-tx__meta i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.wd-more { padding: 24px; }
+/* Where the web differs: 4px lower than our large button, and a darker blue tint */
+.wd .wd-more .mc-btn { min-height: 52px; background: var(--bg-secondary); color: var(--secondary-500); text-align: center; font-weight: 700; line-height: 20px; }
+.wd .wd-more .mc-btn:hover { background: var(--secondary-100); }
+.wd .wd-more .mc-btn:active { background: var(--secondary-200); }
+
+/* News */
+.wd-news { display: flex; gap: 16px; padding-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
+.wd .wd-news__item { flex: none; padding: 2px; border: 2px solid var(--primary-500); border-radius: 16px; }
+.wd-news__cover { position: relative; display: block; width: 150px; height: 210px; overflow: hidden; border-radius: 16px; }
+.wd-news__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.wd-news__item:hover img { transform: scale(1.1); }
+.wd-news__cover span { position: absolute; inset: auto 12px 12px; color: #fff; font-size: 12px; font-weight: 500; line-height: 18px; }
+.wd-news__nav { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; }
+.wd-news__nav svg { width: 24px; height: 44px; fill: none; stroke: var(--alpha-500); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wd .wd-news__nav button:disabled { cursor: not-allowed; }
+.wd-news__dots { display: flex; gap: 8px; }
+.wd-news__dots i { width: 10px; height: 10px; border-radius: 999px; background: var(--primary-200); transition: width 0.3s, background 0.3s; }
+.wd-news__dots i.is-on { width: 32px; background: var(--primary-500); }
+
+/* Templates */
+.wd-templates { display: flex; align-items: flex-start; gap: 24px; }
+.wd .wd-templates button { display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 14px; line-height: 18px; }
+.wd .wd-templates .is-person { width: 75px; }
+.wd-templates .is-person > span:last-child { width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Rates */
+.wd-rates { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.wd .wd-rates th { width: 15.2%; padding: 0; border: 0; background: none; color: var(--alpha-900); font-size: 16px; font-weight: 500; line-height: 20px; text-align: left; }
+.wd .wd-rates th:first-child { width: 35.57%; }
+.wd .wd-rates th:nth-child(2) { width: 34.03%; }
+.wd .wd-rates td { padding: 12px 0; vertical-align: middle; border-bottom: 1px solid var(--alpha-100); font-size: 14px; font-weight: 500; line-height: 20px; }
+.wd-rates td span { display: flex; align-items: center; gap: 16px; color: var(--alpha-600); }
+
+/* Under 1280px the live page is one column without the sidebar. Only checked roughly: this copy is for desktop. */
+@media (max-width: 1279px) {
+  .wd-side { display: none; }
+  .wd-main { grid-template-columns: minmax(0, 1fr); margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd * { transition: none; }
+}

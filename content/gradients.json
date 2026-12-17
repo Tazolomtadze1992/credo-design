@@ -1,0 +1,35 @@
+{
+  "note": "Figma paint styles (Gradient/*, cardbg*). cardbg1 adds 10% white. Primary button press = gradient-1 + 30% black.",
+  "styles": [
+    {
+      "name": "gradient-1",
+      "value": "linear-gradient(223deg, #1e6e91 -142%, #fc6250 108%)",
+      "usage": "Gradient/1 — the brand blue→orange gradient. Primary button default fill (and primary circle button)."
+    },
+    {
+      "name": "gradient-5",
+      "value": "linear-gradient(59deg, #1e6e91 -25%, #fc6250 82%)",
+      "usage": "Gradient/5 — primary button hover."
+    },
+    {
+      "name": "gradient-4",
+      "value": "linear-gradient(190deg, #1e6e91 -139%, #fc6250 216%)",
+      "usage": "Gradient/4 = cardbg2 — brand gradient for cards and banners."
+    },
+    {
+      "name": "gradient-2",
+      "value": "linear-gradient(135deg, #293d4d -8%, #171c1e 55%, #41231d 134%)",
+      "usage": "Gradient/2 = cardbg1 — dark premium card (navy → near-black → brown)."
+    },
+    {
+      "name": "gradient-3",
+      "value": "linear-gradient(193deg, #72b6d6 -47%, #ceb08e 114%)",
+      "usage": "Gradient/3 — light blue → sand."
+    },
+    {
+      "name": "gradient-card-3",
+      "value": "linear-gradient(193deg, #72b6d6 -47%, #997e7e 114%)",
+      "usage": "Cardbg3 — light blue → dusty rose card."
+    }
+  ]
+}

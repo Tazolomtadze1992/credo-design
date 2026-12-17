@@ -1,0 +1,311 @@
+/* MyCredo tokens, as they are in the Figma library. Values also live in content/*.json; tests/tokens.test.mjs keeps both in step.
+   One set of values: the Credo app has no dark mode (17 Dec 2026). */
+
+:root {
+  /* Primary: brand orange */
+  --primary-50: #fff7f6;
+  --primary-100: #ffefed;
+  --primary-200: #fee0dc;
+  --primary-300: #fed0ca;
+  --primary-400: #fdb0a7;
+  --primary-500: #fc6250;
+  --primary-600: #e35848;
+  --primary-700: #ca4e40;
+  --primary-800: #973b30;
+  --primary-900: #652720;
+
+  /* Secondary: brand blue */
+  --secondary-50: #f4f8f9;
+  --secondary-100: #e8f0f4;
+  --secondary-200: #d2e2e9;
+  --secondary-300: #bbd3de;
+  --secondary-400: #8eb6c8;
+  --secondary-500: #1e6e91;
+  --secondary-600: #1b6382;
+  --secondary-700: #185874;
+  --secondary-800: #124257;
+  --secondary-900: #0c2c3a;
+
+  /* Surfaces and tints */
+  --bg-main: #f6f9fb;
+  --bg-additional: #ffffff;
+  --bg-primary: #fc62501a;
+  --bg-secondary: #1e6e911a;
+  --bg-positive: #80cb7b1a;
+  --bg-informative: #32ade61a;
+  --bg-notice: #ffb9001a;
+  --bg-negative: #e53e331a;
+
+  /* Gray (flips in dark) */
+  --gray-00: #ffffff;
+  --gray-100: #e6e6e6;
+  --gray-200: #cccccc;
+  --gray-300: #b3b3b3;
+  --gray-400: #999999;
+  --gray-500: #808080;
+  --gray-600: #666666;
+  --gray-700: #4d4d4d;
+  --gray-800: #333333;
+  --gray-900: #000000;
+
+  /* Alpha: overlays (flip in dark) */
+  --alpha-50: #0000000a;
+  --alpha-100: #00000014;
+  --alpha-200: #00000029;
+  --alpha-300: #0000004d;
+  --alpha-400: #00000066;
+  --alpha-500: #00000080;
+  --alpha-600: #00000099;
+  --alpha-700: #000000b2;
+  --alpha-800: #000000cc;
+  --alpha-900: #000000e5;
+
+  /* White and black (flip with the theme) */
+  --white: #ffffff;
+  --white-a0: #ffffff00;
+  --white-a4: #ffffff0a;
+  --white-a8: #ffffff14;
+  --white-a64: #ffffffa3;
+  --white-a96: #fffffff5;
+  --black: #000000;
+  --black-a4: #0000000a;
+  --black-a8: #00000014;
+  --black-a64: #000000a3;
+
+  /* Positive: success */
+  --positive-50: #f9fcf8;
+  --positive-100: #f2faf2;
+  --positive-200: #f2faf2;
+  --positive-300: #d9efd7;
+  --positive-400: #bfe5bd;
+  --positive-500: #80cb7b;
+  --positive-600: #73b76f;
+  --positive-700: #66a262;
+  --positive-800: #4d7a4a;
+  --positive-900: #335131;
+
+  /* Informative: info */
+  --informative-50: #f5fbfe;
+  --informative-100: #eaf7fc;
+  --informative-200: #d6effa;
+  --informative-300: #c1e6f7;
+  --informative-400: #98d6f3;
+  --informative-500: #32ade6;
+  --informative-600: #2d9ccf;
+  --informative-700: #288ab8;
+  --informative-800: #1e688a;
+  --informative-900: #14455c;
+
+  /* Notice: warnings */
+  --notice-50: #fffbf2;
+  --notice-100: #fff8e5;
+  --notice-200: #fff1cc;
+  --notice-300: #ffeab2;
+  --notice-400: #ffdc80;
+  --notice-500: #ffb900;
+  --notice-600: #e5a600;
+  --notice-700: #cc9400;
+  --notice-800: #996f00;
+  --notice-900: #664a00;
+
+  /* Negative: errors */
+  --negative-50: #fff6f5;
+  --negative-100: #ffeceb;
+  --negative-200: #ffdad7;
+  --negative-300: #ffc7c4;
+  --negative-400: #ffa29c;
+  --negative-500: #ff4539;
+  --negative-600: #e53e33;
+  --negative-700: #cc372e;
+  --negative-800: #992922;
+  --negative-900: #661c17;
+}
+
+:root {
+  /* Primitives: raw values, reference only */
+  --p-white-100: #ffffff;
+  --p-white-96: #fffffff5;
+  --p-white-80: #ffffffcc;
+  --p-white-64: #ffffffa3;
+  --p-white-48: #ffffff7a;
+  --p-white-32: #ffffff52;
+  --p-white-16: #ffffff29;
+  --p-white-08: #ffffff14;
+  --p-white-04: #ffffff0a;
+  --p-white-00: #ffffff00;
+  --p-black-100: #000000;
+  --p-black-96: #000000f5;
+  --p-black-80: #000000cc;
+  --p-black-64: #000000a3;
+  --p-black-48: #0000007a;
+  --p-black-32: #00000052;
+  --p-black-16: #00000029;
+  --p-black-08: #00000014;
+  --p-black-04: #0000000a;
+  --p-black-00: #00000000;
+  --p-orange-50: #fffbfa;
+  --p-orange-100: #ffe9e6;
+  --p-orange-200: #fed2cd;
+  --p-orange-300: #feaea4;
+  --p-orange-400: #fd8173;
+  --p-orange-500: #fc6250;
+  --p-orange-600: #d44511;
+  --p-orange-700: #9d320b;
+  --p-orange-800: #6e2308;
+  --p-orange-900: #3e1404;
+  --p-orange-04: #fc62500a;
+  --p-orange-08: #fc625014;
+  --p-orange-16: #fc625029;
+  --p-orange-32: #fc625052;
+  --p-orange-48: #fc62507a;
+  --p-blue-50: #f7fbfd;
+  --p-blue-100: #e7f3f9;
+  --p-blue-200: #b5dbed;
+  --p-blue-300: #90c9e4;
+  --p-blue-400: #67b5da;
+  --p-blue-500: #469bc3;
+  --p-blue-600: #2587b1;
+  --p-blue-700: #1e6e91;
+  --p-blue-800: #154d65;
+  --p-blue-900: #0e3344;
+  --p-blue-04: #469bc30a;
+  --p-blue-08: #469bc314;
+  --p-blue-16: #469bc329;
+  --p-blue-32: #469bc352;
+  --p-blue-64: #469bc3a3;
+  --p-green-50: #f8fcf8;
+  --p-green-100: #e3f3e2;
+  --p-green-200: #bfe5bd;
+  --p-green-300: #a3daa0;
+  --p-green-400: #80cb7b;
+  --p-green-500: #60bf5a;
+  --p-green-600: #479442;
+  --p-green-700: #31762d;
+  --p-green-800: #255922;
+  --p-green-900: #193b17;
+  --p-green-04: #60bf5a0a;
+  --p-green-08: #60bf5a14;
+  --p-green-16: #60bf5a29;
+  --p-green-32: #60bf5a52;
+  --p-green-64: #60bf5aa3;
+  --p-yellow-50: #fefcf5;
+  --p-yellow-100: #fdf4d9;
+  --p-yellow-200: #fae7ae;
+  --p-yellow-300: #f7d87e;
+  --p-yellow-400: #fac947;
+  --p-yellow-500: #ffb900;
+  --p-yellow-600: #c69106;
+  --p-yellow-700: #9b7208;
+  --p-yellow-800: #705206;
+  --p-yellow-900: #493604;
+  --p-yellow-04: #ffb9000a;
+  --p-yellow-08: #ffb90014;
+  --p-yellow-16: #ffb90029;
+  --p-yellow-32: #ffb90052;
+  --p-yellow-64: #ffb900a3;
+  --p-cyan-50: #f6fbfe;
+  --p-cyan-100: #daf0fb;
+  --p-cyan-200: #b2e0f6;
+  --p-cyan-300: #84cef0;
+  --p-cyan-400: #60bfec;
+  --p-cyan-500: #32ade6;
+  --p-cyan-600: #1890c8;
+  --p-cyan-700: #136f9b;
+  --p-cyan-800: #0d4e6d;
+  --p-cyan-900: #082e40;
+  --p-cyan-04: #32ade60a;
+  --p-cyan-08: #32ade614;
+  --p-cyan-16: #32ade629;
+  --p-cyan-32: #32ade652;
+  --p-cyan-63: #32ade6a3;
+  --p-red-50: #fff6f5;
+  --p-red-100: #fed9d7;
+  --p-red-200: #fdaaa5;
+  --p-red-300: #fc7b73;
+  --p-red-400: #fb483d;
+  --p-red-500: #ee1e11;
+  --p-red-600: #c8190e;
+  --p-red-700: #98130b;
+  --p-red-800: #720e08;
+  --p-red-900: #470905;
+  --p-red-04: #ee1e110a;
+  --p-red-08: #ee1e1114;
+  --p-red-16: #ee1e1129;
+  --p-red-32: #ee1e1152;
+  --p-red-64: #ee1e11a3;
+  --p-grey-50: #fcfcfd;
+  --p-grey-100: #e5e6e7;
+  --p-grey-200: #cbcccd;
+  --p-grey-300: #b1b3b4;
+  --p-grey-400: #979a9b;
+  --p-grey-500: #7d8082;
+  --p-grey-600: #646768;
+  --p-grey-700: #4b4d4e;
+  --p-grey-800: #323334;
+  --p-grey-900: #1e1f1f;
+  --p-grey-04: #7d80820a;
+  --p-grey-08: #7d808214;
+  --p-grey-16: #7d808229;
+  --p-grey-32: #7d808252;
+  --p-grey-64: #7d8082a3;
+  --p-redtransparent-2: #ee1e110d;
+  --p-redtransparent-100: #ee1e111a;
+  --p-redtransparent-200: #ee1e1133;
+  --p-redtransparent-300: #ee1e114d;
+  --p-redtransparent-400: #ee1e1166;
+  --p-redtransparent-500: #ee1e1180;
+  --p-redtransparent-600: #ee1e1199;
+  --p-redtransparent-700: #ee1e11b2;
+  --p-redtransparent-800: #ee1e11cc;
+  --p-redtransparent-900: #ee1e11e5;
+
+  /* Spacing */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-48: 48px;
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-60: 60px;
+  --space-64: 64px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-button: 32px;
+  --radius-control: 6px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.04);
+  --shadow-m: 0px 6px 12px 0px rgba(0, 0, 0, 0.08);
+  --shadow-l: 0px 8px 24px 0px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0px 12px 36px 0px rgba(0, 0, 0, 0.08);
+  --shadow-dropdown: 0px 8px 12px 0px rgba(0, 0, 0, 0.16), 0px 0px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.08), 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+  --shadow-focus: 0px 0px 0px 3px #b4dfff;
+
+  /* Gradients */
+  --gradient-1: linear-gradient(223deg, #1e6e91 -142%, #fc6250 108%);
+  --gradient-5: linear-gradient(59deg, #1e6e91 -25%, #fc6250 82%);
+  --gradient-4: linear-gradient(190deg, #1e6e91 -139%, #fc6250 216%);
+  --gradient-2: linear-gradient(135deg, #293d4d -8%, #171c1e 55%, #41231d 134%);
+  --gradient-3: linear-gradient(193deg, #72b6d6 -47%, #ceb08e 114%);
+  --gradient-card-3: linear-gradient(193deg, #72b6d6 -47%, #997e7e 114%);
+
+  /* Inter only, self-hosted from app/layout.tsx. It has no Georgian letters, so the device's own font draws those.
+     The original used Helvetica Neue and Noto Sans Georgian (replaced 17 Dec 2026).
+     They are named, best first, because a browser left to choose takes Helvetica, which has no medium or semibold. */
+  --font-sans: var(--font-inter-face, Inter), 'SF Georgian', 'Noto Sans Georgian', 'Helvetica Neue', system-ui, sans-serif;
+}

@@ -1,0 +1,1043 @@
+{
+  "slug": "fintech",
+  "title": "Wise, Monzo and trusted money design",
+  "by": "Wise, Monzo, GOV.UK Design System, Nielsen Norman Group, Apple and others",
+  "url": "https://monzo.com/tone-of-voice/",
+  "kind": "articles",
+  "summary": "Published design writing from the banks and public services people trust with money: Monzo's writing principles and vulnerable-customer features, Wise's fee transparency and 2023 rebrand, GOV.UK's form and error guidance, Apple Pay's payment-sheet rules, and NN/g's research on older users. Together they show how a money app earns trust through plain words, visible costs, forgiving forms and care for people in hard moments. The 'credo' notes are my own judgment against Credo's current rules.",
+  "lens": "Trust with money comes from showing every number before the tap, saying plainly what happened after it, and forgiving the person when something goes wrong.",
+  "topics": [
+    {
+      "id": "money-trust",
+      "title": "Showing money before and after"
+    },
+    {
+      "id": "copy",
+      "title": "Copy and voice for money"
+    },
+    {
+      "id": "forms-errors",
+      "title": "Forms, amounts and errors"
+    },
+    {
+      "id": "security",
+      "title": "Security, fraud and disputes"
+    },
+    {
+      "id": "older-access",
+      "title": "Older users and accessibility"
+    },
+    {
+      "id": "inclusion",
+      "title": "Vulnerable customers"
+    },
+    {
+      "id": "systems",
+      "title": "How the teams run design"
+    }
+  ],
+  "findings": [
+    {
+      "id": "wise-full-calculation-upfront",
+      "topic": "money-trust",
+      "title": "Show the whole calculation before confirm",
+      "human": "Wise: before someone commits, show the fee, the rate, what the recipient gets and when it arrives.",
+      "agent": "Fact (Wise blog): Wise argues that every fee and the exchange rate should be shown up front and made easy to find, not buried, and that the full calculation should be visible before the person commits. It adds two more things people need at that moment: the amount the recipient will actually receive, and a specific arrival estimate, because 'when will my money arrive?' is a core question. The post cites Swift survey data (71% of consumers would leave a bank over hidden fees; 44% would leave after one delayed payment) and claims 90% delivery-time accuracy for Wise; treat those as source-reported. How to apply: on any review step that moves money, check four rows exist and are readable without a tap: what you pay (including fee), the rate if currencies differ, what arrives, and when. A fee hidden inside the rate counts as hidden.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: China transfer's Review Summary already shows Fee, Yuan rate, You pay and Recipient gets. Missing is an arrival estimate row; add 'Arrives' to Receipt Rows wherever money leaves Credo."
+      },
+      "visual": "A review card with four labelled rows (You pay, Fee, Rate, Recipient gets) plus an 'Arrives by Friday' row, beside a version with only a total.",
+      "sources": [
+        "https://wise.com/gb/blog/transparency-in-payments"
+      ]
+    },
+    {
+      "id": "wise-reverse-calculation",
+      "topic": "money-trust",
+      "title": "Let people type what arrives",
+      "human": "Wise: offer reverse calculation, so people can enter the amount the recipient should get and see what it costs.",
+      "agent": "Fact (Wise blog): Wise lists reverse calculation as part of transparent pricing: instead of only typing what they send, a person can type the amount they want the recipient to receive and the app works out what they pay, fee included. This matters when the recipient needs an exact figure, such as a bill or rent in another currency. Interpretation: the pattern is two linked amount fields where either can be the one being edited, with the other updating live and the fee shown between them. Check: the person never has to do the maths themselves to land on an exact received amount.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: China transfer's Amount Display edits only the sent amount. A 'Recipient gets' toggle on the amount step would help people paying exact yuan invoices."
+      },
+      "visual": "Two stacked amount fields, 'You send' and 'They get', with an arrow showing either can drive the other.",
+      "sources": [
+        "https://wise.com/gb/blog/transparency-in-payments"
+      ]
+    },
+    {
+      "id": "wise-fee-separate-from-rate",
+      "topic": "money-trust",
+      "title": "Keep the fee out of the rate",
+      "human": "Wise: show the fee as its own line and name the rate; a markup hidden in the rate is a fee.",
+      "agent": "Fact (Wise blog, 2018, dated): Wise describes its fee as a fixed amount plus a percentage (example: 80p plus 0.4% on a £2,000 transfer) and contrasts this with banks that hide charges inside a worse exchange rate. It also showed the extra cost of paying by card (an interchange fee of at least 0.2%) as a separate comparison, and admitted openly when a pricing change made some transfer sizes (about £400 to £800) more expensive. Interpretation for product design: every cost gets its own labelled line, the rate is named for what it is, and when pricing changes against someone, the product says so rather than letting them discover it.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's review shows Fee and rate separately, good. If the yuan rate includes a margin, Credo should say so near the rate rather than presenting it as neutral."
+      },
+      "visual": "A do/don't: Fee 2.00 ₾ on its own line with a plain rate, versus 'No fee!' with a quietly worse rate.",
+      "sources": [
+        "https://wise.com/gb/blog/why-transferwise-has-fees"
+      ]
+    },
+    {
+      "id": "wise-transfer-tracking",
+      "topic": "money-trust",
+      "title": "Show where the money is now",
+      "human": "Wise: after sending, show the money's current stage and expected arrival, and let the sender share a tracker with the recipient.",
+      "agent": "Fact (Wise blog, 2021): Wise built a tracker showing how much was sent, when it should arrive and where it is between the sender's bank, Wise and the recipient's bank. Senders can share a tracking link, or Wise emails the recipient, because recipients kept asking senders for updates. The 2021 update fixed three things: the share link was hard to find or missing on some platforms, failed transfers left recipients uninformed, and the screens for things going wrong were hard to read. Wise's transparency post adds that in-app status lets people avoid contacting support, citing a partner (Flip) that saw 40% fewer tickets in three months (partner-reported). Apply: a sent payment needs a status view with the current step, the expected time, and an explicit failed state that says what happens to the money.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo flows end at the Primary Button's success state. Transfers to China need a status row or detail screen afterwards: current stage, expected arrival, and a readable failed state."
+      },
+      "visual": "A vertical timeline: Sent, Converted, With recipient's bank, Arrived, with the current dot filled and a time under each.",
+      "sources": [
+        "https://wise.com/gb/blog/helping-recipients-track-transfers",
+        "https://wise.com/gb/blog/transparency-in-payments"
+      ]
+    },
+    {
+      "id": "govuk-check-answers",
+      "topic": "money-trust",
+      "title": "Review step says nothing is sent yet",
+      "human": "GOV.UK: the review page says the action is not done yet, offers Change per section, and returns there after edits.",
+      "agent": "Fact (GOV.UK Design System, Check answers): show one review page just before confirming. Its title tells people what to do, and the page states clearly that nothing is complete until they confirm. Answers are grouped into sections, only relevant ones appear, long questions are shortened into statements, and skipped optional answers show as 'Not provided'. Each section gets a Change link whose hidden text names what it changes, for screen readers. After a change, Continue goes straight back to the review page with earlier answers kept; new questions caused by the change are asked first. The final button names the action, such as 'Send your claim form', not 'Submit'. Check: edit any row, confirm you land back on the review with everything else intact.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Review Summary with inline Edit and labels like 'Confirm transfer' already follow this. Make sure Edit returns to the review step, and that Edit buttons' aria-labels name the row (they do: 'Edit amount')."
+      },
+      "visual": "A review list with a Change link per row, and an arrow from an edit screen looping straight back to the review.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ]
+    },
+    {
+      "id": "govuk-confirmation-record",
+      "topic": "money-trust",
+      "title": "After success, give a reference and next steps",
+      "human": "GOV.UK: the done screen gives a reference number, what happens next and when, and a way to keep a record.",
+      "agent": "Fact (GOV.UK Design System, Confirmation pages): at the end of a transaction, show a reference number if there is one, what happens next and when, contact details, links people will likely need next, and a way to save a record such as a PDF. People bookmark these pages, so returning to one should still work or give a helpful answer. Interactive elements inside the green success panel are not accessible by default; if added, they need a 3:1 contrast and fixed focus. Apple Pay's guidelines say the same for payments: after the payment sheet reports the result, show a confirmation that says when the order will arrive and how to check its status, naming the card by its last four digits if shown. Apply: success is not only a tick; it is a receipt someone can return to.",
+      "key": true,
+      "credo": {
+        "fit": "conflict",
+        "note": "My view: Credo's decided rule lets the Primary Button own success with no separate status element. That is fine as the moment of feedback, but money flows still need a receipt afterwards: reference, what happens next, share or save."
+      },
+      "visual": "Left: a green-ticked button and nothing more. Right: the same tick followed by a receipt card with reference, 'Arrives by Friday' and a Share receipt row.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+        "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+      ]
+    },
+    {
+      "id": "apple-pay-name-the-payee",
+      "topic": "money-trust",
+      "title": "Name the payee as the statement will",
+      "human": "Apple: put the business name next to 'Pay' on the total line, exactly as it will appear on the statement.",
+      "agent": "Fact (Apple HIG, Apple Pay): the total line reads 'Pay [business name]', using the same name people will later see on their bank or card statement, which reassures them the money goes to the right place. If an app is an intermediary, such as a marketplace, name both: 'Pay [end merchant] (via [your business])'. Line items are for extra charges, discounts, pending costs and recurring payments, not for listing products; keep each short, ideally one line. Only ask for information the payment needs, because extra fields (a shipping address for an e-gift card) create false impressions and privacy worries. Apply: on a review, the payee's name should match what will show in the transaction list afterwards.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Review Summary leads with the amount and product pill. For transfers and bill payments, the recipient or provider name should appear once, spelled as it will appear in Credo's history list."
+      },
+      "visual": "A total line 'Pay GWP  21.00 ₾' next to a transaction-history row reading 'GWP' with the same name.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+      ]
+    },
+    {
+      "id": "apple-pay-pending-recurring",
+      "topic": "money-trust",
+      "title": "Say when the amount can change",
+      "human": "Apple: mark totals that may change as pending, and for recurring payments state frequency, trial, first charge date and today's amount.",
+      "agent": "Fact (Apple HIG, Apple Pay): when the final cost is not known at authorisation (a ride priced by distance, a tip added later), explain this in the sheet and mark the subtotal as 'Amount Pending'; if a specific amount is pre-authorised, show that exact figure. For subscriptions, make the billing frequency and terms clear before asking for authorisation, use line items to repeat frequency, discounts and upfront fees, show trial amounts (including zero), the regular amount after it and the date billing starts, and make the total line state what is charged right now. If a change lowers or keeps the price, don't ask for authorisation again. Also: rely on one progress display during payment; extra spinners confuse people about the state of the transaction.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Automatic orders' 'Pays: When a bill arrives / Up to 50 ₾' rows follow this. Add the date of the first possible charge, and keep the single-spinner rule already in Primary Button."
+      },
+      "visual": "A recurring review with rows: Pays monthly, Up to 50 ₾, First charge 1 Dec, Today 0 ₾.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+      ]
+    },
+    {
+      "id": "monzo-good-friction",
+      "topic": "money-trust",
+      "title": "Slow down borrowing and big payments",
+      "human": "Monzo: use deliberate 'good friction' on borrowing and large payments, and keep the cost breakdown one tap away.",
+      "agent": "Fact (Monzo blog, 2022): Monzo's design team names 'good friction' as a principle: flows for borrowing and big payments are slowed on purpose so the decision is considered, while everyday tasks stay fast. For Flex, its pay-later product, the rule is that people are never more than one tap from a breakdown of a purchase. The same post puts predictability first: people should always know what a control does and whether something is tappable, and Hick's law (more options, slower decisions) guides how much is shown. Interpretation: friction is a tool to apply by risk, not a failure of polish; the cost breakdown is the thing friction should lead people to look at.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's one-decision-per-step trays already add pace. Auto lombard and loans should keep a review step that cannot be skipped, with the cost row (proposed in Review Summary) made decided."
+      },
+      "visual": "Two flows side by side: a three-tap top-up and a five-step loan with a highlighted 'Review cost' step.",
+      "sources": [
+        "https://monzo.com/blog/2022/11/04/how-we-design-magic-moments-at-monzo"
+      ]
+    },
+    {
+      "id": "monzo-repayment-plan-view",
+      "topic": "money-trust",
+      "title": "Show the path to paid off",
+      "human": "Monzo: a repayment plan shows the current balance, how much it drops each month, the next date and when it ends.",
+      "agent": "Fact (Monzo blog, 2023): Monzo's repayment plan tool for overdraft balances shows the current balance, the amount the balance falls each month, how long until it is fully repaid, and the first, last and next reduction dates, with buttons to chat to support or give feedback. The team also runs affordability checks so plans are sustainable, and treats the area as financial health rather than collections. Interpretation: for any debt, the most reassuring view is a finish line: today's balance, the next step and the end date, not a long table.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo's loan and lombard studies stop at the application. A loan detail screen should lead with balance, next payment date and amount, and the payoff date."
+      },
+      "visual": "A loan card: balance 3,200.00 ₾, a progress bar, 'Next: 105.06 ₾ on 5 Dec', 'Paid off: Nov 2027'.",
+      "sources": [
+        "https://monzo.com/blog/2023/07/10/how-we-do-product-management-in-the-financial-difficulties-space"
+      ]
+    },
+    {
+      "id": "delight-after-reliability",
+      "topic": "money-trust",
+      "title": "Delight only after it works",
+      "human": "Monzo and Wise: get the money task reliable and clear first; add delight at a few chosen moments, never instead.",
+      "agent": "Fact: Monzo's design team says magic moments sit on top of a product that works predictably; most of the time the goal is to finish the job and get out of the way, and delight is saved for chosen moments because if everything is a highlight, nothing is. Their examples include a frost animation when freezing a card and a drag gesture for getting paid early; a line of useful microcopy also counts. Wise (2017) made the same point: transfers are serious, presentation can be playful, and when things fail the tone becomes plain and explanatory. Wise's tracking animation was one Lottie file used on web, iOS and Android, and it taught how the transfer works rather than decorating. Its research found peace of mind was the main benefit.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: this matches Credo's careful motion rules (press .97, crossfades, springs). Use it to say no to celebratory motion on routine payments; keep flourishes for moments like a loan approval."
+      },
+      "visual": "A pyramid: 'Works' at the base, 'Clear' in the middle, a small 'Delight' tip.",
+      "sources": [
+        "https://monzo.com/blog/2022/11/04/how-we-design-magic-moments-at-monzo",
+        "https://wise.com/gb/blog/serious-products-dont-have-to-be-serious"
+      ]
+    },
+    {
+      "id": "monzo-tone-dial",
+      "topic": "copy",
+      "title": "Turn wit down where money happens",
+      "human": "Monzo: in-app, notifications and errors get maximum plain kindness and zero jokes; wit belongs to marketing and social.",
+      "agent": "Fact (Monzo writing principles): Monzo has three principles, straightforward kindness, everyday magic and warm wit, and a table setting how much of each fits each channel. Operational writing (emails, legal, web, notifications, in-app) is kindness at maximum, magic low, wit none. Customer service is high kindness, low magic, no wit. Only marketing, campaigns and social turn wit up. For negative news, or when unsure, keep it simple; in short notifications, sacrifice wit to get the message across. Humour, where allowed, is one good joke, never punching down, never making the bank seem reckless. Apply: every in-app string should pass the test 'would this read fine at 3am to someone worried about money?'",
+      "key": true,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Credo's 'Minimal text' and plain labels already sit at Monzo's operational setting. Worth recording as a decided Text and copy rule: no jokes or playful copy in app flows."
+      },
+      "visual": "A three-slider panel (Kindness, Magic, Wit) set for 'In-app' versus 'Social'.",
+      "sources": [
+        "https://monzo.com/tone-of-voice/"
+      ]
+    },
+    {
+      "id": "monzo-reader-first",
+      "topic": "copy",
+      "title": "Lead with what it means for them",
+      "human": "Monzo: open with the impact on the reader, then the reason; outline the points as bullets before writing.",
+      "agent": "Fact (Monzo writing principles): before writing, ask what the reader cares about most; put the effect on them first and the explanation after. Outlining the main points as bullets first often does most of the work. Use plain everyday words instead of formal Latin-rooted business words, and read copy aloud to check it sounds like speech. Starting sentences with 'but', 'and', 'so' or 'because' is fine. Serious does not mean formal: Monzo cites a study where judges preferred plain-English arguments 66% to 34%. Apply: in any message about a change (a fee, a limit, a blocked payment), the first sentence states what changes for the person.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: fits Credo's minimal text. Useful as a check for future notices in the Chat redesign (bank notices tab): first line is the effect on the customer."
+      },
+      "visual": "Two notice cards: 'Due to regulatory changes...' versus 'Your daily limit is now 5,000 ₾'.",
+      "sources": [
+        "https://monzo.com/tone-of-voice/"
+      ]
+    },
+    {
+      "id": "monzo-active-voice-short",
+      "topic": "copy",
+      "title": "Short, active, consistent words",
+      "human": "Monzo: write 'we blocked the payment', not 'the payment was blocked'; keep short UI copy to three words or fewer.",
+      "agent": "Fact (Monzo product writing system, published in Figma, Feb 2025): three core principles. Keep it short: every word on screen must earn its place, and short copy such as buttons and labels stays at three words or fewer. Use the active voice: naming who acted is clearer and shorter ('we blocked the payment'). Be consistent: familiar wording lets people move faster and builds trust, which matters especially for a bank. The system is organised by component (push notifications, buttons, error messages) so a designer can jump to the part they are working on. Teams should learn customers' own words from interviews, usability tests, A/B tests, support chats, forums and search queries.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Primary Button labels ('Confirm transfer', 'Activate') fit. Credo could add the active-voice rule to Text and copy for errors and notices, where passive wording tends to creep in."
+      },
+      "visual": "Do/don't: 'We blocked this payment' vs 'This payment has been blocked'.",
+      "sources": [
+        "https://monzo.com/blog/weve-made-our-writing-system-available-to-all"
+      ]
+    },
+    {
+      "id": "monzo-apologise-once",
+      "topic": "copy",
+      "title": "Say sorry once, when it's yours",
+      "human": "Monzo: write 'We're sorry' once when the bank is at fault, then move to the fix; GOV.UK drops 'sorry' from validation errors.",
+      "agent": "Fact (Monzo writing principles): apologise plainly ('We're sorry', not 'We'd like to apologise'), once, sincerely, then focus on what is being done. Don't apologise for news that isn't the bank's fault, and don't switch to formal language when delivering bad news. Fact (GOV.UK error message and UI writing guidance): in form errors avoid 'sorry' and 'please', because they don't help fix the problem and 'please' suggests the fix is optional; avoid humour in errors because people are often stressed. Interpretation: the two agree once separated by cause. A person's typing slip gets a neutral instruction; a bank failure (outage, delay, wrong charge) gets one apology plus the next step.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo has no rule yet on apologies. Add to Text and copy: no 'sorry' or 'please' in input errors; one 'We're sorry' only for Credo's own failures, followed by what happens next."
+      },
+      "visual": "Two error cards: 'Enter an amount' (input slip) and 'We're sorry, transfers are delayed. Yours will arrive by 6pm' (bank fault).",
+      "sources": [
+        "https://monzo.com/tone-of-voice/",
+        "https://design-system.service.gov.uk/components/error-message/",
+        "https://www.gov.uk/service-manual/design/writing-for-user-interfaces"
+      ]
+    },
+    {
+      "id": "monzo-explain-jargon",
+      "topic": "copy",
+      "title": "Never leave a money term unexplained",
+      "human": "Monzo: financial jargon is always explained in plain words; experts forget what others don't know.",
+      "agent": "Fact (Monzo writing principles): never leave financial jargon unexplained; when a technical term is unavoidable, define it precisely. Watch for the 'curse of knowledge', where people who know a subject overestimate what others know; this applies to internal writing too. Starling's writing team adds: don't assume readers know banking or technology, and explain financial terms clearly. Fact (GOV.UK UI writing): avoid acronyms in transactions, and if one is needed spell it out on every page, because people should not have to remember it from earlier. Apply: list every product and fee term in a flow and check each has either a plain name or a one-line explanation where it first appears.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: terms like 'lombard', 'installments' and 'interest rate' appear in Credo flows. Review Summary's InfoButton is a good home for one-line definitions; avoid relying on it for anything decision-critical."
+      },
+      "visual": "A term 'Lombard loan' with a small info button opening a one-sentence definition.",
+      "sources": [
+        "https://monzo.com/tone-of-voice/",
+        "https://www.starlingbank.com/blog/tips-on-how-to-write-inclusively",
+        "https://www.gov.uk/service-manual/design/writing-for-user-interfaces"
+      ]
+    },
+    {
+      "id": "monzo-short-terms",
+      "topic": "copy",
+      "title": "Explain rules in the product, not small print",
+      "human": "Monzo: short terms (about 1,500 words, reading age 11) work because features explain themselves where they're used.",
+      "agent": "Fact (Monzo blog, 2019): Monzo's terms were about 1,400 to 1,500 words versus around 20,000 at big banks, with a reading age of 11 and an audio version. Techniques: replace formal phrasing with everyday words (wordy legal constructions can often be halved), turn nouns back into verbs, use active voice that names who does what, use sentence case instead of block capitals, number only major sections, and involve legal and compliance early. The key move is structural: explain features in context inside the product so the terms don't need to, and design the product to prevent problems rather than adding clauses about them. Note: later versions grew longer.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's Consent List carries agreements. Each consent line should say in plain words what the person agrees to, with the legal document linked, and the rule itself shown as a caption where it applies."
+      },
+      "visual": "A consent row reading 'Credo can check your credit history' with a 'Read terms' link, versus a block of capitals.",
+      "sources": [
+        "https://monzo.com/blog/2019/05/03/writing-clear-terms-and-conditions",
+        "https://monzo.com/blog/2019/05/16/global-accessibility-awareness/"
+      ]
+    },
+    {
+      "id": "govuk-aim-to-be-boring",
+      "topic": "copy",
+      "title": "If you must explain it, fix it",
+      "human": "GOV.UK: one idea per sentence, start with less copy, and if the interface needs explaining, change the interface.",
+      "agent": "Fact (GOV.UK Service Manual, writing for user interfaces): reduce effort by using the reader's own words; break copy into short sentences with one idea each; put important words first. Start with less text and add help only when research shows it is needed. If you need to explain how an interface works, fix the interface instead. Drop filler ('Apply', not 'Apply now', unless 'later' is an option). Link text must make sense on its own for screen readers; never 'click here' or 'the green button'. Avoid 'eg' and 'ie'; use simple contractions but avoid negative ones like 'can't' and 'don't'. Be approachable without being familiar. Good copy usually goes unnoticed: aim to be boring.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: this is Credo's 'Minimal text' rule with a sharper test. The negative-contractions advice is worth noting for 40+ readers: 'cannot' is harder to misread than 'can't'."
+      },
+      "visual": "A tray step with a 'How it works' paragraph struck out and the control relabelled instead.",
+      "sources": [
+        "https://www.gov.uk/service-manual/design/writing-for-user-interfaces"
+      ]
+    },
+    {
+      "id": "inclusive-plain-english",
+      "topic": "copy",
+      "title": "Write for second-language English readers",
+      "human": "Starling, Monzo and Wise: avoid idioms; choose the fewest, most widely understood words so non-native readers get it.",
+      "agent": "Fact: Starling's writing team avoids idioms and prefers clarity over clever phrasing so people who speak English as a second language follow easily; it also uses gender-neutral language ('they', 'adult' rather than 'parent or guardian') and mentions identity only when relevant. Monzo's principles say the same about idioms and colloquial references, require metaphors to be understood at first glance, and prefer 'blocklist' and 'allowlist'. Wise's rebrand team describes its voice as using the fewest, most widely understood words, because one product serves many languages. Check: read each string as a careful learner of English would; any phrase that only works if you grew up with it should go.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: very relevant, since Credo's English copy is read by Georgian customers aged 40+. Add a Text and copy line: no idioms or wordplay; prefer common words over clever ones."
+      },
+      "visual": "Do/don't: 'Your money is on its way' vs 'Your cash is winging it over'.",
+      "sources": [
+        "https://www.starlingbank.com/blog/tips-on-how-to-write-inclusively",
+        "https://monzo.com/tone-of-voice/",
+        "https://the-brandidentity.com/interview/how-the-ragged-edge-and-wise-teams-came-together-to-craft-a-pivotal-rebrand-for-the-worlds-money"
+      ]
+    },
+    {
+      "id": "govuk-one-thing-per-page",
+      "topic": "forms-errors",
+      "title": "One thing per page",
+      "human": "GOV.UK: each page asks one question or one decision; it helps understanding, focus, mobile use and error recovery.",
+      "agent": "Fact (GOV.UK Service Manual, form structure; Design System, question pages): each page holds one piece of information, one decision or one question; merge only when research shows it helps (for example, expert internal tools). People benefit in five ways: they understand what is asked, focus on one answer, find their way through unfamiliar processes, cope better on phones, and recover from errors more easily. Teams can also save answers as people go, measure each question, and branch cleanly. One question may need several fields (a date has three). Order: start with questions that reveal ineligibility so nobody wastes time, design for the most common case first, and branch so people only see relevant questions. Each question page has a back link, a heading and a Continue button.",
+      "key": true,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Credo's tray flows rule 'One decision per step' is this pattern. Worth adding: put eligibility questions first in loan and lombard flows, so people learn early if they don't qualify."
+      },
+      "visual": "A long form split into five small phone screens, each with one question and one button.",
+      "sources": [
+        "https://www.gov.uk/service-manual/design/form-structure",
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ]
+    },
+    {
+      "id": "govuk-question-protocol",
+      "topic": "forms-errors",
+      "title": "Justify every question before asking",
+      "human": "GOV.UK: only ask something if you know why you need it, what you'll do with it and how you'll check it.",
+      "agent": "Fact (GOV.UK Service Manual, form structure): list all the information a service needs before building the form, then ask a question only if you can answer six checks: you need it to deliver the service; you know why; you know what you'll do with it; you know which people must provide it; you know how you'll check it is accurate; and you know how you'll keep it current and secure. Question pages add: explain why you are asking, allow 'I don't know' where that's a real answer, and ask for each thing only once per journey, reusing earlier answers. Apply: for each step in a flow, write the one-line reason the bank needs it; steps without a reason get cut.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo prunes rows ('drop rows that do not change the decision'). Extending that to questions in lombard and loan flows would shorten them; prefill anything Credo already knows."
+      },
+      "visual": "A checklist of six ticks beside a form question, with one question crossed out for failing.",
+      "sources": [
+        "https://www.gov.uk/service-manual/design/form-structure",
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ]
+    },
+    {
+      "id": "govuk-error-wording",
+      "topic": "forms-errors",
+      "title": "Errors say what happened and the fix",
+      "human": "GOV.UK: errors name the field, say how to fix it in plain words, and never say 'invalid', 'please', 'sorry' or 'oops'.",
+      "agent": "Fact (GOV.UK Design System, error message): say what went wrong and how to fix it, in plain, positive language that matches the question's wording ('How many hours do you work a week?' pairs with 'Enter how many hours you work a week'). Use an instruction for empty fields ('Enter your first name') and a description for wrong or out-of-range values ('Name must be 35 characters or less'), consistently per error type. Avoid jargon and codes, 'forbidden', 'illegal', 'you forgot', 'please', 'sorry', 'valid/invalid', humour, and generic lines like 'An error occurred' or 'This field is required'. Show the message next to its field, keep what the person typed, and use the same text in any summary. Don't use form errors for things the person cannot fix, such as ineligibility or outages; use a separate page. Track how often each error appears.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Amount Display's 'Maximum 20,000.00 ₾' and Upload Slot's 'Engine not clear. Retake the photo.' follow this. Record it as a Text and copy rule with the instruction/description split."
+      },
+      "visual": "Do/don't pairs: 'Invalid input' vs 'Enter an amount up to 20,000.00 ₾'.",
+      "sources": [
+        "https://design-system.service.gov.uk/components/error-message/"
+      ]
+    },
+    {
+      "id": "govuk-validate-on-submit",
+      "topic": "forms-errors",
+      "title": "Check on submit, keep what they typed",
+      "human": "GOV.UK: validate when the person continues, not as they leave a field; never clear their answers when showing errors.",
+      "agent": "Fact (GOV.UK Design System, validation): show an error only when the information can't be used. Validate when the person presses Continue, not on leaving a field, and generally not while they type; live validation is allowed only where research shows it solves more than it causes (the character count is the example). Redisplay the page with every entered value kept, put 'Error:' at the start of the page title so screen readers announce it, show an error summary at the top with focus moved to it, and an error message by each field. Always validate on the server too. Accept unambiguous variants instead of rejecting them. Interpretation: a running amount limit on a keypad is closer to a character count than a form field, so a live 'Maximum' caption is defensible.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Amount Display shows its maximum error live, which suits a keypad. Elsewhere (names, IBANs, phone numbers), check on Continue and keep entered text, rather than flagging mid-typing."
+      },
+      "visual": "A timeline: typing (no red), tap Continue (error appears beside field, text kept).",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/validation/"
+      ]
+    },
+    {
+      "id": "forgiving-input",
+      "topic": "forms-errors",
+      "title": "Accept the formats people actually type",
+      "human": "GOV.UK, Apple and NN/g: ignore spaces, hyphens and brackets in numbers and codes; never force people into your format.",
+      "agent": "Fact: GOV.UK's validation pattern says to ignore spaces, invisible characters, hyphens, brackets, dashes and full stops in numbers and codes, plus anything before or after the answer, unless that makes the answer unclear. Its bank details pattern accepts sort codes with extra spaces, hyphens or dashes and gives examples in errors ('Enter a valid sort code like 309430'). Apple's Apple Pay guidance: don't force your business logic; if you need five digits and get nine, drop the extra rather than asking; accept phone numbers with or without dashes and country codes. NN/g's research on older adults asks forms to tolerate typos and formatting characters, because older users make more errors when designs don't fit real behaviour. Check: paste a number copied from an SMS or statement and confirm it is accepted.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Keypad entry avoids most of this, but pasted IBANs, phone numbers and card numbers in Credo's text fields should strip spaces and dashes silently."
+      },
+      "visual": "Three ways of typing one IBAN (spaces, no spaces, dashes) all leading to one green tick.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/validation/",
+        "https://design-system.service.gov.uk/patterns/bank-details/",
+        "https://developer.apple.com/design/human-interface-guidelines/apple-pay",
+        "https://www.nngroup.com/articles/usability-for-senior-citizens/"
+      ]
+    },
+    {
+      "id": "govuk-number-and-currency-fields",
+      "topic": "forms-errors",
+      "title": "Number fields and currency symbols",
+      "human": "GOV.UK: use numeric keypads not type=number, put the currency outside the field, and name it in the label too.",
+      "agent": "Fact (GOV.UK Design System, text input): for whole numbers set inputmode numeric; for decimals inputmode decimal; if negatives are possible use plain text, because some keypads lack a minus. Avoid type=number: scrolling can change the value and it gives little feedback. Use a prefix or suffix (the £ sign, 'kg') outside the input, but don't rely on it alone because screen readers may skip it; say the unit in the label or hint, and don't error if someone types the symbol themselves. Some testers clicked on prefixes thinking they did something. Size inputs to the expected length (fixed widths for codes and phone numbers). Don't disable paste, avoid maxlength (it cuts silently), and use autocomplete for known purposes. Labels sit above inputs; never use placeholder text as the label.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's Keypad replaces system keyboards in trays, so most of this is handled. Check Amount Display's accessible label includes the currency ('Amount in lari'), since the ₾ prefix is visual only."
+      },
+      "visual": "An input with '₾' outside its left edge and the label 'Amount in lari' above.",
+      "sources": [
+        "https://design-system.service.gov.uk/components/text-input/"
+      ]
+    },
+    {
+      "id": "govuk-hints-and-optional",
+      "topic": "forms-errors",
+      "title": "Hints are one short line",
+      "human": "GOV.UK: hint text is one short sentence without links; mark optional fields '(optional)', never mandatory ones with asterisks.",
+      "agent": "Fact (GOV.UK Design System, question pages and text input): hint text is one short sentence with no full stop and no links, only for information most people need; long explanations go elsewhere. Label optional fields with '(optional)'; for radios and checkboxes put it on the group's legend. Never use asterisks for required fields. Use the question label as the page heading when the page asks one thing, so screen reader users hear it once. Don't repeat the same heading on different pages; show the section as a small caption above. Interpretation: this matches a one-question tray step, where the step title is the question and a caption is the only hint.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Amount Display's single caption ('Bills above this are skipped') is this rule. Add '(optional)' as the decided marker if an optional field ever appears in a tray."
+      },
+      "visual": "A field labelled 'Reference (optional)' with one grey hint line beneath.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/question-pages/",
+        "https://design-system.service.gov.uk/components/text-input/"
+      ]
+    },
+    {
+      "id": "govuk-progress-indicators",
+      "topic": "forms-errors",
+      "title": "Try without a progress bar first",
+      "human": "GOV.UK: test flows without a step indicator; Carer's Allowance removed a 12-step one with no change in completion.",
+      "agent": "Fact (GOV.UK Design System, question pages): before adding a progress indicator, try improving the order, type and number of questions. The Carer's Allowance team removed a 12-step indicator and saw no effect on completion rate or time. If one is used, keep it simple ('Question 3 of 9'), show the total only if it can be calculated reliably and updated as branches change, and avoid indicators that list every step, let people jump around and show the current step all at once. Range sliders should also be avoided because they are hard for some people; if used, there must be a way to set the value without dragging (WCAG 2.5.1).",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Credo's trays have no step indicator, which this supports. Keep it that way unless a long flow like auto lombard tests badly without one."
+      },
+      "visual": "A tray with a 'Step 3 of 9' label crossed out, and a clear step title instead.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ]
+    },
+    {
+      "id": "govuk-disabled-buttons",
+      "topic": "forms-errors",
+      "title": "Avoid disabled buttons",
+      "human": "GOV.UK: avoid disabled buttons; they have poor contrast and confuse people. Let them press and explain what's missing.",
+      "agent": "Fact (GOV.UK Design System, button): avoid disabled buttons where possible because their low contrast and silence confuse some people; use one only if research shows it makes the interface easier. Apple's Apple Pay guidance makes the same move: don't hide the pay button or make it look unavailable when an option is missing; let people tap and then point out the problem, moving them to the field. GOV.UK also says to guard against double submission on the server and show a loading state on slow connections, and to reserve red warning buttons for serious destructive actions, with a confirmation step and words that state the consequence. Interpretation: for older users, a greyed button with no reason is one of the most common silent dead ends.",
+      "key": false,
+      "credo": {
+        "fit": "conflict",
+        "note": "My view: Credo decided Primary Button stays disabled until input is complete (zero amount, unticked consents). Worth testing an enabled button that explains what's missing with 40+ users before keeping the rule."
+      },
+      "visual": "Left: a grey 'Agree and continue'. Right: an active button that, when tapped, highlights the unticked box with 'Tick to agree to the loan terms'.",
+      "sources": [
+        "https://design-system.service.gov.uk/components/button/",
+        "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+      ]
+    },
+    {
+      "id": "govuk-back-after-payment",
+      "topic": "forms-errors",
+      "title": "Back never repeats a payment",
+      "human": "GOV.UK: back must always work, but after a payment or submission it shows a sensible message instead of repeating it.",
+      "agent": "Fact (GOV.UK Design System, question pages): every question page has a back link at the top so people know they can change earlier answers, and the browser back button must return to the previous page as they left it. For one-time actions such as payments or sending an application, back should still work but show a sensible message rather than repeat the action. Apple Pay adds: if a payment is interrupted (cancelled, timed out), cancel any in-progress payment; people restart by choosing pay again. Check: after a successful transfer, press back or reopen the flow; it must not offer to send the same money twice without a fresh, explicit confirmation.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Tray's X steps back before confirm and closes after. Record that a completed tray never returns to its confirm step; reopening starts fresh or shows the receipt."
+      },
+      "visual": "A flow arrow from success back to review, crossed out, redirected to a receipt.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/question-pages/",
+        "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+      ]
+    },
+    {
+      "id": "govuk-security-code",
+      "topic": "security",
+      "title": "One-time codes: expiry, resend, lockout",
+      "human": "GOV.UK: 5-digit codes in one field, auto-filled from SMS, valid 15 minutes, with a 'not received' route and lockout delay.",
+      "agent": "Fact (GOV.UK Design System, confirm a phone number): send a 5-digit numeric code as '12345 is your [service] security code'. Use one text input labelled 'Security code' with autocomplete one-time-code and a numeric keypad, and accept spaces, hyphens and dashes. Codes expire after 15 minutes; if an expired code sent within 2 hours is entered, say it expired and send a new one automatically. A 'Not received a text message?' link leads to a resend page that says texts can take a few minutes; each new code gets its own 15 minutes while the old one stays valid. At sign-up people can correct their number; at sign-in, don't reveal or allow changing it. Errors are specific ('the code must be 5 numbers'). Add a delay after 10 wrong attempts and say what to do if the phone is lost.",
+      "key": true,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Code Input auto-submits 4 boxes and says where the code went. Missing: SMS autofill/paste, an expired state, a 'Didn't get a code?' resend row with a timer, and a wrong-code error."
+      },
+      "visual": "A code screen with the boxes, a quiet 'Didn't get a code? Resend in 0:45' line, and an expired-state variant.",
+      "sources": [
+        "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/"
+      ]
+    },
+    {
+      "id": "monzo-scam-warnings",
+      "topic": "security",
+      "title": "Warn before risky payments, then let them decide",
+      "human": "Monzo: risky payments get a warning screen that adds a pause; most can still go ahead, the riskiest are stopped.",
+      "agent": "Fact (Monzo blog and help centre): Monzo built the 'Take Five' idea (stop, challenge, protect) into the app as pauses in high-risk situations, aimed at purchase scams where people pay by bank transfer for something that doesn't exist. The warnings are 'positive friction' that makes it harder for fraudsters to exploit panic; they were shaped by research and experiments. Monzo reports its proactive approach prevented 55% more fraud in 2024 (company-reported, not isolated to the screens). The help centre says the decision to continue after a warning is usually the customer's, Monzo may block a payment outright when strongly suspicious and will say so, and it warns that scam payments may not be recoverable. Interpretation: warnings work when rare and specific; on every payment they become noise.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo's transfer flows have no warning step. A conditional tray step for new or risky payees ('Could this be a scam?') with a plain choice would fit the tray-flow pattern."
+      },
+      "visual": "An extra tray step between review and confirm, shown only for a new payee, with 'Continue anyway' and 'Cancel payment'.",
+      "sources": [
+        "https://monzo.com/blog/take-five-stop-challenge-protect",
+        "https://monzo.com/help/monzo-fraud-category/fraud-warnings"
+      ]
+    },
+    {
+      "id": "monzo-call-status",
+      "topic": "security",
+      "title": "Show whether the bank is really calling",
+      "human": "Monzo: a Call Status banner tells customers in real time whether Monzo is actually on the phone with them.",
+      "agent": "Fact (Monzo blog and help centre): Monzo's Call Status shows, on the app's overview screen, whether the person is really speaking to Monzo. If someone claiming to be Monzo calls and the banner says Monzo isn't on the call, the advice is to hang up and contact Monzo through in-app chat. The same post mentions an optional extra security layer for bank transfers and savings withdrawals above a daily allowance, aimed at shoulder surfing, impersonation and stolen phones, plus card freezing in the app. Interpretation: impersonation scams rely on the customer having no way to check; the app can be that check.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: no Credo equivalent yet. A Home banner or Chat notice ('Credo is calling you now' / 'Credo is not calling you') is a strong idea for older customers targeted by phone scams."
+      },
+      "visual": "A Home banner reading 'We're not calling you right now. If someone says they're Credo, hang up.'",
+      "sources": [
+        "https://monzo.com/blog/take-five-stop-challenge-protect",
+        "https://monzo.com/help/monzo-fraud-category/fraud-warnings"
+      ]
+    },
+    {
+      "id": "monzo-disputes-context",
+      "topic": "security",
+      "title": "Give context, not a quiz",
+      "human": "Monzo: when people report a payment problem, show what the bank knows and ask what happened, not which category it is.",
+      "agent": "Fact (Monzo blog, disputes redesign): instead of asking customers to classify a payment as fraud or a dispute, the help screen asks what happened and shows context: the merchant history, how the payment was authenticated, and plain explanations of delayed payments and subscriptions. A 'before you start' screen says what will be asked, what evidence helps and what happens next. Disputes raised right after a payment get a cool-off asking people to contact the merchant first. The app checks the payment's state before the form, catching declined payments and duplicates early. Generic context shown to everyone beat highly tailored context. Over 15 experiments in six months, dispute reports roughly halved and rejected disputes fell from about 70% to 50% (company-reported). Principle: protect genuine customers first.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo has no 'report a problem with this payment' flow. If built, it fits a tray: before-you-start step, what happened (Option Cards), evidence via Upload Slot, then a clear next-steps receipt."
+      },
+      "visual": "A payment detail with a 'Something wrong?' row opening a tray that first shows merchant history.",
+      "sources": [
+        "https://monzo.com/blog/more-than-money-back-reimagining-payment-disputes-at-monzo"
+      ]
+    },
+    {
+      "id": "monzo-stressful-moments",
+      "topic": "security",
+      "title": "In stressful flows, reassure and set expectations",
+      "human": "Monzo: in fraud and support flows, map the emotional journey, say the account is safe, and say what happens next.",
+      "agent": "Fact (Monzo blog, customer support design, 2020): for stressful moments such as reporting fraud, the team maps the customer's emotional journey to find where trust or guidance is needed, reassures customers their account is safe, and sets clear expectations about what happens next. Guidance adapts to experience (explaining card blocking to someone who hasn't used it). They map the customer's and support team's steps, including outside parties like the police, before designing screens. A modular form pattern (what happened, how the merchant was contacted, order details, evidence upload) is reused across teams for consistency. Because live distress is hard to test, they use foundational research, retrospective interviews and surveys, and shadow support staff.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's Upload Slot and tray steps could form the same reusable blocks. Any fraud or lost-card flow should open with a one-line safety statement ('Your card is frozen. Your money is safe.')."
+      },
+      "visual": "An emotion curve across a fraud report, with a reassurance line placed at the lowest point.",
+      "sources": [
+        "https://monzo.com/blog/2020/11/11/customer-support-design"
+      ]
+    },
+    {
+      "id": "nng-type-from-forty",
+      "topic": "older-access",
+      "title": "Larger, darker text starts at 40",
+      "human": "NN/g: people in their 40s already need bigger type; small, light-coloured mobile text failed older users in every study round.",
+      "agent": "Fact (NN/g, usability for older adults, 2019; 123 participants aged 65 to 89 across three rounds since 2001): tiny type, small buttons, dropdowns and links were persistent problems, and mobile interface text was often too small and too light in colour. Readers in their 40s already need larger type than younger readers, so design shouldn't assume a 65+ cutoff. Let people control text size. Older adults now bank, pay bills and shop online confidently (Pew: 73% of over-65s online in 2019) and reject time-wasting apps, so they should be designed for as they are today, not as a stereotype. Apply: test every screen at the largest Dynamic Type sizes and check secondary text isn't both small and pale.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's light weights (400 text) are fine if colour stays strong. Check secondary ink at caption sizes; 'small and light' together is what failed. Confirm screens reflow at large text sizes."
+      },
+      "visual": "A row with 13px pale grey secondary text next to the same row at 15px in darker secondary ink.",
+      "sources": [
+        "https://www.nngroup.com/articles/usability-for-senior-citizens/"
+      ]
+    },
+    {
+      "id": "nng-age-slowdown",
+      "topic": "older-access",
+      "title": "Speed drops with age, then sharply",
+      "human": "NN/g: task time rises about 0.8% a year from 25 to 60; seniors were about 74% slower than mainstream users.",
+      "agent": "Fact (NN/g, middle-aged web users; 61 participants aged 25 to 60): task time increased about 0.8% per year of age, so a 40-year-old takes roughly 8% longer than a 30-year-old; each year adds about 0.5% more time per page and 0.3% more pages per task, mostly from slower reading and scanning. The decline speeds up after about 65: in NN/g's separate senior studies, senior citizens were about 74% slower than mainstream users (that figure compares seniors with mainstream users, not a precise over-65 cut). Individual variation is larger still: the slowest 5% took about five times as long as the fastest 5%. NN/g's conclusion: this doesn't justify separate guidelines for under-60s, but test with participants across the whole target age range and don't assume what feels easy to young designers is easy for older users.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's 40+ customers sit on the slope where reading speed, not navigation, slows them. Fewer words per step matters more than fewer steps; recruit 55+ testers too."
+      },
+      "visual": "A line chart, flat-ish from 25 to 60 then bending up steeply after 65.",
+      "sources": [
+        "https://www.nngroup.com/articles/middle-aged-web-users/"
+      ]
+    },
+    {
+      "id": "nng-older-blame-themselves",
+      "topic": "older-access",
+      "title": "Older users blame themselves for errors",
+      "human": "NN/g: seniors blamed themselves for problems 90% of the time (versus 58%) and gave up nearly twice as often.",
+      "agent": "Fact (NN/g, 2013 senior usability study): seniors succeeded on 55.3% of tasks versus 74.5% for users aged 21 to 55, took 7:49 versus 5:28 per task, and made 2.4 versus 1.1 errors. They blamed themselves 90% of the time (58% for younger users), were nearly twice as likely to give up, 45% were uncomfortable trying new things, and half kept written notes of steps for sites they used often, which break after redesigns. Recommendations: large, well-spaced targets; avoid hover, pull-down and multi-level menus that need precise pointing; simple, clearly placed error messages that say how to fix the problem; keep key task steps stable. NN/g estimated equal experience quality would bring 35% more business from seniors.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: supports Credo's calm, no-shake error motion. Credo's Menu (small popover) is a precise-pointing control; keep it to a few large items and never for money decisions."
+      },
+      "visual": "A speech bubble 'I must have done it wrong' next to an error that names the fix.",
+      "sources": [
+        "https://www.nngroup.com/articles/usability-seniors-improvements/"
+      ]
+    },
+    {
+      "id": "older-timing-and-labels",
+      "topic": "older-access",
+      "title": "No vanishing messages, no icon-only controls",
+      "human": "Smashing (older adults guide): let people dismiss messages themselves, label icons with words, and confirm destructive actions.",
+      "agent": "Fact (Smashing Magazine, 2024 guide to designing for older adults): avoid messages that disappear on a timer; give people control over timing and let them dismiss when ready. Don't rely on icons alone; add text labels. Avoid long, fine drag gestures. Use static field labels rather than floating ones, one question or topic per screen, errors above the input with a summary, and an on-page back control besides the system one. Ask for explicit confirmation before destructive actions, since older adults may read errors as personal failure. Blue/purple and yellow/green pairs are often hard to tell apart. Research age bands separately (60 to 65, 65 to 70 and so on). The guide gives no numeric sizes.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: if Credo adds toasts (copied, saved), they should persist until dismissed or be repeated in place. Tab Bar and Page Header icons keep text labels or clear accessible names."
+      },
+      "visual": "A toast with a countdown ring crossed out, next to an inline 'Copied' state that stays.",
+      "sources": [
+        "https://www.smashingmagazine.com/2024/02/guide-designing-older-adults/"
+      ]
+    },
+    {
+      "id": "wise-contrast-beyond-wcag",
+      "topic": "older-access",
+      "title": "Contrast tested beyond the WCAG ratio",
+      "human": "Wise: the rebrand palette was checked with APCA as well as WCAG; some pairs needed more than 7:1.",
+      "agent": "Fact (Brand Identity interview with Wise and Ragged Edge): the 2023 palette was built to exceed WCAG and was also checked with APCA, which accounts for font size and how colours interact; for some pairings even the AAA ratio of 7:1 was not enough and needed adjusting. Icons: stroke weight was set first so inner shapes still read at small sizes, every icon sits on a shared grid balancing positive and negative space (imbalance makes icons look blobby to people with low vision), and a bold brutalist icon style was tested and dropped for poor accessibility in favour of clear line icons. Borders and corner radii were refined across thousands of screens. Wise also tested the app in languages like Japanese.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo measures WCAG ratios (4.5:1 names, about 4:1 white-75% details). For 40+ readers, adding an APCA check for small text on product colours would catch weak pairs WCAG passes."
+      },
+      "visual": "Two text swatches that both pass 4.5:1, one marked weak by APCA at 13px.",
+      "sources": [
+        "https://the-brandidentity.com/interview/how-the-ragged-edge-and-wise-teams-came-together-to-craft-a-pivotal-rebrand-for-the-worlds-money"
+      ]
+    },
+    {
+      "id": "wise-currency-glyphs",
+      "topic": "older-access",
+      "title": "Make sure the font has your currency",
+      "human": "Wise: added 12 currency symbols to its customised Inter, because no font covered all its currencies.",
+      "agent": "Fact (Brand Identity interview): Wise's functional typeface is a customised Inter with 12 added currency symbols, which the team contributed back upstream; before this, Wise had no font that covered every currency it handles. The display face, Wise Sans, was extended to cover 342 languages while the system supports 146. Interpretation: a missing currency glyph falls back to another font, so the symbol looks different in weight and size from the digits next to it, which undermines trust exactly where money is shown. Check: render every currency symbol the product uses at every type size and weight, in light and dark, and compare it with the digits beside it.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo shows ₾, $ and yuan amounts. Check that ₾ in Amount Display and Receipt Rows renders in the same face and weight as the digits on iOS and in the lab's web fonts."
+      },
+      "visual": "'5,000.00 ₾' with a mismatched fallback lari sign next to a matched one.",
+      "sources": [
+        "https://the-brandidentity.com/interview/how-the-ragged-edge-and-wise-teams-came-together-to-craft-a-pivotal-rebrand-for-the-worlds-money"
+      ]
+    },
+    {
+      "id": "monzo-accessible-camera-capture",
+      "topic": "older-access",
+      "title": "Guide camera capture with live feedback",
+      "human": "Monzo: a dimmed frame, a gentle camera fade-in and live 'move closer' prompts with haptics cut selfie-video errors 73%.",
+      "agent": "Fact (Monzo blog, identity verification): accessibility consultants found the selfie-video step hard for people with low vision and BSL users. Monzo tested prototypes with people with reduced vision, BSL users and neurodivergent people, then changed: a frame with a dimmed surround shows the whole face must fit and raises contrast; the camera fades in from dark and blurred to clear so people have time to prepare (bright light and surprises can overwhelm some neurodivergent people); recording starts only when the face is clearly in view; live copy says move closer, move back, centre your face or look forward, while the frame turns orange and the phone vibrates. Result: 73% fewer selfie-video errors, and disabled people can sign up independently. Next: a visible timer and a spoken phrase replaced by numbers that can be signed with one hand.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: directly relevant to auto lombard's video and photo capture. Upload Slot shows errors after the fact; live in-camera guidance (frame, prompts, haptics) would prevent them."
+      },
+      "visual": "A camera view with a dimmed surround, a face-shaped frame turning orange and the prompt 'Move closer'.",
+      "sources": [
+        "https://monzo.com/blog/making-identity-verification-more-accessible"
+      ]
+    },
+    {
+      "id": "publish-known-gaps",
+      "topic": "older-access",
+      "title": "Record accessibility gaps by screen",
+      "human": "Wise: its accessibility statement lists each known failure by page, with the date it was last tested.",
+      "agent": "Fact (Wise accessibility statement, tested 3 March 2025): the website is described as partially compliant with WCAG 2.1 AA, with a list of specific failures by page: a status message not announced on the exact-amounts page, focus not returned after modals close, content overlapping at 320px width, a two-factor page title that doesn't describe its purpose, and more. It also states the mobile app has not yet been tested against the standard and suggests the website for assistive-technology users. Monzo's 2019 post shows the process side: an internal accessibility channel, a route for support staff to escalate customer-reported issues, a champion network, and accessible components by default. Interpretation: naming gaps per screen turns accessibility into a tracked list instead of a slogan.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo's design system could add an accessibility status to each component guide (VoiceOver checked, Dynamic Type checked, known issues), alongside the Decided/Proposed log."
+      },
+      "visual": "A component guide header with three small status chips: VoiceOver, Large text, Contrast.",
+      "sources": [
+        "https://wise.com/help/articles/473W1lKUiKkVFMNeBQgrAG/accessibility-at-wise",
+        "https://monzo.com/blog/2019/05/16/global-accessibility-awareness/"
+      ]
+    },
+    {
+      "id": "monzo-gambling-block",
+      "topic": "inclusion",
+      "title": "Easy to switch on, slow to undo",
+      "human": "Monzo: the gambling block turns on with one switch; turning it off first meant a 48-hour wait, later cooldowns of up to a year.",
+      "agent": "Fact (Monzo blog, 2018 and later update): the block lives under Account, Limits and Controls, and one switch declines gambling payments by matching merchant category codes (Monzo admits this isn't perfect). Turning it off originally meant talking to support, who might ask whether the person's situation had changed, then a 48-hour wait; later, with the charity GamCare, cooldowns were extended up to a year, and Monzo cannot shorten them. People can write a note to their future self, shown when a cooldown starts and when it ends. Existing users were not notified of the update, on expert and customer advice, to avoid triggering them. Close to 100,000 people used it in 10 months, blocking over 200,000 attempts (company-reported). Principle: protective choices are instant; reversing them is deliberately slow.",
+      "key": true,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo has no self-set blocks. A 'Limits and controls' list (gambling block, lower daily limits) would fit List Row with a switch; the off path should be a tray with a cooldown, not a toggle."
+      },
+      "visual": "A switch labelled 'Block gambling' that turns on instantly, and an off path showing a calendar with a 48-hour wait and the person's own note.",
+      "sources": [
+        "https://monzo.com/blog/2018/06/19/gambling-block-self-exclusion",
+        "https://monzo.com/blog/weve-improved-our-gambling-block"
+      ]
+    },
+    {
+      "id": "monzo-share-with-us",
+      "topic": "inclusion",
+      "title": "Let people tell you their situation",
+      "human": "Monzo: 'Share with us' lets customers describe their circumstances in their own words to a small trained team.",
+      "agent": "Fact (Monzo blog, 2018, with the Money Advice Trust and University of Bristol): from the Help tab, customers can describe circumstances that affect their money (debt, gambling, mental or physical health, accessibility needs, a preference for phone over chat, a job loss) in their own words rather than picking categories. Only the vulnerable customers team sees it; they contact the person by chat, phone or email, ask permission before changing any setting, and can add an account note so people don't repeat themselves. Sharing is optional, not passed to credit agencies, and can be deleted. Possible help: block gambling, lower cash limits, remove the overdraft option, a breathing-space pause. Monzo notes vulnerability depends on circumstances at a given time, so there is no fixed checklist.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: Credo's Chat redesign could host this: a plain 'Tell us about your needs' row in More or Help, routing to trained staff, with the privacy promise stated in one line."
+      },
+      "visual": "A Help list row 'Tell us about your needs' opening a free-text field with 'Only our support specialists see this'.",
+      "sources": [
+        "https://monzo.com/blog/2018/09/25/share-with-us",
+        "https://monzo.com/blog/2019/05/13/supporting-vulnerable-customers"
+      ]
+    },
+    {
+      "id": "monzo-self-set-limits",
+      "topic": "inclusion",
+      "title": "Customer-set limits and removable credit",
+      "human": "Monzo: customers can lower their own spending and transfer limits, and ask to remove the overdraft option entirely.",
+      "agent": "Fact (Monzo blog on mental health, 2021; Share with us, 2018): Monzo offers tools people can use while unwell or under financial strain: the gambling block with cooling-off, the option to lower cash withdrawal and spending limits, removing the overdraft option, budgeting tools, a searchable in-app help section, and plain language throughout. Monzo joined the Money and Mental Health Policy Institute's accessibility programme; that institute found people with mental health problems are three times more likely to be in financial difficulty. Planned next: letting customers set communication preferences in the app. Interpretation: offering people ways to restrict their own access is a design pattern, not only a support process.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "My view: a Limits screen (daily card limit, transfer limit, hide credit offers) built from List Rows and the Keypad would serve this. Lowering should be instant; raising could follow the cooldown pattern."
+      },
+      "visual": "A Limits screen with three rows and values, each opening a keypad tray.",
+      "sources": [
+        "https://monzo.com/blog/2021/05/13/supporting-our-customers-through-mental-health-problems",
+        "https://monzo.com/blog/2018/09/25/share-with-us"
+      ]
+    },
+    {
+      "id": "govuk-quick-exit",
+      "topic": "inclusion",
+      "title": "A quick exit for people at risk",
+      "human": "GOV.UK: pages that could put someone at risk of abuse get an 'Exit this page' button, also triggered by Shift three times.",
+      "agent": "Fact (GOV.UK Design System, exit this page): for pages whose content could put someone at risk of abuse or reveal plans to escape harm, a button at the top takes them to a neutral site (BBC Weather by default; avoid personalised sites). It can also be triggered by pressing Shift three times within 5 seconds, with dots showing the count, and by a hidden skip link. It opens without passing the previous page as a referrer, shows a loading overlay at once for slow connections, and services decide whether to clear session data. Esc was rejected as a trigger because it clashes with other actions; disguising the label was rejected as confusing. It was researched with people with lived experience of domestic abuse; seeing it may put off people who don't see themselves at risk.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "My view: not a pattern for everyday banking screens. It could matter if Credo builds help content on financial abuse, where a fast way out of the screen protects the person."
+      },
+      "visual": "A page with a red 'Exit this page' button top right and three Shift-key dots beneath it.",
+      "sources": [
+        "https://design-system.service.gov.uk/components/exit-this-page/"
+      ]
+    },
+    {
+      "id": "wise-rebrand-rollout",
+      "topic": "systems",
+      "title": "Roll out a system with trained advocates",
+      "human": "Wise: the 2023 rebrand shipped through 42 product teams with 14 trained design advocates and tracked tickets.",
+      "agent": "Fact (Brand Identity interview; Tearsheet): Wise and agency Ragged Edge worked as one team after the concept phase, in sprints per brand foundation, from billboards down to small UI elements, with shared Figma files, regular critiques and a presentation tab per workstream so rough work and final decisions stayed visible. Delivery was supported by a design systems team, design ops (milestones and bug tracking, about 500 tickets a week near launch) and 14 trained design advocates across 42 product teams and about 12 marketing teams. Borders and corner radii were tested across thousands of screens. A dedicated brand systems team now owns the work. Wise reports growth after launch (34% year on year, company-reported, not isolated to the rebrand).",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's 'advocates' are AI agents reading AGENTS.md. The Wise lesson is to test each token change across every prototype screen at once, as Credo's guard tests begin to do."
+      },
+      "visual": "A funnel: foundations sprint, then advocates in 42 teams, then a ticket board.",
+      "sources": [
+        "https://the-brandidentity.com/interview/how-the-ragged-edge-and-wise-teams-came-together-to-craft-a-pivotal-rebrand-for-the-worlds-money",
+        "https://tearsheet.co/marketing/from-safe-blue-to-citrus-green-how-wise-rebranded-to-an-identity-that-is-exciting-and-good-for-its-bottom-line/"
+      ]
+    },
+    {
+      "id": "monzo-writing-system",
+      "topic": "systems",
+      "title": "Words get a system like components",
+      "human": "Monzo: publishes a writing system organised by component (buttons, notifications, errors) so non-writers can write well.",
+      "agent": "Fact (Monzo blog, 2025): Monzo calls its writing system the word version of a design system. It is a Figma file with a section per text element (push notifications, buttons, error messages and more), each with best practices and, in places, supporting research. It is meant as a cheat sheet for product designers and others without a writer on the team, and Monzo says most of it applies to any app. Error messages get special care because they raise stress and anxiety and bad ones can harm customers. Interpretation: copy rules stored next to the component they govern get followed; rules stored in a separate style guide get forgotten.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "My view: Credo's component guides already mix copy rules into practices (button labels). Add a 'Words' block per component guide (errors for Amount Display, labels for Primary Button) so agents find copy rules where they build."
+      },
+      "visual": "A component guide card with tabs: Examples, Practices, Words.",
+      "sources": [
+        "https://monzo.com/blog/weve-made-our-writing-system-available-to-all"
+      ]
+    },
+    {
+      "id": "nubank-adherence-score",
+      "topic": "systems",
+      "title": "Measure how much of each flow is system",
+      "human": "Nubank: a Figma plugin scores how much of each flow uses NuDS and flags deprecated components before handoff.",
+      "agent": "Fact (Figma customer story on Nubank): NuDS has an 'Adherence Score' plugin that shows how much of a flow is built from system components and flags deprecated components and missing links before handoff. An audit found 80% of product screens fully NuDS-compliant. Accessibility (screen reader support, text resizing, contrast) is built into each component's defaults rather than added later. Tokens, themes and modes let the team add a new brand theme for business accounts in one sprint, and switch a file between Portuguese, Spanish and English. Market-specific variants exist, such as vertical cards for Brazil and horizontal ones for Mexico and Colombia. This is a vendor case study, so figures are as reported by Figma and Nubank.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Credo's colour guard and component-index tests do this in code. A per-prototype report (share of shared components, raw values found) would show drift as AI agents add screens."
+      },
+      "visual": "A flow thumbnail with a score badge '92% system' and two red flags on custom pieces.",
+      "sources": [
+        "https://www.figma.com/customers/nubank-design-system-accessible-experiences-with-figma/"
+      ]
+    },
+    {
+      "id": "monzo-gentle-redesign-rollout",
+      "topic": "systems",
+      "title": "Don't spring a redesign mid-task",
+      "human": "Monzo: the new Home was tested over 7 months and offered with a snooze, never interrupting someone mid-task.",
+      "agent": "Fact (Monzo blog, new Home screen): the redesign kept core tasks easy (balance, card details, searching transactions) while making room for new products, and added customisation after early concepts felt overwhelming. Over 1,000 customers gave feedback; the team ran 4 major and 2 minor experiments over 7 months, measuring new and existing customers separately; QA kept testing the old layout because many still used it. They learned that interrupting people during a task was a bad time to introduce the change, so the upgrade prompt can be snoozed. NN/g's senior study explains why this matters: half of older participants kept written notes of steps for sites they used, which redesigns break.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "My view: not urgent for a prototype lab, but relevant when Credo's Home redesign ships to 40+ customers: offer it at a calm moment, allow 'later', and keep core actions where they were."
+      },
+      "visual": "A bottom sheet 'Try the new Home' with 'Switch now' and 'Remind me later'.",
+      "sources": [
+        "https://monzo.com/blog/how-we-built-the-new-home-screen",
+        "https://www.nngroup.com/articles/usability-seniors-improvements/"
+      ]
+    },
+    {
+      "id": "monzo-designers-in-code",
+      "topic": "systems",
+      "title": "Designers ship small fixes behind guardrails",
+      "human": "Monzo: designers fix copy and UI rough edges in production code, through reviewed pull requests behind feature flags.",
+      "agent": "Fact (Monzo blog): close to ten Monzo designers have shipped production changes, mostly small and well-scoped: copy fixes, UI rough edges, minor regressions, such as aligning a page title that differed between web and mobile. The workflow: identify the change, mock or prototype it, make it with AI help (Cursor), open a pull request reviewed by an engineer, then deploy behind a feature flag. Code review is mandatory, engineers run deployment after safety checks, and a designer whose change breaks acceptance tests must understand and fix it with engineering help. Monzo cites working in a regulated environment as the reason the guardrails stay unchanged. Monzo has published its GitHub workflow guide for designers.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "My view: Credo already builds with AI agents in code, guarded by tests. Monzo's lesson is the scope limit: agents and designers fix small things freely; anything touching money logic gets an explicit review."
+      },
+      "visual": "A pipeline: mock, PR, engineer review, feature flag, release.",
+      "sources": [
+        "https://monzo.com/blog/how-Monzo-Designers-are-shipping-safer-faster-product-improvements"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Add a receipt after money moves",
+      "why": "GOV.UK and Apple both treat success as a record: reference, what happens next, a way to keep it. Credo ends at a green button.",
+      "change": "Keep Primary Button's success morph, then show a Receipt step or screen: reference, amount, payee, 'Arrives by', Share receipt. Record as a proposed rule beside 'main button owns success'.",
+      "effort": "medium",
+      "findings": [
+        "govuk-confirmation-record",
+        "wise-transfer-tracking",
+        "govuk-back-after-payment"
+      ]
+    },
+    {
+      "title": "Write the error and apology rules down",
+      "why": "Credo's errors are good by instinct; GOV.UK and Monzo give a checkable rule set agents can follow.",
+      "change": "Add to Patterns > Text and copy: instruction for empty, description for out of range; no 'please', 'sorry', 'invalid' in input errors; one 'We're sorry' only for Credo's own failures; active voice; no idioms.",
+      "effort": "small",
+      "findings": [
+        "govuk-error-wording",
+        "monzo-apologise-once",
+        "monzo-active-voice-short",
+        "inclusive-plain-english"
+      ]
+    },
+    {
+      "title": "Complete the one-time code states",
+      "why": "Code Input covers only the happy path; GOV.UK's pattern defines expiry, resend, wrong code and lockout.",
+      "change": "Add to Code Input: SMS autofill and paste, a wrong-code error, an expired state that resends, and a 'Didn't get a code? Resend in 0:45' row. Show each as a guide example.",
+      "effort": "small",
+      "findings": [
+        "govuk-security-code"
+      ]
+    },
+    {
+      "title": "Test enabled buttons that explain",
+      "why": "Credo decided disabled buttons; GOV.UK and Apple advise against them, and older users stall on silent grey buttons.",
+      "change": "Build a variant of Consent List and Amount Display where the Primary Button stays active and, on tap, points to what is missing. Compare with 40+ testers before changing the decided rule.",
+      "effort": "small",
+      "findings": [
+        "govuk-disabled-buttons",
+        "nng-older-blame-themselves"
+      ]
+    },
+    {
+      "title": "Show arrival time and payee name on reviews",
+      "why": "Wise and Apple show what arrives, when, and to whom, exactly as it will appear later.",
+      "change": "Add 'Arrives' and the payee name rows to Review Summary in China transfer and bill payments; name the payee as the transaction list will.",
+      "effort": "small",
+      "findings": [
+        "wise-full-calculation-upfront",
+        "apple-pay-name-the-payee"
+      ]
+    },
+    {
+      "title": "Study a Limits and safety screen",
+      "why": "Monzo's gambling block, self-set limits and Call Status protect vulnerable and older customers and fit Credo's components.",
+      "change": "Add a prototype 'Limits and safety' screen in More: List Rows for gambling block, daily limits, and a Call Status banner on Home, with a cooldown tray for switching protections off.",
+      "effort": "medium",
+      "findings": [
+        "monzo-gambling-block",
+        "monzo-self-set-limits",
+        "monzo-call-status",
+        "monzo-scam-warnings"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "Monzo writing principles",
+      "url": "https://monzo.com/tone-of-voice/",
+      "why": "The tone dial by channel and the clearest rules on apologies and jargon."
+    },
+    {
+      "title": "GOV.UK error message component",
+      "url": "https://design-system.service.gov.uk/components/error-message/",
+      "why": "The most precise, checkable rules for error wording anywhere."
+    },
+    {
+      "title": "GOV.UK form structure",
+      "url": "https://www.gov.uk/service-manual/design/form-structure",
+      "why": "Why one thing per page works, plus the six-question protocol."
+    },
+    {
+      "title": "GOV.UK confirm a phone number",
+      "url": "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/",
+      "why": "Every state a one-time code screen needs, with timings."
+    },
+    {
+      "title": "Apple HIG: Apple Pay",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/apple-pay",
+      "why": "Concrete rules for totals, payees, pending amounts and subscriptions."
+    },
+    {
+      "title": "Monzo: improving the gambling block",
+      "url": "https://monzo.com/blog/weve-improved-our-gambling-block",
+      "why": "A model for protective features: instant on, deliberately slow off."
+    },
+    {
+      "title": "Monzo: accessible identity verification",
+      "url": "https://monzo.com/blog/making-identity-verification-more-accessible",
+      "why": "A full case of camera capture redesigned with disabled testers."
+    },
+    {
+      "title": "Monzo: reimagining payment disputes",
+      "url": "https://monzo.com/blog/more-than-money-back-reimagining-payment-disputes-at-monzo",
+      "why": "Context over quizzes, with experiment results across 15 tests."
+    },
+    {
+      "title": "NN/g: usability for older adults",
+      "url": "https://www.nngroup.com/articles/usability-for-senior-citizens/",
+      "why": "Two decades of research on older users and readability."
+    },
+    {
+      "title": "Wise and Ragged Edge rebrand interview",
+      "url": "https://the-brandidentity.com/interview/how-the-ragged-edge-and-wise-teams-came-together-to-craft-a-pivotal-rebrand-for-the-worlds-money",
+      "why": "How contrast, icons, currency glyphs and rollout were handled."
+    }
+  ],
+  "gaps": [
+    {
+      "url": "https://wise.design/direction",
+      "reason": "Loads only navigation; foundations, content and component pages (wise.design/foundations etc.) return 404."
+    },
+    {
+      "url": "https://docs.wise.design/",
+      "reason": "Redirects to wise.design/404, including subpaths like /foundations/colour; Wise's public design docs appear to be offline."
+    },
+    {
+      "url": "https://medium.com/@therealstephsmith/accessible-but-never-boring-part-1-ec8222f1f364",
+      "reason": "Medium returned 403; Wise's two-part accessible rebrand series (colour, type, focus states) could not be read."
+    },
+    {
+      "url": "https://medium.com/@therealstephsmith/accessible-but-never-boring-part-2-e188db299bd0",
+      "reason": "Medium returned 403."
+    },
+    {
+      "url": "https://www.figma.com/community/file/1473640185102759202/monzo-product-writing-system-community",
+      "reason": "Figma community returned 403; Monzo's per-component writing rules (notification lengths, button rules) were not readable, only the blog summary."
+    },
+    {
+      "url": "https://www.revolut.com/blog/post/our-top-5-design-principles-at-revolut/",
+      "reason": "Returned 403; no Revolut findings included."
+    },
+    {
+      "url": "https://www.marketingweek.com/why-it-works-monzo-protect-customers/",
+      "reason": "Returned 403; a reported 15-second payment undo window could not be verified, so it is not included."
+    },
+    {
+      "url": "https://design-system.service.gov.uk/patterns/create-a-password/",
+      "reason": "Returned 404; no GOV.UK password findings included."
+    },
+    {
+      "url": "https://www.nngroup.com/videos/designing-seniors/",
+      "reason": "Page holds only a video summary; the four recommendations were not in text."
+    },
+    {
+      "url": "https://building.nu.com/nu-brand-system/",
+      "reason": "Readable but covers the brand-book website, not NuDS product rules; Cash App, Starling and Apple Card had no first-party design writing found."
+    }
+  ]
+}

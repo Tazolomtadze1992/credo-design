@@ -1,0 +1,172 @@
+[
+  {
+    "group": "Headline",
+    "name": "headline-1",
+    "fontSize": "48px",
+    "lineHeight": "58px",
+    "fontWeight": 700,
+    "letterSpacing": "0",
+    "usage": "Headline/Headline1 — amount entry (0.00₾)."
+  },
+  {
+    "group": "Headline",
+    "name": "headline-2",
+    "fontSize": "36px",
+    "lineHeight": "42px",
+    "fontWeight": 700,
+    "letterSpacing": "0"
+  },
+  {
+    "group": "Headline",
+    "name": "headline-3",
+    "fontSize": "32px",
+    "lineHeight": "40px",
+    "fontWeight": 700,
+    "letterSpacing": "0"
+  },
+  {
+    "group": "Headline",
+    "name": "headline-4",
+    "fontSize": "24px",
+    "lineHeight": "30px",
+    "fontWeight": 700,
+    "letterSpacing": "0",
+    "usage": "Screen titles (ავტორიზაცია)."
+  },
+  {
+    "group": "Headline",
+    "name": "headline-5",
+    "fontSize": "20px",
+    "lineHeight": "24px",
+    "fontWeight": 700,
+    "letterSpacing": "0",
+    "usage": "Large navigation bar title, result titles."
+  },
+  {
+    "group": "Headline",
+    "name": "headline-6",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "fontWeight": 700,
+    "letterSpacing": "0",
+    "usage": "Username, contact names."
+  },
+  {
+    "group": "Subtitle",
+    "name": "subtitle-1",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Page navigation title, badge-feedback medium."
+  },
+  {
+    "group": "Subtitle",
+    "name": "subtitle-2",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Badge large label, amounts in lists."
+  },
+  {
+    "group": "Subtitle",
+    "name": "subtitle-3",
+    "fontSize": "12px",
+    "lineHeight": "16px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Floating input label, small badge."
+  },
+  {
+    "group": "Subtitle",
+    "name": "subtitle-4",
+    "fontSize": "10px",
+    "lineHeight": "14px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Tab bar label."
+  },
+  {
+    "group": "Body",
+    "name": "body-1",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "fontWeight": 400,
+    "letterSpacing": "0.02em",
+    "usage": "Body/Body1 — input value and placeholder. Body1 - Underline adds text-decoration: underline."
+  },
+  {
+    "group": "Body",
+    "name": "body-2",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "fontWeight": 400,
+    "letterSpacing": "0.02em",
+    "usage": "Body/Body2 — list titles, checkbox labels, inline feedback. \"Body 2 - Underline\" is 14/18 underlined."
+  },
+  {
+    "group": "Body",
+    "name": "body-3",
+    "fontSize": "12px",
+    "lineHeight": "16px",
+    "fontWeight": 400,
+    "letterSpacing": "0.02em",
+    "usage": "Body/Body3 — helper text, descriptions, timestamps. Underline variant exists."
+  },
+  {
+    "group": "Body",
+    "name": "body-4",
+    "fontSize": "10px",
+    "lineHeight": "16px",
+    "fontWeight": 400,
+    "letterSpacing": "0.02em",
+    "usage": "Body/Body4 — set in Inter in the file. Underline variant exists.",
+    "family": "inter"
+  },
+  {
+    "group": "Button",
+    "name": "button-1",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "fontWeight": 700,
+    "letterSpacing": "0",
+    "usage": "Button/Button 1 — large & medium buttons. \"Button 1 - CAPS\" = same, text-transform: uppercase."
+  },
+  {
+    "group": "Button",
+    "name": "button-2",
+    "fontSize": "14px",
+    "lineHeight": "18px",
+    "fontWeight": 700,
+    "letterSpacing": "0",
+    "usage": "Button/Button 2 — small buttons. \"Button 2 - CAPS\" = uppercase."
+  },
+  {
+    "group": "Overline",
+    "name": "overline-1",
+    "fontSize": "14px",
+    "lineHeight": "16px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Overline/Overline1 — uppercase section labels."
+  },
+  {
+    "group": "Overline",
+    "name": "overline-2",
+    "fontSize": "12px",
+    "lineHeight": "16px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Uppercase."
+  },
+  {
+    "group": "Overline",
+    "name": "overline-3",
+    "fontSize": "10px",
+    "lineHeight": "14px",
+    "fontWeight": 500,
+    "letterSpacing": "0",
+    "usage": "Uppercase."
+  }
+]

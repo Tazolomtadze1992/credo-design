@@ -1,0 +1,32 @@
+[
+  {
+    "name": "shadow-xs",
+    "value": "0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.04)",
+    "usage": "Shadow/XS (Shadow/S is identical in the file)."
+  },
+  {
+    "name": "shadow-m",
+    "value": "0px 6px 12px 0px rgba(0, 0, 0, 0.08)",
+    "usage": "Shadow/M — also carries a 32px background blur in Figma (backdrop-filter: blur(32px))."
+  },
+  {
+    "name": "shadow-l",
+    "value": "0px 8px 24px 0px rgba(0, 0, 0, 0.08)",
+    "usage": "Shadow/L — raised cards, sheets."
+  },
+  {
+    "name": "shadow-xl",
+    "value": "0px 12px 36px 0px rgba(0, 0, 0, 0.08)",
+    "usage": "Shadow/XL — modals."
+  },
+  {
+    "name": "shadow-dropdown",
+    "value": "0px 8px 12px 0px rgba(0, 0, 0, 0.16), 0px 0px 4px 0px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(0, 0, 0, 0.08), 0px 0px 0px 1px rgba(0, 0, 0, 0.1)",
+    "usage": "Dropdown — menus and popovers."
+  },
+  {
+    "name": "shadow-focus",
+    "value": "0px 0px 0px 3px #b4dfff",
+    "usage": "Focus — 3px focus ring."
+  }
+]

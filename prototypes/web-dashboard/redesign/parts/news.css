@@ -1,0 +1,39 @@
+/* News: a small deck of calm cards, after "For you" on Wealthsimple's main page. Classes start with nw-.
+   Each card is one muted colour with the light on its left, where the object stands on the bottom edge.
+   Card and object stay the same in light and dark. */
+
+.nw-arrows { display: flex; gap: 12px; }
+.nw-arrow { position: relative; display: block; color: var(--rd-ink); transition: color 150ms, opacity 150ms; }
+.nw-arrow::after { content: ''; position: absolute; inset: -12px -6px; }
+.nw-arrow[aria-disabled='true'] { opacity: 0.28; cursor: default; }
+
+/* Room on top for the card behind, which looks out there. */
+.nw-deck { position: relative; z-index: 1; isolation: isolate; display: grid; margin: 18px 0 0; }
+.nw-slot { position: relative; grid-area: 1 / 1; min-width: 0; transform-origin: 50% 0; }
+.nw-card {
+  position: relative; display: flex; align-items: center; height: 100%; min-height: 146px; padding: 16px 16px 16px 150px;
+  border-radius: var(--rd-radius); background: radial-gradient(85% 130% at 18% 45%, var(--lit), var(--deep)); color: #ffffff;
+  cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.nw-card:active { cursor: grabbing; }
+.nw-card[data-story='friend-card'] { --lit: #69564f; --deep: #493330; }
+.nw-card[data-story='start-saving'] { --lit: #51625a; --deep: #2f4039; }
+.nw-card[data-story='health-insurance'] { --lit: #555d6c; --deep: #343b49; }
+.nw-object { position: absolute; left: 0; bottom: 0; width: auto; height: 146px; border-bottom-left-radius: var(--rd-radius); pointer-events: none; }
+.nw-text { position: relative; min-width: 0; }
+.nw-text h3 { font-size: var(--rd-text-body); font-weight: var(--rd-weight-body); line-height: var(--rd-line-row); }
+.nw-open { color: inherit; font: inherit; text-align: start; text-wrap: balance; pointer-events: none; }
+.nw-open svg { display: inline-block !important; margin: 0 0 0 4px; vertical-align: -2px; }
+.rd .nw-open:focus-visible { outline: none; }
+.nw-card:has(.nw-open:focus-visible) { outline: 2px solid var(--rd-ink); outline-offset: 2px; }
+.nw-text p { margin-top: 4px; color: #ffffffb3; font-size: var(--rd-text-small); line-height: var(--rd-line-text); text-wrap: pretty; }
+/* The card behind is the same card in the page's haze. */
+.nw-veil { position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--rd-page) 42%, transparent); pointer-events: none; }
+.nw-lift { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 18px 36px -14px #00000059; pointer-events: none; }
+.nw-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nw-open svg { transition: translate 200ms var(--rd-ease); }
+  .nw-card:hover .nw-open svg { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .nw-card:hover .nw-open svg { translate: none; } }

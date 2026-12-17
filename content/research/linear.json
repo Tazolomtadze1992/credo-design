@@ -1,0 +1,1019 @@
+{
+  "slug": "linear",
+  "title": "Linear on design, quality and how they build",
+  "by": "Linear (Karri Saarinen, Tuomas Artman and the Linear team)",
+  "url": "https://linear.app/now",
+  "kind": "articles",
+  "summary": "Linear's own writing on how they design and build: two UI redesigns (2024 and 2026), a theme system generated from three inputs in LCH, a Liquid Glass mobile app, quality rituals (Quality Wednesdays, zero bugs), The Linear Method and Karri Saarinen's essays on design in the AI era. It matters because Linear is the standard example of a dense product that still feels calm, built by tiny teams without handoffs.",
+  "lens": "Calm comes from subtraction and a few generated rules: let chrome recede, make structure felt rather than drawn, and protect quality with small weekly habits.",
+  "topics": [
+    {
+      "id": "calm",
+      "title": "Making a dense product feel calm"
+    },
+    {
+      "id": "colour",
+      "title": "Colour and theme generation"
+    },
+    {
+      "id": "glass",
+      "title": "Liquid Glass and native feel"
+    },
+    {
+      "id": "process",
+      "title": "Design process and redesigns"
+    },
+    {
+      "id": "quality",
+      "title": "Protecting quality"
+    },
+    {
+      "id": "writing",
+      "title": "How decisions are written"
+    },
+    {
+      "id": "ai",
+      "title": "Design with and for AI agents"
+    },
+    {
+      "id": "system",
+      "title": "Design system maturity"
+    }
+  ],
+  "findings": [
+    {
+      "id": "calm-recede-navigation",
+      "topic": "calm",
+      "title": "Navigation recedes so content leads",
+      "human": "Chrome that only orients you (sidebar, tabs) should be quieter than the content people came to work on.",
+      "agent": "Fact: the March 2026 refresh was built on the principle that elements should not compete for attention they have not earned. Content central to the task keeps focus; elements that help orientation and navigation step back. Concretely, the sidebar was made a few notches dimmer so the main area takes precedence, and the changelog lists dimmer navigation sidebars as a headline change. Apply it by ranking every element on a screen as either task content or orientation chrome, then lowering the contrast, size or colour of the chrome until the content clearly leads. Check: in a greyscale screenshot, the first thing the eye lands on should be the task content, not the navigation.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: the Tab Bar's soft-ink inactive tabs already follow this. Page Header circles and section All pills could be checked the same way, so the Amount Display or list stays the first read."
+      },
+      "visual": "Two phone screens side by side: left with a tab bar as bright as the content, right with the tab bar dimmed so the balance card leads.",
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh",
+        "https://linear.app/changelog/2026-03-12-ui-refresh"
+      ]
+    },
+    {
+      "id": "calm-structure-felt",
+      "topic": "calm",
+      "title": "Structure should be felt, not seen",
+      "human": "Use fewer borders and separators, softer and rounder, so grouping comes from layout rather than drawn lines.",
+      "agent": "Fact: the 2026 refresh found that borders and separators had multiplied without clear reason over two years of growth. The fix was three moves at once: use fewer of them, soften their contrast, and round their edges. The changelog summary calls this fewer dividers and less visual noise. The principle is that grouping should be readable from spacing, alignment and surface steps, and a line is only added when those are not enough. Apply it by auditing a screen for every visible line and asking whether spacing or a surface change already separates the two things. Check: count the lines on a screen before and after; each remaining line should separate things that would otherwise blur together.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo already chose No stroke cards (page grey to white is the only edge). List Row hairlines are decided iOS dividers; keep them, but treat any new line outside lists as needing a reason."
+      },
+      "visual": "Do/don't pair: a card with an outline plus inner dividers versus the same card with no outline and spacing doing the grouping.",
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "calm-fewer-smaller-icons",
+      "topic": "calm",
+      "title": "Fewer, smaller, uncoloured icons",
+      "human": "Linear cut icon count, shrank them and removed coloured icon backgrounds; icons stay only where they identify things.",
+      "agent": "Fact: in the 2026 refresh icon usage was reduced, sizes were scaled down, and the coloured backgrounds behind team icons were removed. Icons were kept where they do identification work: projects, issues, initiatives and statuses. The changelog adds that icons across the app were redrawn and resized in the same release. The reasoning ties back to the attention principle: a coloured icon tile is loud chrome, and many of them make a list noisy. Apply it by keeping an icon only when it helps someone recognise an item faster than its label, and by keeping icon containers neutral unless the colour carries meaning. Check: if removing an icon does not slow recognition, remove it.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's decided rule that List Row icon circles are neutral grey and only product glyphs, logos and card art keep their colour."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh",
+        "https://linear.app/changelog/2026-03-12-ui-refresh"
+      ]
+    },
+    {
+      "id": "calm-consistent-action-placement",
+      "topic": "calm",
+      "title": "Same action, same place, every screen",
+      "human": "Inconsistent placement of actions like Share or Copy link made the app feel messy; the refresh fixed their positions.",
+      "agent": "Fact: by 2026 actions such as sharing a page, copying a link and opening a pull request sat in unpredictable places in different header bars. The refresh made headers, navigation and view controls consistent across projects, issues, reviews and documents. The stated aim was to prune the product's edges so it feels familiar and fluid while keeping its density. The lesson is that inconsistency, not quantity, is often what makes a dense product feel chaotic: if people must search for the same action on each screen, the whole app feels noisier. Apply it by listing every header action across screens, giving each a fixed slot, and treating a new placement as a design-system decision rather than a local choice.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's Page Header (back, centred title, balancing slot) and Tray's built-in X already fix positions. Keep new header actions in the balancing slot, never ad hoc."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh",
+        "https://linear.app/changelog/2026-03-12-ui-refresh"
+      ]
+    },
+    {
+      "id": "calm-density-kept",
+      "topic": "calm",
+      "title": "Calm without giving up density",
+      "human": "Linear made the app calmer while keeping, even raising, information density: calm comes from hierarchy, not emptiness.",
+      "agent": "Fact: the 2024 redesign aimed to increase hierarchy and density in navigation, and the team tried layouts from very condensed to spacious on the small chrome surface before choosing. The 2026 refresh explicitly kept information density while reducing noise. So in Linear, calm is achieved by hierarchy (what recedes, what leads), fewer lines and consistent placement, not by adding whitespace. Interpretation: this works for professionals who scan a lot of items daily; the density level itself is an audience choice. Apply the technique (hierarchy and subtraction) without copying the density number.",
+      "key": false,
+      "credo": {
+        "fit": "conflict",
+        "note": "Judgment: Credo decided readable over compact for customers 40+. Borrow Linear's calming techniques, not its density; do not tighten rows or type to match a pro tool."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui",
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "calm-two-axis-alignment",
+      "topic": "calm",
+      "title": "Align labels, icons, buttons both ways",
+      "human": "In the 2024 sidebar and tabs, every label, icon and button was aligned vertically and horizontally: felt more than noticed.",
+      "agent": "Fact: during the 2024 stress tests the team aligned labels, icons and buttons on both axes in the sidebar and tabs, and the article says users will feel this rather than notice it. The point is that alignment is part of what makes dense chrome read as calm: when icons share one column and labels share one baseline grid, the eye stops doing small corrections. Apply it by checking that leading icons in rows share an x position, labels share a left edge, and trailing controls end on the same right edge across adjacent components. Check by overlaying vertical guides on a screenshot of stacked components.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's one 16px page gutter and its habit of measuring edges before showing. Extend the check to icon columns across List Row, Receipt Rows and Section Header."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "calm-unnoticed-is-success",
+      "topic": "calm",
+      "title": "Best refresh is one nobody notices",
+      "human": "Linear judged the 2026 refresh a success if most people simply felt the app was smoother, without spotting changes.",
+      "agent": "Fact: the 2026 refresh article closes by saying the best outcome is one most users do not notice, because good software is largely defined by the problems people never run into. Interpretation: this sets the review bar for polish work. A refinement that draws attention to itself (a new colour, a new animation) has to justify that attention; a refinement that removes friction should disappear. Apply it when reviewing a change: ask whether a returning user would describe the screen as different or just as easier. Prefer the second.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: useful framing for Credo's motion handoffs and glass values: a tray or push transition succeeds when it feels like iOS, not when it is noticed."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "colour-lch-perceptual",
+      "topic": "colour",
+      "title": "LCH makes equal lightness look equal",
+      "human": "Linear moved theme generation from HSL to LCH because equal lightness values actually look equally light.",
+      "agent": "Fact: Linear's custom themes were first generated in HSL; an LCH system existed but was only used for surfaces such as elevated and translucent elements. In the 2024 redesign they moved all theme generation to LCH because it is perceptually uniform: a red and a yellow at lightness 50 appear about equally light, so generated themes stay consistent whatever base colour a user picks. LCH also made surface elevation (background, panels, dialogs, modals) easier to express as lightness steps. Apply it by defining surfaces and ramps in a perceptual space and checking that colours meant to have equal weight share a lightness value.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's ramps are already OKLCH and Product Card colours share one lightness (about 0.51). Linear's case confirms the choice; nothing to change."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "colour-three-inputs",
+      "topic": "colour",
+      "title": "Themes from three inputs, not 98",
+      "human": "Linear replaced 98 hand-set colour variables per theme with three inputs: base colour, accent colour and contrast.",
+      "agent": "Fact: the old theme approach needed 98 specific variables per theme. The 2024 system generates a theme from three inputs: a base colour, an accent colour and a contrast value. A 2026 engineering post adds that these few inputs derive over 100 colour variables in LCH space. The benefit is that every theme, including default light and dark, follows the same relationships, so a fix to the generator fixes every theme at once, and new themes cannot drift. Apply it by expressing roles (surfaces, text levels, borders, accent states) as functions of a few inputs rather than as independent hex values, then hand-tuning only the generator. Check: changing one input should move every dependent role coherently.",
+      "key": true,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: Credo sets --credo-color-* roles and dark values one by one (e.g. #1B2530, #6197CE). A generator for neutrals and text levels would stop light/dark drifting; decided values become its test cases."
+      },
+      "visual": "Diagram: three dials (base, accent, contrast) feeding a box that outputs a grid of 100 role swatches for light and dark.",
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui",
+        "https://linear.app/now/styling-linear-for-the-future-stylex"
+      ]
+    },
+    {
+      "id": "colour-contrast-dial",
+      "topic": "colour",
+      "title": "Contrast is a single dial",
+      "human": "One contrast input lets the same theme run at normal or very high contrast, which serves accessibility directly.",
+      "agent": "Fact: Linear's generator has a contrast variable that controls how strong a theme's contrast is; the article compares settings of 30 and 100, and says it can produce very high-contrast themes for accessibility. The 2024 defaults also raised overall contrast: text and neutral icons got darker in light mode and lighter in dark mode. Interpretation: making contrast a parameter means accessibility is a setting of the system, not a separate hand-made theme. Apply it by deriving text, icon and border levels from a contrast parameter and testing the extremes. Check: at the high setting every text role should clear its target ratio on every surface.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: for 40+ customers an iOS Increase Contrast variant matters. Credo has no contrast input today; deriving text/secondary and border roles from one would make a high-contrast mode cheap."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui",
+        "https://linear.app/changelog/2024-03-20-new-linear-ui"
+      ]
+    },
+    {
+      "id": "colour-one-generator",
+      "topic": "colour",
+      "title": "Light, dark and custom share one generator",
+      "human": "Default light and dark themes are built by the same generator as user themes, so everyone shares one colour vocabulary.",
+      "agent": "Fact: after the 2024 redesign, Linear's light and dark themes use the same generator as custom themes. The article notes this gives designers and engineers a single vocabulary for colour. Interpretation: when the default themes are special cases hand-built outside the system, they drift from it and every fix happens twice. Building defaults with the same machinery keeps one source of truth. Apply it by producing dark mode from the same role definitions as light mode with different inputs, rather than a parallel table of overrides. Check: a role added for light should appear in dark automatically.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's dark mode copies iOS dark colours role by role. That is a valid decided choice; a shared generator could still produce it, with iOS values as targets."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "colour-limit-accent-in-neutrals",
+      "topic": "colour",
+      "title": "Keep the accent out of neutrals",
+      "human": "Linear limited how much of its blue leaked into greys, making the interface more neutral and the accent more meaningful.",
+      "agent": "Fact: in 2024 the team moved toward a more neutral look by limiting how much blue (the chrome and accent colour) entered the calculations of other colours. In 2026 they went further: the cool, blue-ish default greys became a warmer, less saturated grey, while staying crisp. Interpretation: tinting neutrals with the brand hue makes everything faintly branded, which dilutes the accent when it really signals something. Apply it by keeping grey chroma very low and checking that the accent hue appears only on roles that mean something. Check: sample greys in OKLCH; chroma should be near zero unless a tint is a deliberate, decided choice.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: aligns with Blue means tappable and Credo's neutral bg/canvas (#F2F2F2, chroma 0). Dark text keeps Apple's slight cool tint by decision; leave it."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui",
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "colour-warm-grey-iteration",
+      "topic": "colour",
+      "title": "Warmer grey needs many iterations",
+      "human": "Moving greys warmer is a fine line: too warm reads muddy, so Linear iterated heavily before shipping.",
+      "agent": "Fact: the 2026 refresh moved default light and dark palettes from cool and blue-ish to a warmer grey that is less saturated. The authors note that going too warm risks a muddy look, so they iterated extensively. Custom theme creation (base colour, accent, contrast) stayed available. Interpretation: grey temperature changes the character of the whole app with tiny numeric shifts, so it should be judged on full screens in both modes, not on swatches. Apply it by comparing whole screens at two or three grey temperatures side by side before choosing.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Judgment: Credo's greys are decided (neutral light, iOS cool-tinted dark). Only relevant if grey temperature is reopened; then compare full screens behind a switcher, never swatches."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "colour-opacity-sketching",
+      "topic": "colour",
+      "title": "Sketch elevation with black and white opacity",
+      "human": "Karri explored the 2024 redesign with black and white opacities to express elevation and hierarchy fast.",
+      "agent": "Fact: in the 2024 concept phase Karri worked mostly with black and white opacities, which let him express elevation and hierarchy quickly before final colours existed. Interpretation: during exploration, opacity overlays let one value mean 'one step up' on any background, which keeps the hierarchy question separate from the colour question. Final values were then produced by the LCH generator. Apply it in early exploration: decide how many surface levels a screen needs using opacity steps, then convert them to real tokens once the hierarchy is right.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's glass film percentages (80% light, 76% dark) work like this already. For new surfaces, settle levels with opacity first, then map to --credo-color-* roles."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "colour-token-tuning-tool",
+      "topic": "colour",
+      "title": "A live tool to tune tokens",
+      "human": "Linear built an in-app colour tool to tweak each token's hue, chroma and lightness and share 'recipes'.",
+      "agent": "Fact: for the 2026 refresh the team used Claude Code to build a colour tool inside their dev toolbar in a couple of hours. It reproduces the user-facing theme builder and adds hue, chroma and lightness controls for individual design tokens. People shared preferred combinations as recipes. Token values were exported as JSON and imported into Figma with a plugin built by designer Yann-Edern Gillet, so prototypes matched the system. Apply it by tuning tokens on the live product, not in a separate file, and by making the chosen values exportable so code and design stay in sync.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: Credo compares variants with toolbar switchers but tunes colour values by edits. A token panel on the phone (OKLCH sliders per role, exportable) would speed decisions like the dark blue fill."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "colour-scoped-themes",
+      "topic": "colour",
+      "title": "Themes can be scoped to a subtree",
+      "human": "Linear can regenerate a theme for one region, such as a selected row, by nesting theme providers.",
+      "agent": "Fact: in Linear's StyleX setup, components use ordinary token variables as placeholders, and a ThemeProvider injects one CSS rule per generated theme, scoped to its boundary. Nested providers scope themes to subtrees; selecting a row regenerates the theme around that row's background. Interpretation: because colours are generated from inputs, a coloured region can get a full, correct set of text and border roles for its own background instead of one-off overrides. Apply it where content sits on a coloured surface: generate roles for that surface rather than hand-picking 'text on X' values.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Product Card's solid category colours and sent chat bubbles each needed hand-picked on-colour roles. A scoped generator could supply text and secondary roles per product colour."
+      },
+      "sources": [
+        "https://linear.app/now/styling-linear-for-the-future-stylex"
+      ]
+    },
+    {
+      "id": "type-display-cut-for-headings",
+      "topic": "calm",
+      "title": "Display cut for headings only",
+      "human": "Linear uses Inter Display for headings and regular Inter for everything else: expression at the top, quiet text below.",
+      "agent": "Fact: the 2024 redesign introduced Inter Display for headings to add expression while staying readable, and kept regular Inter for all other text. The article gives no sizes or weights. Interpretation: a display optical cut lets headings look refined at large sizes without changing family or adding weight, which keeps type hierarchy calm. Apply it by using the display cut only above a size threshold and keeping body text in the text cut. If the platform font switches cuts automatically by size (as SF Pro does on iOS), no manual rule is needed.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's hierarchy uses weight and colour with few sizes. If its typeface has a display cut, use it only for the large Amount Display figure, not 18/500 page titles."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "glass-prokit-discipline",
+      "topic": "glass",
+      "title": "Liquid Glass with pro-tool discipline",
+      "human": "Linear took Liquid Glass's depth and translucency but applied it with restraint suited to sustained, focused work.",
+      "agent": "Fact: for its October 2025 mobile redesign Linear liked Liquid Glass but framed its use through Apple's old split between consumer Aqua and the professional ProKit language: keep the translucency, depth and physicality, but apply them in a purpose-built, disciplined way for sustained work. They built one custom SwiftUI modifier for all glass surfaces: a Gaussian blur base, a subtle gradient, a specular highlight from a shader, a rounded-rectangle signed distance field for shape and lighting, masking and a soft shadow, with a light source that moves as people interact. Apply it by building one glass material and reusing it everywhere rather than tuning glass per screen.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's one GlassCapsule material for every tab bar and glass only on controls over moving content, while cards and rows stay solid."
+      },
+      "sources": [
+        "https://linear.app/blog/linear-liquid-glass"
+      ]
+    },
+    {
+      "id": "glass-no-refraction",
+      "topic": "glass",
+      "title": "Skip refraction in dense interfaces",
+      "human": "Linear deliberately left out Liquid Glass refraction: it hurts readability in dense professional screens.",
+      "agent": "Fact: Linear omitted refraction from its glass material for two reasons: it needs pixel-level data that third-party developers cannot get, and it can reduce readability in dense, professional interfaces. They relied instead on precise blur, masking and lighting to show depth while keeping content clear. Interpretation: the bending effect is the most decorative part of Liquid Glass and the least legible; depth can be conveyed without it. Apply it by treating refraction as optional, and keeping it off any surface that carries text people must read. Check: text on glass should be measured over the worst content that can scroll under it.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's Tab Bar rim bends what is behind it (16px bezel, Chromium only). Keep refraction on the rim only, never under labels, and confirm 4.5:1 over busy content."
+      },
+      "visual": "Pair: a glass tab bar with refraction distorting a list behind its labels versus one with blur only and crisp labels.",
+      "sources": [
+        "https://linear.app/blog/linear-liquid-glass"
+      ]
+    },
+    {
+      "id": "glass-increase-contrast",
+      "topic": "glass",
+      "title": "Glass follows Increase Contrast",
+      "human": "When iOS Increase Contrast is on, Linear's custom glass draws solid outlines, mirroring what Apple's glass does.",
+      "agent": "Fact: under iOS's Increase Contrast setting, the system draws solid outlines around glass elements, and Linear's custom material mirrors that behaviour. Interpretation: a custom glass material has to reimplement the accessibility fallbacks the system material gets for free, or it quietly fails people who rely on them. Apply it by listing every system accessibility setting that changes materials (Increase Contrast, Reduce Transparency, Reduce Motion) and giving the custom material an explicit response to each. Check each setting on a real screen with busy content behind the glass.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: Credo's glass has a Reduce Transparency solid fallback, but no Increase Contrast response was found. Add solid rims on GlassCapsule and glass bars under prefers-contrast: more."
+      },
+      "sources": [
+        "https://linear.app/blog/linear-liquid-glass"
+      ]
+    },
+    {
+      "id": "glass-own-tab-bar",
+      "topic": "glass",
+      "title": "Build your own bar when needed",
+      "human": "Linear built a custom glass tab bar because Apple's could not hold more than five items or be reshaped.",
+      "agent": "Fact: Linear chose not to adopt Apple's Liquid Glass APIs because they would not give enough control for customisable, role-dependent navigation. They built their own tab bar that can expand beyond Apple's five-item limit, similar to how a tab bar becomes a sidebar on iPad. Building it themselves also brought the new look to iOS 18 users. Their iOS team was two engineers. Interpretation: copying the system look with your own component is justified when the product needs a structure the system component cannot express, and it costs owning every detail and fallback.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's TabBar and GlassCapsule are its own iOS 26 lookalikes for the web lab; Linear's case shows the cost is owning accessibility fallbacks too."
+      },
+      "sources": [
+        "https://linear.app/blog/linear-liquid-glass"
+      ]
+    },
+    {
+      "id": "glass-small-physical-cues",
+      "topic": "glass",
+      "title": "Lift on touch, soft scroll edges",
+      "human": "Touched glass lifts slightly, overscroll briefly distorts, and scroll edges get a variable blur matching Apple's soft edge.",
+      "agent": "Fact: Linear's glass adds small physical cues: touched elements lift slightly for quick feedback; dragging past a view's edge briefly distorts it; and scroll views get a variable blur at top and bottom that intensifies toward the screen edge, with a colour mask to match Apple's system-wide soft edge, which Apple uses internally but does not expose. Interpretation: matching the system edge treatment is what makes a custom app feel native next to Apple's apps. Apply it by copying the platform's scroll-edge behaviour exactly rather than inventing a fade band.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's decided credo-scroll-edge (iOS 26 soft top edge, no band). Press lift on glass controls could be checked against Primary Button's pressed state."
+      },
+      "sources": [
+        "https://linear.app/blog/linear-liquid-glass"
+      ]
+    },
+    {
+      "id": "glass-native-conventions",
+      "topic": "glass",
+      "title": "Lean on platform conventions to feel native",
+      "human": "For the 2024 desktop redesign Linear leaned on Apple's conventions so the app felt native, then adapted for browsers.",
+      "agent": "Fact: in the 2024 stress tests the team tested the environment first: Linear runs in Electron but must also work in browsers, so previous/next buttons, history and tabs had to be removable for browser use. They tried layouts from condensed to spacious and leaned on Apple's design conventions so the desktop app felt native. Interpretation: platform conventions are a free design system that users already know; deviating has to buy something. Apply it by naming the platform reference for each piece of chrome (which Apple app does this?) before designing it.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's habit of fitting to iOS recordings (push, tray detents, Settings spacing). Keep naming the iOS source in each pattern's rule."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "process-design-debt",
+      "topic": "process",
+      "title": "Pay design debt every 2-3 years",
+      "human": "Shipping weekly piles up design debt; Karri suggests a full reset every 2-3 years, done as one sweep.",
+      "agent": "Fact: Karri argues that a fast product accumulates design debt because each new capability strains surfaces designed for older functionality, until the whole feels unbalanced. For a quickly evolving product he suggests paying it every 2-3 years, since waiting makes it harder to untangle. He argues for big sweeps over view-by-view updates, because the experience is holistic and visual, unlike modular code: updating one view at a time makes it more disjointed. Challenges he names: there is never a convenient time, ROI is hard to show, global redesigns can dip A/B metrics short term, and teams resist changes to surfaces they own.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo already runs sweeps (plan 024 put every study on glass and light/dark). Schedule a periodic consistency sweep across all studies instead of fixing screens one at a time."
+      },
+      "sources": [
+        "https://linear.app/now/a-design-reset"
+      ]
+    },
+    {
+      "id": "process-concept-car",
+      "topic": "process",
+      "title": "Start a redesign as a concept",
+      "human": "Frame a redesign as a concept, like a concept car, explored broadly before committing, so people engage rather than attack.",
+      "agent": "Fact: Karri recommends starting a redesign with a standalone team exploring a concept the company can rally around; framing it as a concept, like an automaker's concept car, makes people less likely to attack it outright. Leaders and teams are brought into concept iterations so the direction becomes familiar. In practice for 2024, Karri designed full screen sets and flows daily in Figma (Inbox, roadmap, projects, upcoming features), linked them into clickable prototypes and made hundreds of screens before narrowing to a few directions. He also says a redesign this big rarely works without CEO backing and is easier to justify when tied to a change in product direction.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's lab is already a concept space. For big changes (Home, Chat), show full flows across several screens, not single frames, before asking for a decision."
+      },
+      "sources": [
+        "https://linear.app/now/a-design-reset",
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "process-stress-tests",
+      "topic": "process",
+      "title": "Stress-test new chrome on every view",
+      "human": "Before building, Linear tried the new chrome on every main view, view type, theme and environment.",
+      "agent": "Fact: before implementing the 2024 redesign the team ran stress tests in three areas. Environment: Electron versus browser, condensed versus spacious. Appearance: light, dark and the custom theme generator. Hierarchy: every view type (list, board, timeline, split, fullscreen) plus extra headers for filters and display options and side panels for metadata. The main views tested were Inbox, Triage, My Issues, Issues List, Project, Cycles, Roadmap and Search. Behaviour definitions for sidebar, tabs, app headers and view headers came next. Apply it by placing any new shared component on every screen type and both themes before calling it decided. Check: list the screens it was tried on in the rule.",
+      "key": true,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo tests glass and dark per study, but new components are often decided on one screen. Before tagging a component rule decided, render it on Home, a tray flow, Chat and a review, light and dark."
+      },
+      "visual": "A grid: one new header component placed across eight view types in light and dark, with a tick or cross under each cell.",
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "process-flagged-rollout",
+      "topic": "process",
+      "title": "Ship behind a flag with a toggle",
+      "human": "Linear shipped both redesigns behind feature flags, with a one-click toggle to compare old and new side by side.",
+      "agent": "Fact: the 2024 redesign took about six weeks across five milestones: stress tests of main views; behaviour definitions; sidebar and chrome refresh plus better light and dark contrast behind a feature flag for internal use; a private beta rolled out to a growing share of workspaces each day; general availability. An internal developer toolbar got a toggle to switch the new UI on and off for comparison. The 2026 refresh reused the dev toolbar so people could toggle flags with one click, which let the team ship incremental changes instead of one big release. Apply it by always keeping the previous version one click away while a change is being judged.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's on-page toolbar switchers for comparing variants (never URL params). Keep the old variant reachable until the user decides, then remove the switch."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui",
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    },
+    {
+      "id": "process-dogfood-by-role",
+      "topic": "process",
+      "title": "Dogfood by the parts each team uses",
+      "human": "Before company-wide rollout, each internal team tested the redesign on the parts of the app they use most.",
+      "agent": "Fact: after the 2024 offsite there was about a week of refinement, then a company-wide internal rollout where Product, Sales, Customer Success and Brand each tested the areas they use most. A dedicated Slack channel collected feedback, and weekly project updates were piped into Linear so context stayed in one place. Interpretation: assigning testers to the areas they know turns vague 'looks nice' feedback into specific breakage reports. Apply it by giving each reviewer a named flow to use for real, rather than asking for general impressions.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's reviewers are the designer and AI reviews. Give each review a named flow (send money, auto lombard) to walk end to end rather than one screen."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      ]
+    },
+    {
+      "id": "process-explore-then-commit",
+      "topic": "process",
+      "title": "Explore unfiltered, then commit with engineers",
+      "human": "Explore without filtering for feasibility; get rough feedback early; commit only after engineers have weighed in.",
+      "agent": "Fact: The Linear Method's design project guidance runs: verify the problem is real (feature requests often describe a fix, not the need); explore freely in an 'Explore designs' issue without filtering for feasibility, system fit or quality, for a few hours to a few days; gather feedback early while work is rough; tell reviewers whether you want feedback on the overall direction or on details, because mixing them derails discussion; ask why people react as they do, since negative feedback may reveal gaps in the story rather than a wrong direction; run at least one internal round including the engineers who will build it; then commit and break the direction into small design tasks finished one at a time.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: when Credo asks the user to choose, say whether the question is direction or detail. Exploration variants need not fit the design system; the chosen one must."
+      },
+      "sources": [
+        "https://linear.app/method/manage-design-projects"
+      ]
+    },
+    {
+      "id": "process-no-handoff",
+      "topic": "process",
+      "title": "No handoff between design and code",
+      "human": "Linear has no 'handoff to dev': designers and engineers share the project from spec to ship.",
+      "agent": "Fact: Karri lists eliminating handoffs as a rule for quality: splitting work so a PM decides, a designer draws and an engineer builds weakens results. At Linear designers and engineers collaborate from the project spec onward; each user-facing project has a designer; teams share projects but file their own issues. The Method says designers explore and challenge ideas while engineers test feasibility. Karri also rotates people across areas so no part of the product gets a lower standard (nobody works on search every day), and says users care about the experience, not the org chart. Apply it by having the builder see the design rationale, not just the picture.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's agents build from the same rules the designer decides (AGENTS.md, patterns.js). Keep rule text carrying the reason, so the builder inherits the why, not only values."
+      },
+      "sources": [
+        "https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/",
+        "https://linear.app/method/manage-design-projects",
+        "https://linear.app/method/introduction"
+      ]
+    },
+    {
+      "id": "process-small-scope",
+      "topic": "process",
+      "title": "Projects: 1-3 weeks, 1-3 people",
+      "human": "Scope projects to 1-3 weeks with 1-3 people; cutting scope is how Linear raises quality.",
+      "agent": "Fact: The Linear Method says projects should finish in 1-3 weeks with 1-3 people, small fixes in hours to a day, and anything larger split into stages. Linear's first Cycles and Projects MVPs took about two weeks each, reached the team and private beta in week one, and were fixed from feedback after. Karri's rules add that teams struggling with quality usually try to do too much: build part of a feature exceptionally well, then gather feedback. Small teams of 3-5 with good taste decide, not committees. Apply it by cutting a flow to its core steps and polishing those fully before adding branches.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: for Credo studies, finish one flow (e.g. Automatic orders' main path) to full quality before adding edge branches and variants."
+      },
+      "sources": [
+        "https://linear.app/method/scope-projects",
+        "https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/",
+        "https://linear.app/now/why-is-quality-so-rare"
+      ]
+    },
+    {
+      "id": "process-design-is-search",
+      "topic": "process",
+      "title": "Design is a search, not a pipeline",
+      "human": "Design moves between problem, concept and execution, and back; restate the problem before showing solutions.",
+      "agent": "Fact: in 'Design is more than code' Karri describes design as rarely linear. First, design the problem: is it real, what happens if unsolved, who defined it. Unclear problems are the most common reason projects stall, because stakeholders hold different problems and get compromise solutions. His method: write the problem down, name stakeholders, restate it when presenting, and if people react, align on the problem first. Then the conceptual stage decides overall form, in words, paper, a design tool or code (Linear chose projects as a separate entity, not a label). Execution needs code and can send you back. He likens the upfront work to the goal and context you give an agent.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's study plans could open with one written problem line before variants, and switcher reviews could restate it, so choices are judged against the problem, not taste."
+      },
+      "sources": [
+        "https://linear.app/now/design-is-more-than-code"
+      ]
+    },
+    {
+      "id": "process-output-not-design",
+      "topic": "process",
+      "title": "Generated form is not a solved problem",
+      "human": "AI produces plausible screens fast; design is the fit between form and its context, which output alone skips.",
+      "agent": "Fact: in 'Output isn't design' (April 2026) Karri uses Christopher Alexander's idea that design is finding a good fit between a form and its context, where context means all the forces: needs, technical limits, conflicting requirements, habits, edge cases. AI tools generate polished outputs quickly but tend to skip shaping the problem, giving products that look impressive yet feel brittle and full of unexamined decisions. He prefers working visually because it is slow enough to think. AI helps with prototyping and exploring, but judgment, conversation and time remain the design. Apply it by checking each generated screen against its listed forces (edge cases, states, constraints), not only its look.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo is mostly built by agents. Each new screen should list its forces (40+ readers, error and empty states, money edge cases) and be checked against them, not just against a reference look."
+      },
+      "sources": [
+        "https://linear.app/now/output-isn-t-design"
+      ]
+    },
+    {
+      "id": "quality-wednesdays",
+      "topic": "quality",
+      "title": "Quality Wednesdays: one small fix weekly",
+      "human": "Every engineer finds and fixes one small flaw a week, under an hour, and shows it at Wednesday's meeting.",
+      "agent": "Fact: since early 2023 each Linear engineer finds and fixes one defect that lowers overall quality, not a reported bug but a small imperfection. Fixes usually take 30 minutes or less and rarely more than about an hour. They are shown at the Wednesday meeting and tracked with a 'quality' label. It is not strictly mandatory, but missing a week means bringing two next time. People keep running lists, pick themes (preferences, keyboard navigation, accessibility, mobile layouts) or fix while working. Examples: making adjacent buttons the same size; stopping the issue composer jumping in height when a line is added. Over two years: more than 1,000 fixes, and engineers now catch such flaws while building.",
+      "key": true,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: Credo could run a weekly polish pass: one small flaw per study (a size mismatch, a jump, a contrast miss), labelled and logged as an observation in the motion guide's study notes."
+      },
+      "visual": "A before/after strip of tiny fixes: two adjacent buttons of different heights made equal; a composer that jumps made steady.",
+      "sources": [
+        "https://linear.app/now/quality-wednesdays"
+      ]
+    },
+    {
+      "id": "quality-fresh-eyes",
+      "topic": "quality",
+      "title": "Makers miss flaws in their own work",
+      "human": "Nobody spotted an animation flaw in a recording; each reviewer found different flaws. Quality needs many eyes.",
+      "agent": "Fact: Quality Wednesdays began at a 2023 offsite. Tuomas Artman showed a screen recording of three hover buttons with an animation flaw and nobody spotted it. Then each person reviewed parts of the app and found different small imperfections. The conclusion was that people struggle to see problems in interfaces they built, so quality has to be a shared effort and a trained eye. Two years on, the team says it would now catch that animation flaw. Apply it by having someone other than the builder review motion and detail, and by practising on recordings slowed down.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's use of independent reviews (Shift Nudge, separate agent reviewers). Add slowed-down recordings of motion handoffs to those reviews."
+      },
+      "sources": [
+        "https://linear.app/now/quality-wednesdays"
+      ]
+    },
+    {
+      "id": "quality-zero-bugs",
+      "topic": "quality",
+      "title": "Zero bugs: fix or close, no backlog",
+      "human": "Every bug is fixed within 7 days (48 hours if high priority) or marked won't fix. No bug backlog.",
+      "agent": "Fact: Linear's zero-bugs policy (formalised about two years before the September 2025 post): low-priority bugs are due within 7 days, high-priority within 48 hours. Reasoning: fixing now costs the same as fixing later but users suffer less. To start, they paused all projects for three weeks to clear about 175 open bugs. A weekly rotation triages incoming bugs; the assignee either fixes or marks 'won't fix'; the backlog option was removed. Engineers check assigned bugs first each morning. A weekly dashboard rebalances load; anyone at four or five open bugs gets help. They fixed over 2,000 bugs in a year. Apply it by refusing a 'later' state for defects.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: for a prototype lab, apply the 'no later' idea to known visual defects: a found flaw is fixed in the same session or recorded as won't fix with a reason, never left open."
+      },
+      "sources": [
+        "https://linear.app/now/zero-bugs-policy",
+        "https://linear.app/now/why-is-quality-so-rare"
+      ]
+    },
+    {
+      "id": "quality-spec-is-minimum",
+      "topic": "quality",
+      "title": "The spec is the floor",
+      "human": "Meeting the spec is the minimum; quality is the care added beyond it, like a door that closes perfectly.",
+      "agent": "Fact: Karri's rules say building to spec is easy but a great product needs extra care; a door that opens meets spec, craft makes it close perfectly. He also separates quality from perfection: products can start rough and improve with beta users, but nothing below the bar should reach customers. In 'Why is quality so rare' he lists Linear's practices: quality as north star; intuition and customer listening before data; hiring for craft via work trials; small teams of 3-5; no handoffs; half-baked work tested internally first; zero bugs with fixes in 7 days. Apply it by reviewing a finished screen for what the rule did not ask for: transitions, empty states, press feedback.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo's decided rules are the floor. Reviews should also look for what no rule covers yet, and record those as proposed rules."
+      },
+      "sources": [
+        "https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/",
+        "https://linear.app/now/why-is-quality-so-rare"
+      ]
+    },
+    {
+      "id": "quality-judgment-over-ab",
+      "topic": "quality",
+      "title": "Judgment over A/B tests",
+      "human": "Linear does not decide by data or A/B tests; it builds intuition and hires people who decide well.",
+      "agent": "Fact: Karri says Linear does not make decisions from data or experiments, including A/B tests, because quality is hard to measure and you sometimes have to surprise users in ways data, or users themselves, cannot point to. Teams build intuition and treat mistakes as thought experiments. In 'Why is quality so rare' he ties software's decline partly to metrics replacing purpose and A/B testing replacing judgment. Linear measures success qualitatively, e.g. whether it comes up in organic conversations about quality. Interpretation: this works when the deciders have strong taste and listen closely to users; it is not a rejection of research.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: Credo decides by the designer's judgment over side-by-side variants, recorded with quotes. Consistent with Linear; keep citing user evidence (e.g. video completion) where it exists."
+      },
+      "sources": [
+        "https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/",
+        "https://linear.app/now/why-is-quality-so-rare"
+      ]
+    },
+    {
+      "id": "quality-review-for-fit",
+      "topic": "quality",
+      "title": "Review for fit when agents write code",
+      "human": "With agents finding bugs, human reviewers check fit with the system, the real problem, edge cases and UX.",
+      "agent": "Fact: in June 2026 Linear's engineering lead noted issues created and PRs merged each rose about 50% from January to March 2026 as agents improved, and worried reviewers would rubber-stamp. Their review flow: link each change to its origin (customer feedback, bug, discussion); for visible changes open a preview build and flag problems with screenshots or recordings; scan size first, then a guided review grouped into logical chunks. Agents handle most bug-finding and logic checks, so humans focus on whether a change fits the system, solves the real problem, handles edge cases and UX, or has a better alternative. Quality means useful, not just correct.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's tests catch raw colours and spacing; human review should spend its time on fit and edge cases, with screenshots of both themes attached to each change."
+      },
+      "sources": [
+        "https://linear.app/now/reviewing-code-in-the-agent-era"
+      ]
+    },
+    {
+      "id": "writing-short-specs",
+      "topic": "writing",
+      "title": "Short specs: why, what, how",
+      "human": "Project specs stay short enough to be read, cover why, what and how, and force scoping.",
+      "agent": "Fact: The Linear Method says to write project specs short so people actually read them; each explains why, what and how, and the act of writing forces scoping so the team builds the right thing. Each project and issue has one named owner who writes the brief and is accountable, though others contribute. The owner writes specs and gathers feedback until the approach feels right, which can take a couple of weeks; only then does building start and move fast. UX is discussed at the product and feature level with designers, engineers and customer-facing people, not pushed down to tasks. Apply it by giving each study a one-screen brief with an owner.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's numbered plans (plan 024, 025) act as specs. Keep each to why/what/how on one screen, with the open decisions listed for the user."
+      },
+      "sources": [
+        "https://linear.app/method/introduction",
+        "https://linear.app/method/write-issues-not-user-stories"
+      ]
+    },
+    {
+      "id": "writing-issues-not-stories",
+      "topic": "writing",
+      "title": "Write tasks, not user stories",
+      "human": "Issues are concrete tasks with short titles, written by the person doing them; quote user feedback word for word.",
+      "agent": "Fact: The Linear Method argues user stories are an outdated ritual: slow to write and read, they obscure the work and push product detail to task level, turning engineers into requirement-coders. Instead an issue is a concrete task with a defined outcome (code, design, a document). Titles are short and direct because they are scanned in lists. Descriptions are optional and hold only what is needed. Bug and feature reports quote user feedback directly rather than summarising, with a link to the source. The person doing the work writes the issue; someone filing for others states the problem, and the assignee rewrites it as a task.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's rule sources, which quote the user verbatim with a date. Keep quoting rather than paraphrasing, and keep rule titles short and scannable."
+      },
+      "sources": [
+        "https://linear.app/method/write-issues-not-user-stories"
+      ]
+    },
+    {
+      "id": "writing-plain-terms-decide",
+      "topic": "writing",
+      "title": "Plain terms, decide and move on",
+      "human": "Call things by their common names, and prefer a reasonable decision made now over a perfect one later.",
+      "agent": "Fact: two of The Linear Method's eight principles: aim for clarity, using standard common terms rather than coined vocabulary that means different things to different teams (a project is called a project); and decide and move on, because perfect answers rarely exist and a quick reasonable decision often matters more than the best option. The 'Generate momentum' page adds: when unsure, act on intuition, talk to users, and build so wrong decisions can be reverted. Other principles: build for the creators, purpose-built, create momentum, meaningful direction, say no to busy work, simple first then powerful.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's plain English, sentence case and switcher-then-decide habit. Reversibility is why rules are marked replacedBy, not deleted."
+      },
+      "sources": [
+        "https://linear.app/method/introduction",
+        "https://linear.app/method/building-with-momentum"
+      ]
+    },
+    {
+      "id": "writing-changelog",
+      "topic": "writing",
+      "title": "A weekly changelog keeps momentum",
+      "human": "Publish weekly: one to three highlights, small fixes grouped, written by the builder, with screenshots or video.",
+      "agent": "Fact: Karri's 2020 post says Linear published over 50 changelogs in its first year. Rules: weekly or biweekly, try never to skip (if there is nothing, ask why progress stalled); include only what people care about (internal work only if it has visible effects); highlight one to three larger changes and group small fixes in one section, since those show attention to annoyances; rotate writing, usually the builder writes about their feature; add screenshots or video; any format works. The Method also lists writing a changelog as a practice, for internal reflection and to show users steady investment.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's Decision log records rules, not changes. A short weekly 'what changed' entry per study with before/after frames would help the designer and agents see momentum."
+      },
+      "sources": [
+        "https://linear.app/now/startups-write-changelogs",
+        "https://linear.app/method/introduction"
+      ]
+    },
+    {
+      "id": "writing-opinionated",
+      "topic": "writing",
+      "title": "Be opinionated: defaults over options",
+      "human": "Purpose-built software with strong defaults beats endless flexibility, which turns into chaos as teams grow.",
+      "agent": "Fact: The Linear Method's 'purpose-built' principle says to build for a specific job rather than unlimited flexibility, because open customisation lets every team invent its own workflow and causes chaos at scale. Karri's rules add: be opinionated; designing for everyone makes something flexible but not great at anything, while designing for a specific user gives a clear value. In interviews he compares this to Apple's approach and notes flexibility rises higher in the org while day-to-day workflows stay opinionated. Apply it in a design system by deciding one way to do each thing and recording it, instead of offering variants.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's decided rules (one tray frame, one row style per context, never two Secondary Buttons stacked). Keep removing switchers once the user decides."
+      },
+      "sources": [
+        "https://linear.app/method/introduction",
+        "https://www.figma.com/blog/karri-saarinens-10-rules-for-crafting-products-that-stand-out/",
+        "https://review.firstround.com/podcast/inside-linear-why-craft-and-focus-still-win-in-product-building.md"
+      ]
+    },
+    {
+      "id": "ai-workbench",
+      "topic": "ai",
+      "title": "AI sits on a workbench, not chat",
+      "human": "Build a structured app first and add AI to it; generic chat is a weak form for specific tasks.",
+      "agent": "Fact: in 'Design for the AI age' (April 2025) Karri argues chat became the default AI interface but is imprecise and integrates poorly with real workflows; exported artifacts are a band-aid. Better: build a functional app with traditional UI, then add AI on top. Structured inputs and outputs reduce cognitive load and limit variance. Unbounded AI is like a river without banks; designers build the banks. The app is a workbench that gives AI context, and as agents do more, it is where they are deployed, operate under guidelines, and produce output people review and approve. Apply it by giving any assistant feature a structured place in an existing flow.",
+      "key": false,
+      "credo": {
+        "fit": "n/a",
+        "note": "Judgment: relevant if Credo's Chat gains an assistant: answers should open the existing tray flows (Review Summary, Primary Button) rather than complete payments inside free chat."
+      },
+      "sources": [
+        "https://linear.app/now/design-for-the-ai-age"
+      ]
+    },
+    {
+      "id": "ai-agent-guidelines",
+      "topic": "ai",
+      "title": "Six rules for agents among people",
+      "human": "Agents disclose they are agents, act natively, acknowledge instantly, show their state, stop when asked, and a human stays accountable.",
+      "agent": "Fact: Linear's Agent Interaction Guidelines (July 2025) list six principles. 1) Disclose that it is an agent, e.g. a badge in user lists, so it is never mistaken for a person. 2) Inhabit the platform natively, using the same UI actions a human would. 3) Give instant feedback when invoked, e.g. a 'Thinking' indicator, without being intrusive. 4) Make internal state clear at a glance (thinking, waiting for input, executing, done) and let people inspect reasoning and tool calls. 5) Stop immediately when asked and re-engage only on a clear signal. 6) An agent cannot be held accountable: a named human keeps final responsibility, with the agent shown as working on the task.",
+      "key": false,
+      "credo": {
+        "fit": "gap",
+        "note": "Judgment: if Credo's Chat mixes bank staff and an automated assistant, it needs a disclosure mark and visible states. No pattern covers this yet; raise as a proposed Chat rule."
+      },
+      "sources": [
+        "https://linear.app/developers/aig"
+      ]
+    },
+    {
+      "id": "ai-confirm-irreversible",
+      "topic": "ai",
+      "title": "Confirm only hard-to-undo actions",
+      "human": "Linear Agent acts freely on reversible things and pauses for confirmation before risky or irreversible ones.",
+      "agent": "Fact: 'How we built Linear Agent' (August 2026) says approval is contextual, not blanket. The agent may delete something it created in the same conversation without asking, but must confirm before deleting an existing issue; it posts to most threads freely but pauses before a thread synced to a public repository; it should not substantially expand a request without asking. It may decline tasks it cannot do safely (predictability over breadth), and tools are designed so invalid actions are impractical rather than relying on prompt instructions. Apply it by sorting actions by reversibility and putting confirmation steps only on the irreversible ones.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's tray flows, where a Review Summary precedes moving money. The lesson for Credo is the inverse: do not add confirmations to reversible steps."
+      },
+      "sources": [
+        "https://linear.app/now/how-we-built-linear-agent"
+      ]
+    },
+    {
+      "id": "ai-autonomy-levels",
+      "topic": "ai",
+      "title": "Graduated autonomy, labelled and reversible",
+      "human": "Automation moves from suggest, to first pass people correct, to full; AI actions stay labelled and reversible.",
+      "agent": "Fact: in 'Self-driving SaaS' (October 2025) Karri compares software autonomy to driver assistance. Assistive: the system suggests and people accept or ignore. Moderate: the system does a first pass people correct; rules can auto-apply suggestions under chosen conditions, and AI actions are clearly labelled so they can be reversed or modified. Full: agents handle a class of work end to end and humans confirm the outcome. People keep control of priorities and resources and mostly step in to evaluate results. Moving up levels needs both better capability and a change in team habits.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: maps to Credo's Automatic orders: suggested orders should be labelled as suggestions and easy to undo, with the person confirming before anything recurring starts."
+      },
+      "sources": [
+        "https://linear.app/now/self-driving-saas"
+      ]
+    },
+    {
+      "id": "ai-agents-in-the-codebase",
+      "topic": "ai",
+      "title": "Agents navigate the system; humans judge",
+      "human": "Two newcomers redid Linear's UI using agents to map components; visual checks still needed human eyes.",
+      "agent": "Fact: the 2026 refresh was done by two people who had joined the codebase about two months earlier. They used coding agents (Linear's agent, Cursor, Codex, Claude Code) to find where components were defined and used and who had worked on them, to build the colour tool in hours, and to prototype two directions before investing in one. In the StyleX migration, a deterministic codemod came first, agents worked on narrow scopes, and visual validation (hover states, theming, small layout differences) needed heavy manual testing for most of the project. Apply it by giving agents narrow, checkable scopes and keeping visual judgment with people.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's setup where agents build and the designer judges frames. Keep agent tasks narrow (one component, one study) and always return screenshots in both themes."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh",
+        "https://linear.app/now/styling-linear-for-the-future-stylex"
+      ]
+    },
+    {
+      "id": "system-extracted-components",
+      "topic": "system",
+      "title": "Extract components from real screens",
+      "human": "Linear's design system, Orbiter, grows by carving reusable components out of working app code, not by designing them first.",
+      "agent": "Fact: per Radix's case study, Orbiter powers Linear's web and desktop apps and was still under active development; the team extracts pieces of application code into reusable generic components. They adopted Radix primitives for behaviour and accessibility (planning to replace in-house checkboxes, switches, radios and dialogs), which improved accessibility compliance and reduced code complexity. Separating behaviour from styling made visual variants of one component easy. Interpretation: a system extracted from shipped screens contains only components that proved needed. Apply it by promoting a pattern to a shared component after it appears on two or more real screens.",
+      "key": false,
+      "credo": {
+        "fit": "match",
+        "note": "Judgment: matches Credo's route: components came out of studies and Account Field was retired when nothing used it. Keep requiring a second real use before adding to the index."
+      },
+      "sources": [
+        "https://www.radix-ui.com/primitives/case-studies/linear"
+      ]
+    },
+    {
+      "id": "system-no-styling-at-distance",
+      "topic": "system",
+      "title": "Stop restyling components from outside",
+      "human": "Linear moved to StyleX partly because wrapping and restyling components from outside caused regressions after a redesign.",
+      "agent": "Fact: in August 2026 Linear finished moving from styled-components to StyleX (over 1,000 PRs, March to August 2026). styled-components made styling at a distance easy (wrapping a Button to restyle it), which caused UI regressions after the redesign; runtime style injection also cost performance. StyleX makes outside restyling deliberately hard, gives type-safe styling contracts and deterministic merging. The standard interface is one 'sx' prop. Lint rules cover design-token use, props overriding styles, precedence conflicts and shared hover and press behaviour; build extensions make hover and press feedback consistent on pointer and touch. Result: 20-35% less main-thread CPU on view-heavy pages. Agents writing more code was one stated reason for clearer boundaries.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo's colour-guard test blocks raw colours, but nothing stops a screen's CSS from overriding a shared component's insides. A test flagging selectors that reach into component classes would protect the 20 components."
+      },
+      "sources": [
+        "https://linear.app/now/styling-linear-for-the-future-stylex"
+      ]
+    },
+    {
+      "id": "system-adoption-tracking",
+      "topic": "system",
+      "title": "Make system adoption visible and enforced",
+      "human": "Linear showed remaining old components on each page, graphed progress, and had a bot flag new old-style code.",
+      "agent": "Fact: during the StyleX migration Linear tracked adoption with a dev toolbar counter showing how many old styled-components were on the current page, a tool that highlighted which components used which system, a continuously updated progress graph, and a bot that flagged new old-style components in pull requests. Leaf components moved first and shared primitives later, to reduce cascade risk. Shared variables, constants and primitives were defined before the codemod ran. Interpretation: a migration finishes when the remaining work is visible on every screen and backsliding is blocked automatically. Apply it to any system change: count the old pattern per screen and fail new uses in tests.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: when Credo replaces a rule (e.g. hairline dividers, glass trays turning solid), a test that counts the old pattern per study would show what is left and stop it returning."
+      },
+      "sources": [
+        "https://linear.app/now/styling-linear-for-the-future-stylex"
+      ]
+    },
+    {
+      "id": "system-change-while-others-build",
+      "topic": "system",
+      "title": "Change the system while others build",
+      "human": "Linear refreshed its component library while other teams built on it, using flags and small increments to avoid confusion.",
+      "agent": "Fact: the 2026 refresh had to change the design system and component library while other teams were building features on top of them. The team aimed to move fast without creating uncertainty for others, so they shipped incremental changes behind feature flags with a one-click toggle in the dev toolbar rather than one large release. Interpretation: a design system in active use needs a way to run old and new side by side, so feature work never stalls waiting for the new system. Apply it by changing shared components behind a switch, letting each screen be checked in both states, then removing the old path once every screen passes.",
+      "key": false,
+      "credo": {
+        "fit": "partly",
+        "note": "Judgment: Credo changes shared components while studies depend on them. Put component-level changes behind the lab switcher across all studies at once, as with the glass and dark rollout."
+      },
+      "sources": [
+        "https://linear.app/now/behind-the-latest-design-refresh"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Generate neutral and text roles from a few inputs",
+      "why": "Hand-set light and dark values drift; Linear went from 98 variables to 3 inputs, so fixes apply everywhere.",
+      "change": "Write a small OKLCH generator (base grey, accent, contrast) that outputs --credo-color-* neutrals and text levels for light and dark; keep today's decided values as its test targets in tests/color-roles.test.mjs.",
+      "effort": "large",
+      "findings": [
+        "colour-three-inputs",
+        "colour-one-generator",
+        "colour-contrast-dial"
+      ]
+    },
+    {
+      "title": "Add an Increase Contrast response to glass",
+      "why": "Older customers use Increase Contrast; Linear's custom glass mirrors iOS's solid outlines, Credo's glass has no such response.",
+      "change": "Under prefers-contrast: more, give GlassCapsule, glass bars and the scroll edge a solid rim and denser fill; propose it as a Glass pattern rule and add a check to tests/glass.test.mjs.",
+      "effort": "small",
+      "findings": [
+        "glass-increase-contrast",
+        "glass-no-refraction"
+      ]
+    },
+    {
+      "title": "Run a weekly polish pass",
+      "why": "Linear's 1,000+ small fixes changed how the product feels and trained the eye to catch flaws while building.",
+      "change": "Once a week, find and fix one small flaw per active study (size mismatch, jump, contrast miss), under an hour each; log it as an observation in the motion guide study notes with a quality tag.",
+      "effort": "small",
+      "findings": [
+        "quality-wednesdays",
+        "quality-fresh-eyes",
+        "quality-zero-bugs"
+      ]
+    },
+    {
+      "title": "Stress-test components before deciding",
+      "why": "Linear tried new chrome on every view type and theme first; Credo often decides on one screen.",
+      "change": "Before a component rule moves from proposed to decided, render it on Home, one tray flow, Chat and a review screen in light and dark, and name those screens in the rule's source.",
+      "effort": "medium",
+      "findings": [
+        "process-stress-tests",
+        "system-change-while-others-build"
+      ]
+    },
+    {
+      "title": "Live token tuning panel in the lab",
+      "why": "Linear tuned hue, chroma and lightness per token on the live app and shared recipes, deciding colour faster.",
+      "change": "Add a lab toolbar panel with OKLCH sliders per --credo-color-* role that previews on the phone and exports the values, for decisions like the dark blue fill.",
+      "effort": "medium",
+      "findings": [
+        "colour-token-tuning-tool",
+        "process-flagged-rollout"
+      ]
+    },
+    {
+      "title": "Guard components against outside restyling",
+      "why": "Linear's redesign regressions came from styling at a distance; agents writing more code made boundaries matter more.",
+      "change": "Add a test that fails when a screen's CSS targets a shared component's internal classes, so changes go through component props or new decided variants.",
+      "effort": "medium",
+      "findings": [
+        "system-no-styling-at-distance",
+        "system-adoption-tracking"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "How we redesigned the Linear UI (part II)",
+      "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
+      "why": "LCH themes from three inputs, stress tests, six-week flagged rollout."
+    },
+    {
+      "title": "A calmer interface for a product in motion",
+      "url": "https://linear.app/now/behind-the-latest-design-refresh",
+      "why": "Two principles for calm: earn attention, structure felt not seen."
+    },
+    {
+      "title": "A design reset (part I)",
+      "url": "https://linear.app/now/a-design-reset",
+      "why": "Why design debt builds and how to win support for a redesign."
+    },
+    {
+      "title": "A Linear spin on Liquid Glass",
+      "url": "https://linear.app/blog/linear-liquid-glass",
+      "why": "Custom Liquid Glass choices: no refraction, Increase Contrast, soft edges."
+    },
+    {
+      "title": "Quality Wednesdays",
+      "url": "https://linear.app/now/quality-wednesdays",
+      "why": "A cheap weekly ritual that trains the eye for small flaws."
+    },
+    {
+      "title": "Why we committed to a zero-bugs policy",
+      "url": "https://linear.app/now/zero-bugs-policy",
+      "why": "Concrete deadlines and mechanics for never keeping a bug backlog."
+    },
+    {
+      "title": "Output isn't design",
+      "url": "https://linear.app/now/output-isn-t-design",
+      "why": "Why generated screens are not solved problems; useful when agents build."
+    },
+    {
+      "title": "Design is more than code",
+      "url": "https://linear.app/now/design-is-more-than-code",
+      "why": "Design as search: problem, concept, execution, and restating the problem."
+    },
+    {
+      "title": "Manage design projects (The Linear Method)",
+      "url": "https://linear.app/method/manage-design-projects",
+      "why": "Step-by-step: verify, explore, feedback, commit, hand to engineers."
+    },
+    {
+      "title": "Styling Linear for the future with StyleX",
+      "url": "https://linear.app/now/styling-linear-for-the-future-stylex",
+      "why": "Enforcing component boundaries and tokens with lint, bots and counters."
+    },
+    {
+      "title": "Agent Interaction Guidelines",
+      "url": "https://linear.app/developers/aig",
+      "why": "Six short rules for agents working alongside people."
+    }
+  ],
+  "gaps": [
+    {
+      "url": "https://airbnb.design/building-a-visual-language/",
+      "reason": "Karri's Airbnb Design Language System essay did not load (WebFetch and curl both failed); its contents are not used here."
+    },
+    {
+      "url": "https://medium.com/airbnb-design/building-a-visual-language-0c6d4a9fde0d",
+      "reason": "Medium mirror returned 403."
+    },
+    {
+      "url": "https://medium.com/figma-design/this-twitter-storm-shows-design-systems-are-still-up-for-debate-fb02a64c8fca",
+      "reason": "Medium returned 403; Karri's design-systems debate not covered."
+    },
+    {
+      "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
+      "reason": "Gives no type sizes, weights, icon sizes or spacing values; Linear publishes no numeric UI specs in these posts."
+    },
+    {
+      "url": "https://linear.app/brand",
+      "reason": "Brand page holds only naming and logo-use rules, no colour or type values; not used for findings."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8wqZXOhuJUM",
+      "reason": "Video on Linear's design team (Protecting the thinking behind great design) not watched; video not readable by the tools used."
+    },
+    {
+      "url": "https://linear.app/method",
+      "reason": "No 'say no' or 'opinionated software' page exists under that name in the current Method; covered via the Introduction principles instead."
+    }
+  ]
+}

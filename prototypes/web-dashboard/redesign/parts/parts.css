@@ -1,0 +1,61 @@
+/* The page's own parts: sections, pills, tabs, round buttons, the floating card, and the bank's smaller blocks.
+   Tokens from base.css, classes with rd-. */
+
+.rd *, .rd *::before, .rd *::after { box-sizing: border-box; }
+.rd-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Section: its name lies on the page, its containers under it ─────────── */
+.rd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.rd-title { font-size: var(--rd-text-title); font-weight: var(--rd-weight-title); line-height: var(--rd-line-text); white-space: nowrap; }
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+/* The call to action is white glass with dark words, held up by its shadow. */
+.rd-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--rd-glass); box-shadow: var(--rd-shadow-pill); font-weight: var(--rd-weight-body); white-space: nowrap; transition: background-color 180ms, scale 250ms var(--rd-ease); }
+.rd-pill > svg:last-child { margin-right: -4px; transition: rotate 250ms var(--rd-ease); }
+.rd-pill[aria-expanded='true'] { background: var(--rd-glass-on); }
+.rd-pill[aria-expanded='true'] > svg:last-child { rotate: 180deg; }
+.rd-pill:active { scale: 0.97; transition-duration: 180ms, 120ms; }
+
+.rd-round, .rd-square { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--rd-pick); transition: background-color 150ms, opacity 150ms; }
+.rd-square { border-radius: 9px; background: var(--rd-sunk); }
+.rd-bare { background: none; }
+.rd-round:disabled { opacity: 0.35; cursor: default; }
+/* Drawn at 32, pressed at 44. */
+.rd-round::after, .rd-square::after { content: ''; position: absolute; inset: -6px; }
+
+/* Choices in a line. The picked one lies on the same glass as a pill button, and the glass slides. */
+.rd-tabs { position: relative; display: inline-flex; isolation: isolate; gap: 2px; }
+.rd-tabs > i { position: absolute; top: 0; bottom: 0; left: 0; z-index: -1; width: var(--w, 0); border-radius: 999px; background: var(--rd-glass); box-shadow: var(--rd-shadow-pill); translate: var(--x, 0) 0; }
+.rd-tabs:not([data-ready]) > i { visibility: hidden; }
+/* Until the page's code has run, the picked choice draws the pill itself, so it is there from the first moment. */
+.rd-tabs:not([data-ready]) > button[aria-checked='true'] { background: var(--rd-glass); box-shadow: var(--rd-shadow-pill); }
+/* Only once it has its place: it doesn't grow from nothing when the page opens. */
+.rd-tabs[data-ready] > i { transition: translate 380ms var(--rd-spring), width 380ms var(--rd-spring); }
+.rd-tabs > button { height: var(--rd-tabs-height, 32px); padding: 0 16px; border-radius: 999px; color: var(--rd-ink-2); font-weight: var(--rd-weight-body); white-space: nowrap; transition: color 150ms; }
+.rd-tabs > button[aria-checked='true'] { color: var(--rd-ink); }
+
+/* The floating card: the same glass, with the page blurred behind it. It grows out of the pill that opened it (Pop.tsx). */
+.rd-pop { position: absolute; top: calc(100% + var(--gap, 10px)); right: 0; z-index: 10; width: 360px; border-radius: 24px; background: var(--rd-float); box-shadow: var(--rd-shadow-float); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); transform-origin: var(--from, 90%) 0; }
+.rd-pop[data-up] { top: auto; bottom: calc(100% + var(--gap, 10px)); transform-origin: var(--from, 90%) 100%; }
+
+.rd-disc { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--rd-sunk); color: var(--rd-ink-2); }
+
+/* ── Rates ──────────────────────────────────────────────────────────────── */
+.rd-rates { table-layout: fixed; }
+.rd-rates :is(th, td) { height: calc(var(--rd-row) * 0.88); font-weight: var(--rd-weight-body); text-align: right; vertical-align: middle; }
+.rd-rates tbody tr + tr > * { border-top: 1px solid var(--rd-line); }
+.rd-rates thead th { height: 32px; color: var(--rd-ink-2); font-size: var(--rd-text-small); font-weight: var(--rd-weight-small); }
+.rd-rates th:first-child { width: 48%; text-align: left; }
+.rd-rates h2 { color: var(--rd-ink); }
+.rd-rates tbody th img { display: inline-block; margin-right: 12px; border-radius: 50%; object-fit: cover; vertical-align: -7px; }
+
+@media (hover: hover) {
+  .rd-pill:hover { background: var(--rd-glass-on); }
+  .rd-round:not(:disabled):hover, .rd-square:hover { background: rgb(var(--rd-shade) / 0.12); }
+  .rd[data-theme='dark'] :is(.rd-round:not(:disabled):hover, .rd-square:hover) { background: #ffffff2e; }
+  .rd-tabs > button:hover { color: var(--rd-ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-tabs[data-ready] > i, .rd-pill > svg:last-child { transition: none; }
+  .rd-pill:active { scale: 1; }
+}

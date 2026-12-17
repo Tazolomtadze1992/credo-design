@@ -1,0 +1,75 @@
+/* Templates: whole screens made of components. One section per template. */
+
+/* StatusScreen */
+.mc-status-screen {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--space-24);
+  background: var(--bg-additional);
+  font-family: var(--font-sans);
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
+.mc-status-screen__close {
+  align-self: flex-end;
+  margin-top: calc(-1 * var(--space-16));
+}
+.mc-status-screen__main {
+  align-items: center;
+  gap: var(--space-16);
+  margin: 55px 0 var(--space-40);
+  text-align: center;
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
+.mc-status-screen.has-close .mc-status-screen__main {
+  margin-top: var(--space-64);
+}
+.mc-status-screen__title {
+  color: var(--gray-900);
+  text-wrap: balance;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.mc-status-screen__text {
+  color: var(--gray-500);
+  text-wrap: balance;
+  max-width: 240px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.mc-status-screen__money {
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--gray-600);
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  line-height: 20px;
+  flex-direction: column;
+  display: flex;
+}
+.mc-status-screen__recipient {
+  font-size: 16px;
+}
+.mc-status-screen__amount {
+  color: var(--gray-900);
+  letter-spacing: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.mc-status-screen__actions {
+  gap: var(--space-12);
+  flex-direction: column;
+  display: flex;
+}
+/* The icon stays at the edge and the label is centred in what is left. */
+.mc-status-screen__actions .mc-btn {
+  gap: var(--space-8);
+}
+.mc-status-screen__actions .mc-btn__label {
+  flex: 1;
+}

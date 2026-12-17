@@ -1,0 +1,1167 @@
+[
+  {
+    "name": "primary-50",
+    "value": "#fff7f6",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-100",
+    "value": "#ffefed",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-200",
+    "value": "#fee0dc",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-300",
+    "value": "#fed0ca",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-400",
+    "value": "#fdb0a7",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-500",
+    "value": "#fc6250",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-600",
+    "value": "#e35848",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-700",
+    "value": "#ca4e40",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-800",
+    "value": "#973b30",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "primary-900",
+    "value": "#652720",
+    "usage": "Brand orange (Theme · Primary). 500 is the brand hue; Primary is mostly used inside the brand gradient and for the active tab-bar item."
+  },
+  {
+    "name": "secondary-50",
+    "value": "#f4f8f9",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-100",
+    "value": "#e8f0f4",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-200",
+    "value": "#d2e2e9",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-300",
+    "value": "#bbd3de",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-400",
+    "value": "#8eb6c8",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-500",
+    "value": "#1e6e91",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-600",
+    "value": "#1b6382",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-700",
+    "value": "#185874",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-800",
+    "value": "#124257",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "secondary-900",
+    "value": "#0c2c3a",
+    "usage": "Brand blue (Theme · Secondary). 500 = text buttons, links, focus/typing borders, checked controls; 50 = secondary button fill."
+  },
+  {
+    "name": "bg-main",
+    "value": "#f6f9fb",
+    "usage": "Page background (app canvas) and empty input fill."
+  },
+  {
+    "name": "bg-additional",
+    "value": "#ffffff",
+    "usage": "Cards, sheets, tab bar and typing-state inputs."
+  },
+  {
+    "name": "bg-primary",
+    "value": "#fc62501a",
+    "usage": "10% brand orange tint."
+  },
+  {
+    "name": "bg-secondary",
+    "value": "#1e6e911a",
+    "usage": "10% brand blue tint: checked radio box, selected surfaces."
+  },
+  {
+    "name": "bg-positive",
+    "value": "#80cb7b1a",
+    "usage": "Success badge / pill fill."
+  },
+  {
+    "name": "bg-informative",
+    "value": "#32ade61a",
+    "usage": "Info badge fill."
+  },
+  {
+    "name": "bg-notice",
+    "value": "#ffb9001a",
+    "usage": "Warning badge fill."
+  },
+  {
+    "name": "bg-negative",
+    "value": "#e53e331a",
+    "usage": "Error input and badge fill."
+  },
+  {
+    "name": "gray-00",
+    "value": "#ffffff",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-100",
+    "value": "#e6e6e6",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-200",
+    "value": "#cccccc",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-300",
+    "value": "#b3b3b3",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-400",
+    "value": "#999999",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-500",
+    "value": "#808080",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-600",
+    "value": "#666666",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-700",
+    "value": "#4d4d4d",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-800",
+    "value": "#333333",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "gray-900",
+    "value": "#000000",
+    "usage": "Theme · Grayscale. 900 is primary text, 00 is white."
+  },
+  {
+    "name": "alpha-50",
+    "value": "#0000000a",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-100",
+    "value": "#00000014",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-200",
+    "value": "#00000029",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-300",
+    "value": "#0000004d",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-400",
+    "value": "#00000066",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-500",
+    "value": "#00000080",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-600",
+    "value": "#00000099",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-700",
+    "value": "#000000b2",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-800",
+    "value": "#000000cc",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "alpha-900",
+    "value": "#000000e5",
+    "usage": "Theme · Alpha: black overlays. 900 body text, 600 labels, 400 secondary text, 100 disabled fill, 50 hairlines/dividers and filled input."
+  },
+  {
+    "name": "white",
+    "value": "#ffffff",
+    "usage": "Theme · Base/White. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "white-a0",
+    "value": "#ffffff00",
+    "usage": "Theme · Base/White/Alpha - 0%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "white-a4",
+    "value": "#ffffff0a",
+    "usage": "Theme · Base/White/Alpha - 4%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "white-a8",
+    "value": "#ffffff14",
+    "usage": "Theme · Base/White/Alpha - 8%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "white-a64",
+    "value": "#ffffffa3",
+    "usage": "Theme · Base/White/Alpha - 64%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "white-a96",
+    "value": "#fffffff5",
+    "usage": "Theme · Base/White/Alpha - 96%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "black",
+    "value": "#000000",
+    "usage": "Theme · Base/Black. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "black-a4",
+    "value": "#0000000a",
+    "usage": "Theme · Base/Black/Alpha - 4%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "black-a8",
+    "value": "#00000014",
+    "usage": "Theme · Base/Black/Alpha - 8%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "black-a64",
+    "value": "#000000a3",
+    "usage": "Theme · Base/Black/Alpha - 64%. White/black base with alpha, for overlays."
+  },
+  {
+    "name": "positive-50",
+    "value": "#f9fcf8",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-100",
+    "value": "#f2faf2",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-200",
+    "value": "#f2faf2",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-300",
+    "value": "#d9efd7",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-400",
+    "value": "#bfe5bd",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-500",
+    "value": "#80cb7b",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-600",
+    "value": "#73b76f",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-700",
+    "value": "#66a262",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-800",
+    "value": "#4d7a4a",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "positive-900",
+    "value": "#335131",
+    "usage": "System · Positive (success). 500/600 for amounts received and success icons; 700 for text on bg-positive."
+  },
+  {
+    "name": "informative-50",
+    "value": "#f5fbfe",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-100",
+    "value": "#eaf7fc",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-200",
+    "value": "#d6effa",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-300",
+    "value": "#c1e6f7",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-400",
+    "value": "#98d6f3",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-500",
+    "value": "#32ade6",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-600",
+    "value": "#2d9ccf",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-700",
+    "value": "#288ab8",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-800",
+    "value": "#1e688a",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "informative-900",
+    "value": "#14455c",
+    "usage": "System · Informative. Inline info feedback: 50 fill, 200 border, 800 text."
+  },
+  {
+    "name": "notice-50",
+    "value": "#fffbf2",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-100",
+    "value": "#fff8e5",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-200",
+    "value": "#fff1cc",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-300",
+    "value": "#ffeab2",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-400",
+    "value": "#ffdc80",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-500",
+    "value": "#ffb900",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-600",
+    "value": "#e5a600",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-700",
+    "value": "#cc9400",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-800",
+    "value": "#996f00",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "notice-900",
+    "value": "#664a00",
+    "usage": "System · Notice (warning). 700 text on bg-notice; 500 icons."
+  },
+  {
+    "name": "negative-50",
+    "value": "#fff6f5",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-100",
+    "value": "#ffeceb",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-200",
+    "value": "#ffdad7",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-300",
+    "value": "#ffc7c4",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-400",
+    "value": "#ffa29c",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-500",
+    "value": "#ff4539",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-600",
+    "value": "#e53e33",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-700",
+    "value": "#cc372e",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-800",
+    "value": "#992922",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "negative-900",
+    "value": "#661c17",
+    "usage": "System · Negative (error). 500 error text and input error copy; 100 destructive button fill with 700 label."
+  },
+  {
+    "name": "p-white-100",
+    "value": "#ffffff",
+    "usage": "Primitive White/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-96",
+    "value": "#fffffff5",
+    "usage": "Primitive White/96 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-80",
+    "value": "#ffffffcc",
+    "usage": "Primitive White/80 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-64",
+    "value": "#ffffffa3",
+    "usage": "Primitive White/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-48",
+    "value": "#ffffff7a",
+    "usage": "Primitive White/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-32",
+    "value": "#ffffff52",
+    "usage": "Primitive White/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-16",
+    "value": "#ffffff29",
+    "usage": "Primitive White/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-08",
+    "value": "#ffffff14",
+    "usage": "Primitive White/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-04",
+    "value": "#ffffff0a",
+    "usage": "Primitive White/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-white-00",
+    "value": "#ffffff00",
+    "usage": "Primitive White/00 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-100",
+    "value": "#000000",
+    "usage": "Primitive Black/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-96",
+    "value": "#000000f5",
+    "usage": "Primitive Black/96 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-80",
+    "value": "#000000cc",
+    "usage": "Primitive Black/80 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-64",
+    "value": "#000000a3",
+    "usage": "Primitive Black/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-48",
+    "value": "#0000007a",
+    "usage": "Primitive Black/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-32",
+    "value": "#00000052",
+    "usage": "Primitive Black/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-16",
+    "value": "#00000029",
+    "usage": "Primitive Black/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-08",
+    "value": "#00000014",
+    "usage": "Primitive Black/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-04",
+    "value": "#0000000a",
+    "usage": "Primitive Black/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-black-00",
+    "value": "#00000000",
+    "usage": "Primitive Black/00 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-50",
+    "value": "#fffbfa",
+    "usage": "Primitive Orange/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-100",
+    "value": "#ffe9e6",
+    "usage": "Primitive Orange/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-200",
+    "value": "#fed2cd",
+    "usage": "Primitive Orange/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-300",
+    "value": "#feaea4",
+    "usage": "Primitive Orange/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-400",
+    "value": "#fd8173",
+    "usage": "Primitive Orange/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-500",
+    "value": "#fc6250",
+    "usage": "Primitive Orange/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-600",
+    "value": "#d44511",
+    "usage": "Primitive Orange/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-700",
+    "value": "#9d320b",
+    "usage": "Primitive Orange/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-800",
+    "value": "#6e2308",
+    "usage": "Primitive Orange/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-900",
+    "value": "#3e1404",
+    "usage": "Primitive Orange/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-04",
+    "value": "#fc62500a",
+    "usage": "Primitive Orange/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-08",
+    "value": "#fc625014",
+    "usage": "Primitive Orange/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-16",
+    "value": "#fc625029",
+    "usage": "Primitive Orange/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-32",
+    "value": "#fc625052",
+    "usage": "Primitive Orange/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-orange-48",
+    "value": "#fc62507a",
+    "usage": "Primitive Orange/48 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-50",
+    "value": "#f7fbfd",
+    "usage": "Primitive Blue/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-100",
+    "value": "#e7f3f9",
+    "usage": "Primitive Blue/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-200",
+    "value": "#b5dbed",
+    "usage": "Primitive Blue/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-300",
+    "value": "#90c9e4",
+    "usage": "Primitive Blue/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-400",
+    "value": "#67b5da",
+    "usage": "Primitive Blue/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-500",
+    "value": "#469bc3",
+    "usage": "Primitive Blue/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-600",
+    "value": "#2587b1",
+    "usage": "Primitive Blue/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-700",
+    "value": "#1e6e91",
+    "usage": "Primitive Blue/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-800",
+    "value": "#154d65",
+    "usage": "Primitive Blue/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-900",
+    "value": "#0e3344",
+    "usage": "Primitive Blue/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-04",
+    "value": "#469bc30a",
+    "usage": "Primitive Blue/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-08",
+    "value": "#469bc314",
+    "usage": "Primitive Blue/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-16",
+    "value": "#469bc329",
+    "usage": "Primitive Blue/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-32",
+    "value": "#469bc352",
+    "usage": "Primitive Blue/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-blue-64",
+    "value": "#469bc3a3",
+    "usage": "Primitive Blue/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-50",
+    "value": "#f8fcf8",
+    "usage": "Primitive Green/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-100",
+    "value": "#e3f3e2",
+    "usage": "Primitive Green/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-200",
+    "value": "#bfe5bd",
+    "usage": "Primitive Green/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-300",
+    "value": "#a3daa0",
+    "usage": "Primitive Green/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-400",
+    "value": "#80cb7b",
+    "usage": "Primitive Green/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-500",
+    "value": "#60bf5a",
+    "usage": "Primitive Green/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-600",
+    "value": "#479442",
+    "usage": "Primitive Green/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-700",
+    "value": "#31762d",
+    "usage": "Primitive Green/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-800",
+    "value": "#255922",
+    "usage": "Primitive Green/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-900",
+    "value": "#193b17",
+    "usage": "Primitive Green/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-04",
+    "value": "#60bf5a0a",
+    "usage": "Primitive Green/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-08",
+    "value": "#60bf5a14",
+    "usage": "Primitive Green/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-16",
+    "value": "#60bf5a29",
+    "usage": "Primitive Green/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-32",
+    "value": "#60bf5a52",
+    "usage": "Primitive Green/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-green-64",
+    "value": "#60bf5aa3",
+    "usage": "Primitive Green/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-50",
+    "value": "#fefcf5",
+    "usage": "Primitive Yellow/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-100",
+    "value": "#fdf4d9",
+    "usage": "Primitive Yellow/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-200",
+    "value": "#fae7ae",
+    "usage": "Primitive Yellow/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-300",
+    "value": "#f7d87e",
+    "usage": "Primitive Yellow/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-400",
+    "value": "#fac947",
+    "usage": "Primitive Yellow/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-500",
+    "value": "#ffb900",
+    "usage": "Primitive Yellow/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-600",
+    "value": "#c69106",
+    "usage": "Primitive Yellow/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-700",
+    "value": "#9b7208",
+    "usage": "Primitive Yellow/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-800",
+    "value": "#705206",
+    "usage": "Primitive Yellow/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-900",
+    "value": "#493604",
+    "usage": "Primitive Yellow/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-04",
+    "value": "#ffb9000a",
+    "usage": "Primitive Yellow/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-08",
+    "value": "#ffb90014",
+    "usage": "Primitive Yellow/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-16",
+    "value": "#ffb90029",
+    "usage": "Primitive Yellow/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-32",
+    "value": "#ffb90052",
+    "usage": "Primitive Yellow/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-yellow-64",
+    "value": "#ffb900a3",
+    "usage": "Primitive Yellow/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-50",
+    "value": "#f6fbfe",
+    "usage": "Primitive Cyan/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-100",
+    "value": "#daf0fb",
+    "usage": "Primitive Cyan/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-200",
+    "value": "#b2e0f6",
+    "usage": "Primitive Cyan/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-300",
+    "value": "#84cef0",
+    "usage": "Primitive Cyan/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-400",
+    "value": "#60bfec",
+    "usage": "Primitive Cyan/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-500",
+    "value": "#32ade6",
+    "usage": "Primitive Cyan/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-600",
+    "value": "#1890c8",
+    "usage": "Primitive Cyan/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-700",
+    "value": "#136f9b",
+    "usage": "Primitive Cyan/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-800",
+    "value": "#0d4e6d",
+    "usage": "Primitive Cyan/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-900",
+    "value": "#082e40",
+    "usage": "Primitive Cyan/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-04",
+    "value": "#32ade60a",
+    "usage": "Primitive Cyan/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-08",
+    "value": "#32ade614",
+    "usage": "Primitive Cyan/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-16",
+    "value": "#32ade629",
+    "usage": "Primitive Cyan/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-32",
+    "value": "#32ade652",
+    "usage": "Primitive Cyan/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-cyan-63",
+    "value": "#32ade6a3",
+    "usage": "Primitive Cyan/63 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-50",
+    "value": "#fff6f5",
+    "usage": "Primitive Red/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-100",
+    "value": "#fed9d7",
+    "usage": "Primitive Red/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-200",
+    "value": "#fdaaa5",
+    "usage": "Primitive Red/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-300",
+    "value": "#fc7b73",
+    "usage": "Primitive Red/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-400",
+    "value": "#fb483d",
+    "usage": "Primitive Red/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-500",
+    "value": "#ee1e11",
+    "usage": "Primitive Red/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-600",
+    "value": "#c8190e",
+    "usage": "Primitive Red/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-700",
+    "value": "#98130b",
+    "usage": "Primitive Red/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-800",
+    "value": "#720e08",
+    "usage": "Primitive Red/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-900",
+    "value": "#470905",
+    "usage": "Primitive Red/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-04",
+    "value": "#ee1e110a",
+    "usage": "Primitive Red/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-08",
+    "value": "#ee1e1114",
+    "usage": "Primitive Red/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-16",
+    "value": "#ee1e1129",
+    "usage": "Primitive Red/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-32",
+    "value": "#ee1e1152",
+    "usage": "Primitive Red/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-red-64",
+    "value": "#ee1e11a3",
+    "usage": "Primitive Red/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-50",
+    "value": "#fcfcfd",
+    "usage": "Primitive Grey/50 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-100",
+    "value": "#e5e6e7",
+    "usage": "Primitive Grey/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-200",
+    "value": "#cbcccd",
+    "usage": "Primitive Grey/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-300",
+    "value": "#b1b3b4",
+    "usage": "Primitive Grey/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-400",
+    "value": "#979a9b",
+    "usage": "Primitive Grey/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-500",
+    "value": "#7d8082",
+    "usage": "Primitive Grey/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-600",
+    "value": "#646768",
+    "usage": "Primitive Grey/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-700",
+    "value": "#4b4d4e",
+    "usage": "Primitive Grey/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-800",
+    "value": "#323334",
+    "usage": "Primitive Grey/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-900",
+    "value": "#1e1f1f",
+    "usage": "Primitive Grey/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-04",
+    "value": "#7d80820a",
+    "usage": "Primitive Grey/04 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-08",
+    "value": "#7d808214",
+    "usage": "Primitive Grey/08 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-16",
+    "value": "#7d808229",
+    "usage": "Primitive Grey/16 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-32",
+    "value": "#7d808252",
+    "usage": "Primitive Grey/32 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-grey-64",
+    "value": "#7d8082a3",
+    "usage": "Primitive Grey/64 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-2",
+    "value": "#ee1e110d",
+    "usage": "Primitive Redtransparent/2 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-100",
+    "value": "#ee1e111a",
+    "usage": "Primitive Redtransparent/100 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-200",
+    "value": "#ee1e1133",
+    "usage": "Primitive Redtransparent/200 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-300",
+    "value": "#ee1e114d",
+    "usage": "Primitive Redtransparent/300 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-400",
+    "value": "#ee1e1166",
+    "usage": "Primitive Redtransparent/400 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-500",
+    "value": "#ee1e1180",
+    "usage": "Primitive Redtransparent/500 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-600",
+    "value": "#ee1e1199",
+    "usage": "Primitive Redtransparent/600 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-700",
+    "value": "#ee1e11b2",
+    "usage": "Primitive Redtransparent/700 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-800",
+    "value": "#ee1e11cc",
+    "usage": "Primitive Redtransparent/800 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  },
+  {
+    "name": "p-redtransparent-900",
+    "value": "#ee1e11e5",
+    "usage": "Primitive Redtransparent/900 (Primitives collection, single mode). Reference only — build UI with the Theme tokens above."
+  }
+]

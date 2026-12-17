@@ -1,0 +1,87 @@
+[
+  {
+    "name": "space-2",
+    "value": "2px",
+    "usage": "Digits/Spacing/2. "
+  },
+  {
+    "name": "space-4",
+    "value": "4px",
+    "usage": "Digits/Spacing/4. Label↔value gap inside inputs."
+  },
+  {
+    "name": "space-8",
+    "value": "8px",
+    "usage": "Digits/Spacing/8. Icon↔label gap, badge padding."
+  },
+  {
+    "name": "space-12",
+    "value": "12px",
+    "usage": "Digits/Spacing/12. List row gap (avatar↔text)."
+  },
+  {
+    "name": "space-16",
+    "value": "16px",
+    "usage": "Digits/Spacing/16. Default gap between buttons/controls; card padding."
+  },
+  {
+    "name": "space-20",
+    "value": "20px",
+    "usage": "Digits/Spacing/20. "
+  },
+  {
+    "name": "space-24",
+    "value": "24px",
+    "usage": "Digits/Spacing/24. Screen side margin (390 frame → 342 content)."
+  },
+  {
+    "name": "space-28",
+    "value": "28px",
+    "usage": "Digits/Spacing/28. "
+  },
+  {
+    "name": "space-32",
+    "value": "32px",
+    "usage": "Digits/Spacing/32. "
+  },
+  {
+    "name": "space-36",
+    "value": "36px",
+    "usage": "Digits/Spacing/36. "
+  },
+  {
+    "name": "space-40",
+    "value": "40px",
+    "usage": "Digits/Spacing/40. "
+  },
+  {
+    "name": "space-44",
+    "value": "44px",
+    "usage": "Digits/Spacing/44. "
+  },
+  {
+    "name": "space-48",
+    "value": "48px",
+    "usage": "Digits/Spacing/48. "
+  },
+  {
+    "name": "space-52",
+    "value": "52px",
+    "usage": "Digits/Spacing/52. "
+  },
+  {
+    "name": "space-56",
+    "value": "56px",
+    "usage": "Digits/Spacing/56. "
+  },
+  {
+    "name": "space-60",
+    "value": "60px",
+    "usage": "Digits/Spacing/60. "
+  },
+  {
+    "name": "space-64",
+    "value": "64px",
+    "usage": "Digits/Spacing/64. "
+  }
+]
