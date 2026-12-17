@@ -1,7 +1,7 @@
 'use client';
 
 import { animate, motion, motionValue, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue, type PanInfo, type Transition } from 'motion/react';
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type CSSProperties } from 'react';
 import { stories, type Story } from '../data';
 import { Line } from '../ui';
 import './news.css';
@@ -161,7 +161,7 @@ export function News({ peek = 8, side = 'left', swap = { type: 'spring', visualD
           <button type="button" className="nw-arrow" aria-label="შემდეგი" onClick={press(1)}><Line name="forward" size={20} /></button>
         </span>
       </header>
-      <div ref={deck} className="nw-deck">
+      <div ref={deck} className="nw-deck" style={{ '--peek': `${peek}px` } as CSSProperties}>
         {stories.map((story, index) => {
           const rank = order.indexOf(index);
           return (

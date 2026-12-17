@@ -7,8 +7,8 @@
 .nw-arrow::after { content: ''; position: absolute; inset: -12px -6px; }
 .nw-arrow[aria-disabled='true'] { opacity: 0.28; cursor: default; }
 
-/* Room on top for the card behind, which looks out there. */
-.nw-deck { position: relative; z-index: 1; isolation: isolate; display: grid; margin: 18px 0 0; }
+/* The card behind looks out on top (--peek), and the space under the title is counted from it. */
+.nw-deck { position: relative; z-index: 1; isolation: isolate; display: grid; margin: calc(var(--desk-near, 12px) + var(--peek, 8px)) 0 0; }
 .nw-slot { position: relative; grid-area: 1 / 1; min-width: 0; transform-origin: 50% 0; }
 .nw-card {
   position: relative; display: flex; align-items: center; height: 100%; min-height: 146px; padding: 16px 16px 16px 150px;

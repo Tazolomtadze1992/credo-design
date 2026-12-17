@@ -3,5 +3,13 @@
 /* DialKit's strip. On a narrow window the panel lies over the page instead; it can be dragged or closed. */
 @media (min-width: 1400px) { .vw.has-panel { padding-right: 304px; } }
 
+/* Every distance over the page (Shift + F), in the Credo website's pink: no colour of the design, so it is never mistaken for it. */
+.vw-spacing { position: absolute; z-index: 40; top: 0; left: 0; pointer-events: none; --pink: oklch(0.5 0.22 0); }
+.vw-spacing[data-theme='dark'] { --pink: oklch(0.82 0.14 0); }
+.vw-spacing > div { position: absolute; top: 0; left: 0; }
+.vw-spacing span { position: absolute; display: grid; place-items: center; background: oklch(0.65 0.25 0 / 0.16); box-shadow: inset 0 0 0 0.5px oklch(0.65 0.25 0 / 0.3); }
+.vw-spacing[data-theme='dark'] span { background: oklch(0.65 0.25 0 / 0.26); box-shadow: inset 0 0 0 0.5px oklch(0.7 0.22 0 / 0.5); }
+.vw-spacing b { color: var(--pink); font: 600 11px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+
 /* DialKit comes in the system font and Geist Mono; here it speaks Inter like the page. */
 body [class*='dialkit-'] { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }

@@ -4,6 +4,11 @@
   --desk-rail: 64px;
   --desk-transfer: 304px; /* the transfer card: its longest row, and 30 to the arrow */
   --desk-under-top: 56px; /* from the top bar to the total and the news */
+  /* Every distance is one of 4, 8, 12, 16, 24, 32, 40, 56 and 64. The further apart two things are in meaning, the bigger the step:
+     8 inside a part, 12 between things that are alike, 16 inside a card, 40 between sections. */
+  --desk-section: 40px; /* between sections, in both columns */
+  --desk-near: 12px; /* from a title to what it names, and between containers of one section */
+  --desk-pad: 16px; /* inside every card, on all four sides */
   --desk-item: 40px;
   --desk-item-gap: 4px;
   --desk-trend: var(--rd-ink-2);
@@ -23,14 +28,14 @@
 .desk-rail { position: sticky; top: 0; z-index: 3; align-self: start; display: flex; flex-direction: column; align-items: stretch; height: var(--rd-h); padding: 26px 12px 20px; }
 /* The round emblem alone: the logo file is emblem plus word, so the word is cut off.
    Whatever its size, its middle stays over the icons and level with the name, and the list under it doesn't move. */
-.desk-mark { --room: calc((32px - var(--desk-logo)) / 2); flex: none; width: calc(var(--desk-logo) * 33 / 32); height: var(--desk-logo); margin: var(--room) 0 calc(26px + var(--room)) calc(20px - var(--desk-logo) * 33 / 64); overflow: hidden; }
+.desk-mark { --room: calc((32px - var(--desk-logo)) / 2); flex: none; width: calc(var(--desk-logo) * 33 / 32); height: var(--desk-logo); margin: var(--room) 0 calc(24px + var(--room)) calc(20px - var(--desk-logo) * 33 / 64); overflow: hidden; }
 .desk-mark img { width: calc(var(--desk-logo) * 201 / 32); max-width: none; height: var(--desk-logo); }
 .desk-rail-list { position: relative; display: grid; gap: var(--desk-item-gap); }
 .desk-rail-foot { margin-top: auto; }
 .desk-rail-item { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: var(--desk-item); padding: 0 10px; border-radius: 12px; color: var(--rd-ink-2); transition: color 150ms, background-color 150ms; }
 .desk-rail-item[aria-current] { color: var(--rd-ink); }
 /* The customer's photo under everything, a little bigger than the icons and on their line. */
-.desk-rail-me { margin-top: 6px; }
+.desk-rail-me { margin-top: 8px; }
 .desk-rail-me img { flex: none; width: 24px; height: 24px; margin: 0 -2px; border-radius: 50%; object-fit: cover; }
 .desk-theme { display: block; flex: none; }
 .desk-theme > * { transform-box: view-box; transform-origin: 50% 50%; transition: opacity 180ms, scale 320ms var(--rd-spring), rotate 320ms var(--rd-spring); }
@@ -52,8 +57,8 @@
 }
 
 /* What is coming, floating under the places: how many, and whose. */
-.desk-bills { display: grid; justify-items: center; align-self: center; width: 40px; margin-top: 22px; padding: 10px 0 9px; border-radius: 20px; background: var(--rd-glass); box-shadow: var(--rd-shadow-pill); font-size: var(--rd-text-small); font-weight: var(--rd-weight-body); line-height: var(--rd-line-row); transition: background-color 180ms, scale 250ms var(--rd-ease); }
-.desk-bills .rd-art { margin-top: 5px; }
+.desk-bills { display: grid; justify-items: center; align-self: center; width: 40px; margin-top: 24px; padding: 8px 0 9px; border-radius: 20px; background: var(--rd-glass); box-shadow: var(--rd-shadow-pill); font-size: var(--rd-text-small); font-weight: var(--rd-weight-body); line-height: var(--rd-line-row); transition: background-color 180ms, scale 250ms var(--rd-ease); }
+.desk-bills .rd-art { margin-top: 4px; }
 .desk-bills:active { scale: 0.96; }
 /* A short window: closer together first, then without the pill, which is also a tab on the right. Nothing falls off the bottom. */
 @media (max-height: 790px) {
@@ -79,10 +84,10 @@
 
 .desk-body { display: grid; grid-template-columns: minmax(0, var(--desk-main)) minmax(0, var(--desk-side)); gap: 0 var(--desk-gap); justify-content: center; align-content: start; align-items: start; padding: 20px 32px calc(var(--rd-gap) * 4); }
 .desk-main, .desk-side { display: grid; min-width: 0; }
-.desk-main { gap: calc(var(--rd-gap) * 1.25); }
+.desk-main, .desk-side { gap: var(--desk-section); }
 /* The rates take what is left, so both columns end on one line. */
 .desk-main { grid-template-rows: auto auto 1fr; align-self: stretch; }
-.desk-side { gap: calc(var(--rd-gap) * 0.75); grid-template-rows: auto 1fr; align-self: stretch; }
+.desk-side { grid-template-rows: auto 1fr; align-self: stretch; }
 @container rd (max-width: 1279px) {
   .desk-body { grid-template-columns: minmax(0, 1fr) min(var(--desk-side), 328px); column-gap: min(var(--desk-gap), 28px); padding-inline: 16px 24px; }
 }
@@ -128,12 +133,11 @@
 .desk-hold { visibility: hidden; }
 .desk-figure > * { grid-area: 1 / 1; }
 .desk-change b { color: var(--desk-trend-ink, var(--rd-ink-2)); font-weight: var(--rd-weight-body); }
-.desk-ranges { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(var(--rd-shade) / 0.14); }
-.rd[data-theme='dark'] .desk-ranges { border-color: #ffffff29; }
+.desk-ranges { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rd-line); }
 /* What the dashed line is: the day the period opened and how much there was. */
 
 /* ── The line ─────────────────────────────────────────────────────────── */
-.desk-plot { position: relative; margin-top: 36px; border-radius: 4px; outline-offset: 8px; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.desk-plot { position: relative; margin-top: 32px; border-radius: 4px; outline-offset: 8px; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .desk-draw, .desk-lit { position: absolute; inset: 0; }
 /* Drawn from the left once, when the page opens. Another stretch of time turns the line into the new one (Standing.tsx). */
 .desk-draw { animation: desk-draw 600ms var(--rd-out) both; }
@@ -163,19 +167,19 @@
 .desk-rider { position: absolute; bottom: calc(100% + 12px); color: var(--rd-ink-2); font-size: var(--rd-text-small); line-height: var(--rd-line-text); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 120ms; }
 .desk-standing:not([data-state='rest']) .desk-rider { opacity: 1; }
 
-.desk-ticks { position: relative; height: calc(var(--rd-text-small) * var(--rd-line-text)); margin-top: 10px; color: var(--rd-ink-2); font-size: var(--rd-text-small); line-height: var(--rd-line-text); }
+.desk-ticks { position: relative; height: calc(var(--rd-text-small) * var(--rd-line-text)); margin-top: 8px; color: var(--rd-ink-2); font-size: var(--rd-text-small); line-height: var(--rd-line-text); }
 /* The same four places in every stretch of time. A place is off by a few pixels at most, and goes there with the line. */
 .desk-ticks li { position: absolute; top: 0; white-space: nowrap; translate: -50% 0; transition: left 620ms var(--rd-spring); }
 .desk-ticks li[data-end] { translate: -100% 0; }
 
 /* ── Accounts ─────────────────────────────────────────────────────────── */
 /* Two by two until four fit in a row. The width is asked in em, so bigger text gets its room too. */
-.desk-products { container: desk-products / inline-size; display: grid; gap: 10px; margin-top: 10px; font-size: var(--rd-text-body); }
-.desk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.desk-products { container: desk-products / inline-size; display: grid; margin-top: var(--desk-near); font-size: var(--rd-text-body); }
+.desk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--desk-near); }
 .desk-tiles > li { position: relative; display: flex; min-width: 0; }
 @container desk-products (min-width: 50em) { .desk-tiles { grid-template-columns: repeat(var(--kinds), minmax(0, 1fr)); } }
-.desk-tile { display: flex; flex-direction: column; width: 100%; min-width: 0; min-height: 116px; padding: 14px 16px 13px; }
-.desk-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; margin-bottom: auto; padding-bottom: 14px; line-height: var(--rd-line-row); white-space: nowrap; }
+.desk-tile { display: flex; flex-direction: column; width: 100%; min-width: 0; padding: var(--desk-pad); }
+.desk-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin-bottom: auto; padding-bottom: 16px; line-height: var(--rd-line-row); white-space: nowrap; }
 .desk-tile-top b { font-weight: var(--rd-weight-body); }
 .desk-tile-top small { margin-left: 2px; color: var(--rd-ink-2); font-size: var(--rd-text-small); }
 .desk-tile-top > span:first-child > svg { display: inline-block !important; margin-left: 3px; color: var(--rd-ink-2); vertical-align: -2px; transition: rotate 250ms var(--rd-ease); }
@@ -200,14 +204,14 @@
 /* A card, drawn as a card: 40 × 26 in a list, a little smaller in a container's corner. */
 .desk-card { position: relative; display: block; flex: none; width: 40px; height: 26px; overflow: hidden; border-radius: 5px; background: #1a1a1a; }
 .desk-card[data-face='gold'] { background: linear-gradient(120deg, #cdb07a, #94713b); }
-.desk-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff2e; }
+.desk-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1a; }
 .desk-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .desk-card img:last-child { position: absolute; right: 4px; bottom: 4px; width: 12px; height: auto; }
-.desk-tile-top .desk-card { width: 37px; height: 24px; margin-block: -2px; }
+.desk-tile-top .desk-card { width: 37px; height: 24px; }
 .desk-each-mark:has(.desk-card) { width: 40px; }
 .desk-tile-detail { min-height: calc(1em * var(--rd-line-text)); color: var(--rd-ink-2); font-size: var(--rd-text-small); line-height: var(--rd-line-text); white-space: nowrap; }
 .desk-in { color: var(--rd-in); }
-.desk-alone { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px 14px 14px; }
+.desk-alone { display: flex; align-items: center; gap: 16px; width: 100%; padding: var(--desk-pad); }
 .desk-art { position: relative; flex: none; width: 62px; height: 40px; overflow: hidden; border-radius: 7px; }
 .desk-art img { width: 100%; height: 100%; object-fit: cover; }
 .desk-art img + img { position: absolute; right: 5px; bottom: 5px; width: 17px; height: auto; }
@@ -219,18 +223,21 @@
 .desk-ring circle + circle { stroke: var(--rd-accent); }
 
 /* ── Rates ─────────────────────────────────────────────────────────────── */
-.desk-box { min-width: 0; padding: 14px 18px 12px; }
+.desk-box { min-width: 0; padding: var(--desk-pad) var(--desk-pad) calc(var(--desk-pad) - 8px); }
 .desk-box .rd-rates { height: 100%; }
+/* Its title and first row stand as in the operations beside it. */
+.desk-box .rd-rates thead th { height: 40px; padding-bottom: 8px; }
+.desk-box .rd-rates tbody :is(th, td) { height: calc(var(--rd-row) + 8px); }
 
 /* ── Operations and what is coming ────────────────────────────────────── */
 /* Both columns end on one line: the rows share the height that is left. */
-.desk-activity { display: flex; flex-direction: column; padding: 16px 20px 8px; }
-.desk-names { display: flex; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
+.desk-activity { display: flex; flex-direction: column; padding: var(--desk-pad) var(--desk-pad) calc(var(--desk-pad) - 8px); }
+.desk-names { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; }
 .desk-names > button { position: relative; color: var(--rd-ink-3); transition: color 150ms; }
 .desk-names > button::after { content: ''; position: absolute; inset: -10px -7px; }
 .desk-names > button[aria-pressed='true'] { color: var(--rd-ink); }
 .desk-rows { flex: 1; display: grid; grid-template-rows: repeat(var(--rows), 1fr); margin-top: 8px; }
-.desk-rows > li + li .desk-row::before { content: ''; position: absolute; inset: 0 12px auto; height: 1px; background: var(--rd-line); }
+.desk-rows > li + li .desk-row::before { content: ''; position: absolute; inset: 0 8px auto; height: 1px; background: var(--rd-line); }
 /* The longer list keeps the place for both, so nothing else on the page moves. What is coming may be one payment or ten: its panel ends with the last. */
 .desk-place { display: grid; min-width: 0; }
 .desk-place > * { grid-area: 1 / 1; min-width: 0; }
@@ -240,7 +247,7 @@
 .desk-rows[data-dimmed] > li:not([data-lit]) { opacity: 0.35; }
 .desk-rows > li { display: flex; }
 /* A row stops 8px from its container on every side, so its corner is the container's less 8px and the two curves run together. */
-.desk-row { position: relative; display: flex; align-items: center; gap: 12px; flex: none; width: calc(100% + 24px); min-height: calc(var(--rd-row) + 10px); margin: 0 -12px; padding: 8px 12px; border-radius: max(var(--rd-radius) - 8px, 4px); transition: background-color 120ms; }
+.desk-row { position: relative; display: flex; align-items: center; gap: 12px; flex: none; width: calc(100% + 16px); min-height: calc(var(--rd-row) + 8px); margin: 0 -8px; padding: 8px; border-radius: max(var(--rd-radius) - 8px, 4px); transition: background-color 120ms; }
 .desk-row > span:not([class^='rd-']) { display: block; line-height: var(--rd-line-row); }
 .desk-row b { display: block; overflow: hidden; font-weight: var(--rd-weight-body); text-overflow: ellipsis; white-space: nowrap; }
 .desk-row small { display: block; color: var(--rd-ink-2); font-size: var(--rd-text-small); white-space: nowrap; }

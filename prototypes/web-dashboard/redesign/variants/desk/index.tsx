@@ -19,6 +19,8 @@ const dials = {
   pillHeight: [40, 32, 48, 1],
   logoSize: [28, 16, 40, 1],
   periodHeight: [32, 28, 48, 1],
+  betweenSections: [40, 16, 80, 1],
+  cardPadding: [16, 12, 24, 1],
   transferPadding: [16, 12, 28, 1],
   transferWidth: [296, 292, 400, 4],
   transferCard: { type: 'select', options: [{ value: 'categories', label: 'Categories only' }, { value: 'people', label: 'People and categories' }], default: 'categories' },
@@ -45,7 +47,7 @@ function Page({ customer, hidden, onHide, theme, onTheme, dials: dial }: Variant
   const showUpcoming = useCallback(() => setTab('coming'), []);
   const rows = customer.upcoming.length ? 10 : 9;
   const size = {
-    '--desk-main': `${dial.layout.mainWidth}px`, '--desk-side': `${dial.layout.sideWidth}px`, '--desk-gap': `${dial.layout.gap}px`, '--desk-under-top': `${dial.layout.underTopBar}px`, '--desk-logo': `${dial.logoSize}px`, '--desk-pill': `${dial.pillHeight}px`, '--desk-transfer': `${dial.transferWidth}px`, '--desk-transfer-sides': `${dial.transferPadding}px`, '--rd-tabs-height': `${dial.periodHeight}px`,
+    '--desk-main': `${dial.layout.mainWidth}px`, '--desk-side': `${dial.layout.sideWidth}px`, '--desk-gap': `${dial.layout.gap}px`, '--desk-under-top': `${dial.layout.underTopBar}px`, '--desk-logo': `${dial.logoSize}px`, '--desk-pill': `${dial.pillHeight}px`, '--desk-transfer': `${dial.transferWidth}px`, '--desk-transfer-sides': `${dial.transferPadding}px`, '--rd-tabs-height': `${dial.periodHeight}px`, '--desk-section': `${dial.betweenSections}px`, '--desk-pad': `${dial.cardPadding}px`,
     '--desk-glass': dial.glass.strength, '--desk-shadow': dial.glass.shadow,
   } as CSSProperties;
 
@@ -78,4 +80,4 @@ function Page({ customer, hidden, onHide, theme, onTheme, dials: dial }: Variant
   );
 }
 
-export const desk = defineVariant({ id: 'desk', name: 'Desk', idea: 'Where I stand', dials, show: ['profile', 'pillHeight', 'logoSize', 'periodHeight', 'transferPadding', 'transferWidth'], Page });
+export const desk = defineVariant({ id: 'desk', name: 'Desk', idea: 'Where I stand', dials, show: ['profile', 'pillHeight', 'logoSize', 'periodHeight', 'betweenSections', 'cardPadding', 'transferPadding', 'transferWidth'], Page });

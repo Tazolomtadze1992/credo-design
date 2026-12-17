@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { DialRoot, useDialKit, type DialConfig, type ResolvedValues } from 'dialkit';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { DialRoot, DialStore, useDialKit, type DialConfig, type ResolvedValues } from 'dialkit';
 import 'dialkit/styles.css';
 import { cx } from '@/system/lib/cx';
 import { customers, type CustomerKey } from './data';
+import { Spacing, useSpacing } from './Spacing';
 import type { Variant } from './types';
 import './base.css';
 import './viewer.css';
@@ -31,9 +32,11 @@ const shared = {
 
 const THEME = 'desk-theme';
 
+const panelOf = (variant: Variant) => `dashboard-${variant.id}`;
+
 /** The panel: only the dials Desk shows. The others keep their starting values. A stable id keeps the moved ones. */
 function VariantDials({ variant, onChange }: { variant: Variant; onChange: (values: unknown) => void }) {
-  const values = useDialKit(variant.name, Object.fromEntries(variant.show.map(key => [key, variant.dials[key]])) as DialConfig, { id: `dashboard-${variant.id}` });
+  const values = useDialKit(variant.name, Object.fromEntries(variant.show.map(key => [key, variant.dials[key]])) as DialConfig, { id: panelOf(variant) });
   const text = JSON.stringify(values);
   useEffect(() => onChange({ ...defaults(variant.dials), ...JSON.parse(text) }), [variant, text, onChange]);
   return null;
@@ -55,8 +58,10 @@ function defaults(config: DialConfig): Record<string, unknown> {
 
 /** Desk alone, full size, with DialKit beside it. */
 export function Viewer({ variant }: { variant: Variant }) {
-  /** DialKit open: it gets its own strip on the right, so it never covers the page. */
-  const [panel, setPanel] = useState(true);
+  /** DialKit open: it gets its own strip on the right, so it never covers the page. DialKit is asked, so the strip can't stay when the panel is closed. */
+  const id = panelOf(variant);
+  const panel = useSyncExternalStore(useCallback(listen => DialStore.subscribe(id, listen), [id]), () => DialStore.getPanelOpen(id) ?? true, () => true);
+  const spacing = useSpacing();
   const [dials, setDials] = useState<unknown>(() => defaults(variant.dials));
   const [look, setLook] = useState(() => defaults(shared) as ResolvedValues<typeof shared>);
 
@@ -95,8 +100,9 @@ export function Viewer({ variant }: { variant: Variant }) {
       <div ref={page} className="rd" data-theme={theme} data-greys={look.greys} lang="ka" style={style}>
         <variant.Page customer={customers[look.customer as CustomerKey]} hidden={look.hideBalances} onHide={hideBalances => setLook(now => ({ ...now, hideBalances }))} theme={theme} onTheme={setTheme} dials={dials as never} />
       </div>
+      {spacing ? <Spacing theme={theme} /> : null}
       <VariantDials variant={variant} onChange={setDials} />
-      <DialRoot position="top-right" theme="light" productionEnabled defaultOpen={panel} onOpenChange={setPanel} />
+      <DialRoot position="top-right" theme="light" productionEnabled />
     </div>
   );
 }

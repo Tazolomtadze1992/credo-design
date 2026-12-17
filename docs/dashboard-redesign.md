@@ -4,7 +4,8 @@ Started 17 Dec 2026. Everything here is **proposed** until the user picks. The p
 (`/prototypes/web-dashboard/`). The design: `prototypes/web-dashboard/redesign/`, alone
 with DialKit at `/prototypes/web-dashboard/redesign/full/`. A free canvas with all six was tried first and
 turned down by the user the same day: "just one at a time and switcher". The switcher between today's page and Desk was
-removed later that day ("remove this today desk thing").
+removed later that day ("remove this today desk thing"). Shift + F draws every distance over the page, asked for by the user and brought from the
+Credo website (`Spacing.tsx`, `measure-spacing.ts`); a button or row up to 64px high counts as one thing, so nothing inside it is measured.
 
 The user's words about today's page: "everythings kinda huge and shouting, big blocks, big typography, weird things
 happening, blues and things, everythings too much."
@@ -143,6 +144,10 @@ Also taken out by the user: the "ჩემი ფული" label under the char
   product, 296 wide with 44px rows like the transfer card: its picture or ring (deposits have neither: "remove icons from here"), its name, its digits or yearly rate, its amount. Names drop the word
   the tile already says. A loan's next payment is under მოსალოდნელი. Not chosen, and deleted: the tile growing over its row, a floating card with big pictures,
   the tile getting taller, and a pile of products thrown like the news.
+- 17 Dec 2026: "very weird spacing", reviewed with Interface Craft and better-ui; the numbers are proposed. There were about 20 distances and cards with 16, 18 and 20 at
+  their sides. Now 8 inside a part, 12 from a title to what it names and between tiles, 16 inside every card, 40 between sections in both columns
+  (it was 30 and 18). Every row is 56 high, rates and operations. The line under the chart has 16 above and below. The 56 under the top bar and the 64 between the columns are as before.
+  `--desk-section`, `--desk-near` and `--desk-pad` in `desk.css`; DialKit has Between Sections (it took the place of Above Accounts) and Card Padding.
 - The sample customer "Many products" is the one DialKit starts with. Not used: a carousel, more rows of containers.
 - 17 Dec 2026: type on Desk, decided ("Make all five"). Four sizes: 36 the total, 16 titles and amounts on containers, 14 rows and buttons, 13 small
   text (was 12). Three weights: 600 for the total, titles and amounts on containers, 500 for everything at 14: names, amounts in rows,
@@ -181,6 +186,7 @@ Also taken out by the user: the "ჩემი ფული" label under the char
 - 17 Dec 2026: the picked period is a pill, like the top buttons ("can we also give this pill look?").
   The expand button beside ოპერაციები and the sidebar's highlight stay squarish: "Leave them". Don't propose rounding them again.
 - 17 Dec 2026: that pill is the same glass as the transfer button, not flat grey ("can we give active also glassy look").
+  The line above the pills has the same colour as the lines between rows, `--rd-line` ("Make it the same"): every divider on Desk is 1px in that one colour.
   It is 32px high ("make period 32"); Period Height in DialKit changes it.
 - 17 Dec 2026: Profile in DialKit has a second version the user asked to see: the customer's photo at the bottom of the sidebar, with the name in its tooltip,
   and Cool-ები alone at the left of the top bar. There both top pills are 40px ("Make both 40", and "Keep 40" after seeing 36; Pill Height in DialKit); with the photo in the top bar they stay 36 and 44. The top bar is still the starting one; not decided. If the sidebar wins, the short-window rules
